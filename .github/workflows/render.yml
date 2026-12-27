@@ -125,8 +125,33 @@ jobs:
         run: |
           set -euo pipefail
           echo "job start $(date -u +%FT%TZ)"
-          curl -fsSL --retry 6 --retry-delay 3 --retry-all-errors -o /tmp/blender.tar.xz \
+          # download.blender.org occasionally answers 403 to shared GitHub runner egress IPs
+          # when many jobs start at once -> rotate over official mirrors with retries.
+          URLS=(
             https://download.blender.org/release/Blender4.5/blender-4.5.9-linux-x64.tar.xz
+            https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/blender-4.5.9-linux-x64.tar.xz
+            https://mirror.clarkson.edu/blender/release/Blender4.5/blender-4.5.9-linux-x64.tar.xz
+            https://mirrors.dotsrc.org/blender/release/Blender4.5/blender-4.5.9-linux-x64.tar.xz
+            https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.5/blender-4.5.9-linux-x64.tar.xz
+          )
+          ok=0
+          for attempt in 1 2 3 4 5 6 7 8; do
+            for u in "${URLS[@]}"; do
+              echo "download attempt $attempt: $u"
+              rm -f /tmp/blender.tar.xz
+              if curl -fsSL -A "Mozilla/5.0 (X11; Linux x86_64)" --connect-timeout 20 --max-time 420 \
+                   --retry 1 --retry-delay 3 -o /tmp/blender.tar.xz "$u"; then
+                if xz -t /tmp/blender.tar.xz >/dev/null 2>&1 || tar -tJf /tmp/blender.tar.xz >/dev/null 2>&1; then
+                  ok=1
+                  break
+                fi
+                echo "archive from $u is incomplete, trying next"
+              fi
+            done
+            if [ "$ok" = "1" ]; then break; fi
+            sleep $((attempt * 2))
+          done
+          [ "$ok" = "1" ] || { echo "all Blender mirrors failed"; exit 1; }
           mkdir -p /opt/blender
           tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
           rm -f /tmp/blender.tar.xz
