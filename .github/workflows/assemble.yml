@@ -188,7 +188,7 @@ jobs:
             "out/$NAME.mp4"
           printf -v PF "frame_%05d.jpg" "$POSTER_FRAME"
           cp "final/$PF" "out/$NAME-poster.jpg"
-          ffprobe -v error -show_entries format=duration,size,bit_rate:stream=index,codec_type,codec_name,profile,width,height,r_frame_rate,pix_fmt,color_range,color_space,color_transfer,color_primaries,nb_frames,sample_rate,channels,bit_rate:stream_tags=rotate -of json "out/$NAME.mp4" > qa/ffprobe.json
+          ffprobe -v error -show_entries format=duration,size,bit_rate:stream=index,codec_type,codec_name,profile,width,height,r_frame_rate,avg_frame_rate,pix_fmt,color_range,color_space,color_transfer,color_primaries,nb_frames,sample_rate,channels,bit_rate:stream_tags=rotate -of json "out/$NAME.mp4" > qa/ffprobe.json
           cat qa/ffprobe.json
           ffmpeg -v error -i "out/$NAME.mp4" -f null -
           echo "decode check ok"
