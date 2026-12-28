@@ -1,0 +1,312 @@
+name: assemble
+
+# Cloud post-production for film #2, "How a Roller Coaster Stops Without Touching Anything"
+# (ibraaaahiddi/coaster-render, brakes/* code).
+# Downloads the raw Cycles frame artifacts of one or more finished `render-brakes` runs (inside
+# GitHub's network), burns in the captions, S13 labels and the warm S1/S18 memory look
+# (brakes/compose_frames.py), muxes the soundtrack and encodes the final H.264 master, then
+# uploads `film-<label>` (mp4 + poster jpg) and `qa-<label>` (ffprobe json, samples, contact
+# sheet, keyframes, motion strips, 100% crops) for download.
+#
+#   gh workflow run assemble-brakes.yml -R ibraaaahiddi/coaster-render \
+#       -f render_run_id=<id>[,<id>...] -f label=brakes -f crf=16 -f preset=slow -f poster_frame=18
+on:
+  workflow_dispatch:
+    inputs:
+      render_run_id:
+        description: "Run id(s) of the finished render workflow run(s), comma separated"
+        required: true
+      label:
+        description: "Artifact label used by the render run(s) (frames-<label>-*)"
+        required: false
+        default: "brakes"
+      crf:
+        description: "x264 CRF"
+        required: false
+        default: "16"
+      preset:
+        description: "x264 preset"
+        required: false
+        default: "slow"
+      quality:
+        description: "JPEG quality of composed frames"
+        required: false
+        default: "96"
+      poster_frame:
+        description: "Frame used for the poster JPEG"
+        required: false
+        default: "18"
+      grade:
+        description: "Optional ffmpeg -vf grade for the video stream (empty = none)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download rendered frame artifacts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_IDS: ${{ inputs.render_run_id }}
+          LABEL: ${{ inputs.label }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess, time, urllib.request, zipfile
+          tok = os.environ["GH_TOKEN"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          label = os.environ["LABEL"]
+          ids = [x.strip() for x in os.environ["RUN_IDS"].replace(" ", ",").split(",") if x.strip()]
+          prefix = "frames-%s-" % label
+          def api(path):
+              last = None
+              for i in range(6):
+                  try:
+                      req = urllib.request.Request("https://api.github.com" + path, headers={
+                          "Authorization": "Bearer " + tok,
+                          "Accept": "application/vnd.github+json",
+                          "X-GitHub-Api-Version": "2022-11-28"})
+                      with urllib.request.urlopen(req, timeout=60) as r:
+                          return json.load(r)
+                  except Exception as e:  # noqa: BLE001
+                      last = e
+                      print("api retry %d: %s" % (i, e), flush=True)
+                      time.sleep(4)
+              raise SystemExit("api failed: %s (%s)" % (path, last))
+          os.makedirs("raw", exist_ok=True)
+          total = 0
+          for rid in ids:
+              arts = []
+              page = 1
+              while True:
+                  j = api("/repos/%s/actions/runs/%s/artifacts?per_page=100&page=%d" % (repo, rid, page))
+                  batch = j.get("artifacts", [])
+                  arts += batch
+                  if len(batch) < 100:
+                      break
+                  page += 1
+              sel = [a for a in arts if a["name"].startswith(prefix) and not a.get("expired")]
+              print("run %s: %d artifacts, %d matching %s*" % (rid, len(arts), len(sel), prefix), flush=True)
+              if not sel:
+                  continue
+              for a in sorted(sel, key=lambda x: x["name"]):
+                  zp = "/tmp/art_%s.zip" % a["id"]
+                  ok = False
+                  for attempt in range(4):
+                      rc = subprocess.run(["curl", "-fsSL", "--retry", "4", "--retry-delay", "3", "--max-time", "900",
+                                           "-H", "Authorization: Bearer " + tok, "-o", zp,
+                                           "https://api.github.com/repos/%s/actions/artifacts/%d/zip" % (repo, a["id"])]).returncode
+                      if rc == 0:
+                          try:
+                              with zipfile.ZipFile(zp) as z:
+                                  if z.testzip() is None:
+                                      ok = True
+                                      break
+                          except Exception as e:  # noqa: BLE001
+                              print("zip retry %s: %s" % (a["name"], e), flush=True)
+                      time.sleep(4)
+                  if not ok:
+                      raise SystemExit("download failed: %s (run %s)" % (a["name"], rid))
+                  with zipfile.ZipFile(zp) as z:
+                      for m in z.namelist():
+                          if m.endswith("/"):
+                              continue
+                          base = os.path.basename(m)
+                          if not base:
+                              continue
+                          with z.open(m) as src, open(os.path.join("raw", base), "wb") as dst:
+                              dst.write(src.read())
+                          total += 1
+                  os.remove(zp)
+                  print("  %s (%.1f MB)" % (a["name"], a["size_in_bytes"] / 1048576.0), flush=True)
+          print("extracted %d files into raw/" % total, flush=True)
+          PY
+      - name: Inventory
+        run: |
+          python3 - <<'PY'
+          import os, re
+          files = os.listdir("raw")
+          got = {}
+          for f in files:
+              m = re.match(r"f(\d{4})_(S\d+)\.(png|jpg|jpeg)$", f)
+              if m:
+                  got[int(m.group(1))] = f
+          missing = sorted(set(range(1080)) - set(got))
+          print("raw files: %d  distinct frames: %d / 1080  missing: %d %s" % (len(files), len(got), len(missing), missing[:30]))
+          if missing:
+              raise SystemExit("missing frames: %s" % missing[:30])
+          PY
+          ls raw | head -3; ls raw | tail -3
+          du -sh raw
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow
+        run: python -m pip install --quiet pillow
+      - name: Install ffmpeg
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
+      - name: Compose frames with caption overlay + labels
+        run: |
+          mkdir -p final out qa
+          python brakes/compose_frames.py --src raw --out final --quality "${{ inputs.quality }}" \
+            --script brakes/cloud/script.json --timing brakes/cloud/timing.json
+          ls final | wc -l
+      - name: Encode master + poster
+        env:
+          CRF: ${{ inputs.crf }}
+          PRESET: ${{ inputs.preset }}
+          POSTER_FRAME: ${{ inputs.poster_frame }}
+          LABEL: ${{ inputs.label }}
+          GRADE: ${{ inputs.grade }}
+        run: |
+          set -euo pipefail
+          ffmpeg -version | head -1
+          NAME=how-roller-coasters-stop
+          # JPEG frames decode as full-range yuvj420p (BT.601); convert to standard limited-range
+          # BT.709 yuv420p so the master is a plain H.264 High yuv420p file.
+          VF="format=rgb24,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
+          if [ -n "$GRADE" ]; then VF="$GRADE,$VF"; fi
+          ffmpeg -hide_banner -y -framerate 30 -i final/frame_%05d.jpg -i brakes/cloud/soundtrack.mp3 \
+            -vf "$VF" \
+            -c:v libx264 -preset "$PRESET" -crf "$CRF" -profile:v high -level 4.2 -pix_fmt yuv420p \
+            -x264-params "keyint=60:min-keyint=30:bframes=3:ref=4:colorprim=bt709:transfer=bt709:colormatrix=bt709" \
+            -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv \
+            -c:a aac -b:a 256k -ar 48000 -ac 2 -movflags +faststart -t 36.0 \
+            "out/$NAME.mp4"
+          printf -v PF "frame_%05d.jpg" "$POSTER_FRAME"
+          cp "final/$PF" "out/$NAME-poster.jpg"
+          ffprobe -v error -show_entries format=duration,size,bit_rate:stream=index,codec_type,codec_name,profile,width,height,r_frame_rate,avg_frame_rate,pix_fmt,color_range,color_space,color_transfer,color_primaries,nb_frames,sample_rate,channels,bit_rate:stream_tags=rotate -of json "out/$NAME.mp4" > qa/ffprobe.json
+          cat qa/ffprobe.json
+          ffmpeg -v error -i "out/$NAME.mp4" -f null -
+          echo "decode check ok"
+          python - <<'PY'
+          import json
+          j = json.load(open("qa/ffprobe.json"))
+          v = [s for s in j["streams"] if s["codec_type"] == "video"][0]
+          a = [s for s in j["streams"] if s["codec_type"] == "audio"][0]
+          assert (v["width"], v["height"]) == (1080, 1920), v
+          assert v["codec_name"] == "h264" and v.get("profile") == "High" and v["pix_fmt"] == "yuv420p", v
+          assert v["r_frame_rate"] == "30/1" and v["avg_frame_rate"] == "30/1", v
+          assert v["color_range"] == "tv" and v["color_space"] == "bt709", v
+          assert v["color_transfer"] == "bt709" and v["color_primaries"] == "bt709", v
+          assert v["nb_frames"] == "1080", v
+          assert a["codec_name"] == "aac" and a["sample_rate"] == "48000" and a["channels"] == 2, a
+          assert abs(float(j["format"]["duration"]) - 36.0) < 0.05, j["format"]
+          print("master assertions PASS (1080x1920 30fps h264 High yuv420p bt709 tv, 1080 frames, 36.0s, AAC 48k stereo)")
+          PY
+          ls -la out
+      - name: Sampling QA + contact sheets + keyframes
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, subprocess, io, os
+          from PIL import Image, ImageDraw
+          import statistics
+          name = "how-roller-coasters-stop"
+          cuts = [(0,"S1"),(60,"S2"),(126,"S3"),(180,"S4"),(222,"S5"),(270,"S6"),(342,"S7"),(390,"S8"),
+                  (414,"S9"),(462,"S10"),(504,"S11"),(558,"S12"),(642,"S13"),(678,"S14"),(726,"S15"),
+                  (772,"S16"),(852,"S17"),(960,"S18")]
+          def shot_of(f):
+              s = cuts[0][1]
+              for a, n in cuts:
+                  if f >= a: s = n
+              return s
+          rows = []
+          for f in range(0, 1080, 45):
+              t = f / 30.0
+              png = subprocess.run(["ffmpeg", "-v", "error", "-ss", "%.3f" % t, "-i", "out/%s.mp4" % name,
+                                    "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True).stdout
+              im = Image.open(io.BytesIO(png)).convert("RGB").resize((270, 480))
+              px = list(im.get_flattened_data()) if hasattr(im, "get_flattened_data") else list(im.getdata())
+              lum = [(0.2126 * r + 0.7152 * g + 0.0722 * b) / 255.0 for r, g, b in px]
+              mean = sum(lum) / len(lum)
+              near_black = sum(1 for v in lum if v < 0.04) / len(lum)
+              near_white = sum(1 for v in lum if v > 0.96) / len(lum)
+              sat = [(max(p) - min(p)) / max(1, max(p)) for p in px]
+              rows.append({"t": round(t, 2), "frame": f, "shot": shot_of(f), "mean": round(mean, 3), "sat": round(sum(sat) / len(sat), 3),
+                           "near_black": round(near_black, 3), "near_white": round(near_white, 3)})
+          print("t      mean   sat    blk    wht   shot")
+          for r in rows:
+              print("%5.1f  %.3f  %.3f  %.3f  %.3f  %s" % (r["t"], r["mean"], r["sat"], r["near_black"], r["near_white"], r["shot"]))
+          print("overall mean=%.3f sat=%.3f" % (statistics.mean(r["mean"] for r in rows), statistics.mean(r["sat"] for r in rows)))
+          json.dump(rows, open("qa/qa_samples.json", "w"), indent=1)
+          # contact sheet: 20 representative composed frames, 4 x 5
+          frames = [12, 90, 150, 200, 240, 300, 366, 400, 438, 480, 530, 600, 660, 700, 748, 800, 812, 900, 976, 1024]
+          tiles = []
+          for f in frames:
+              im = Image.open("final/frame_%05d.jpg" % f).convert("RGB").resize((270, 480), Image.LANCZOS)
+              d = ImageDraw.Draw(im); d.rectangle([0, 0, 96, 13], fill=(0, 0, 0))
+              d.text((3, 1), "f%04d %s" % (f, shot_of(f)), fill=(255, 255, 0))
+              tiles.append(im)
+          sheet = Image.new("RGB", (4 * 272, 5 * 482), (15, 15, 15))
+          for i, im in enumerate(tiles):
+              sheet.paste(im, ((i % 4) * 272, (i // 4) * 482))
+          sheet.save("qa/contact_sheet.jpg", quality=88)
+          # keyframes 2 x 2 at 540 x 960
+          key = [16, 812, 976, 1024]
+          ks = Image.new("RGB", (1080, 1920), (15, 15, 15))
+          for i, f in enumerate(key):
+              im = Image.open("final/frame_%05d.jpg" % f).convert("RGB").resize((540, 960), Image.LANCZOS)
+              ks.paste(im, ((i % 2) * 540, (i // 2) * 960))
+          ks.save("qa/keyframes.jpg", quality=90)
+          # motion strips for the three action beats (S3 lap bars, S10 lift, S13 catch)
+          def strip(frs, cols, base, path):
+              ims = []
+              for f in frs:
+                  im = Image.open("final/frame_%05d.jpg" % f).convert("RGB").resize((270, 480), Image.LANCZOS)
+                  d = ImageDraw.Draw(im); d.rectangle([0, 0, 150, 13], fill=(0, 0, 0))
+                  d.text((3, 1), "f%04d +%.2fs" % (f, (f - base) / 30.0), fill=(255, 255, 0))
+                  ims.append(im)
+              rows = (len(ims) + cols - 1) // cols
+              sh = Image.new("RGB", (cols * 272, rows * 482), (15, 15, 15))
+              for i, im in enumerate(ims): sh.paste(im, ((i % cols) * 272, (i // cols) * 482))
+              sh.save(path, quality=88)
+          strip([0, 8, 16, 24, 32, 40, 48, 59], 4, 0, "qa/strip_S1_pov.jpg")
+          strip([342, 352, 362, 370, 378, 384, 387, 389], 4, 342, "qa/strip_S7_fin.jpg")
+          strip([800, 806, 809, 811, 812, 813, 816, 822], 4, 800, "qa/strip_S16_sparks.jpg")
+          strip([960, 970, 978, 990, 1004, 1020, 1044, 1056, 1068, 1079], 5, 960, "qa/strip_S18_cheer_loop.jpg")
+          # a few 100% crops of the hero details
+          def crop(f, box, path, scale=1):
+              im = Image.open("final/frame_%05d.jpg" % f).convert("RGB")
+              w, h = im.size
+              c = im.crop((int(box[0] * w), int(box[1] * h), int(box[2] * w), int(box[3] * h)))
+              if scale != 1: c = c.resize((c.width * scale, c.height * scale), Image.LANCZOS)
+              c.save(path, quality=93)
+          crop(16, (0.04, 0.08, 0.96, 0.66), "qa/crop_S1_pov.jpg")
+          crop(150, (0.08, 0.16, 0.94, 0.64), "qa/crop_S3_bike.jpg")
+          crop(366, (0.10, 0.22, 0.92, 0.66), "qa/crop_S7_fin.jpg")
+          crop(812, (0.20, 0.28, 0.98, 0.74), "qa/crop_S16_sparks.jpg")
+          crop(976, (0.00, 0.02, 0.72, 0.40), "qa/crop_S18_cheer.jpg")
+          crop(1024, (0.06, 0.62, 0.94, 0.92), "qa/crop_S18_endcard.jpg")
+          for p in sorted(os.listdir("qa")): print(p, os.path.getsize("qa/" + p))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-${{ inputs.label }}
+          path: qa
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: film-${{ inputs.label }}
+          path: |
+            out/how-roller-coasters-stop.mp4
+            out/how-roller-coasters-stop-poster.jpg
+          if-no-files-found: error
+          retention-days: 14

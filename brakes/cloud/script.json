@@ -1,0 +1,345 @@
+{
+  "id": "how-roller-coasters-stop",
+  "kicker": "Everyday engineering, explained",
+  "badge": "36-second 3D explainer",
+  "endCard": "Magnets slow.\nSprings [stop].",
+  "duration": 36,
+  "standard": "ladder",
+  "story": {
+    "idea": "A modern coaster train cannot use friction brakes alone to slow from high speed: under the car, copper fins slide between rows of magnets, and swirling eddy currents in the copper push back with a force that grows with speed and needs no contact. But that magnetic push fades to zero as the car slows, so the last few metres are finished by spring-applied fin brakes, whose pads clamp a steel fin shut and hold the car still.",
+    "spine": "Your coaster car slows from sixty miles an hour. Watch. Nothing touches -> So you'd think brake pads squeeze the wheels, like a bicycle. Now look underneath -> Now a copper fin slides between magnets. It slows the car. No contact -> Why? The fin stirs electricity into swirls, like whirlpools. These eddy currents push back -> TURN: But the push fades as the car slows, like a spent wave. How does it stop? -> Then, like your bike's brakes, springs squeeze the fin brakes shut -> So magnets slow you down, and springs hold you still. Your car stops dead every time.",
+    "turn": "beat 4 (18.6-24.2 s): 'But the push fades as the car slows, like a spent wave. How does it stop?'",
+    "number": "Sixty miles an hour: the car's speed as it enters the brake run (a representative coaster brake-run speed, not a specific ride's measured record). The only number in the narration; no date or patent anchor in this film.",
+    "question": "How does a roller coaster car slow from sixty miles an hour without touching anything - and what stops it completely?",
+    "instinct": "Most people think a coaster brakes like a car or a bicycle: brake pads squeeze the wheels. In fact the wheels roll free; the slowing comes from copper fins sliding between magnets without contact, and the final stop comes from spring-loaded fin brakes clamping a steel fin under the car.",
+    "ending": "Your car stops dead every time - magnets slow it, springs hold it still.",
+    "loop": "hook 'slows from sixty miles an hour ... Nothing touches' -> question 'How does it stop?' -> payoff 'magnets slow you down, and springs hold you still. Your car stops dead every time.' -> end card 'Magnets slow. [Springs stop.]' The opening wide brake-run shot returns behind the end card so the last frame flows into frame 0.",
+    "ledger": "Wikipedia, 'Brake (roller coaster)' (read 27 Dec 2026): friction brakes, also called fin brakes, are a computer-controlled clamping system that squeezes metal fins attached to the underside of the train, sliding between pairs of friction pads similar to automotive brake pads; they are the most common form of brakes on modern roller coasters; they are designed to be fail-safe and engage on loss of power; a bellows-type air actuator opens them while a heavy steel spring usually holds the brake closed when engaged. Magnetic brakes use one or two rows of neodymium magnets; when a metal fin made of copper or a copper-aluminium alloy passes between the rows, eddy currents are generated in the fin and create a magnetic force opposing the fin's motion; the braking force is directly proportional to the speed at which the fin moves; magnetic brakes make no contact, so no friction wear, and give a smoother stop; a disadvantage is that the eddy force is not stable enough to hold a train completely still, so magnetic brakes are often complemented by friction brakes or kicker wheels. Wikipedia, 'Eddy current brake' (read 27 Dec 2026): in a linear eddy current brake a conductive non-ferromagnetic piece (usually copper or aluminium) moves relative to a magnet's field; circular eddy currents are induced and, by Lenz's law, create their own magnetic field that opposes the motion, producing drag proportional to velocity and dissipating kinetic energy as heat; the brake has no holding force when stationary; modern roller coasters use permanent magnets instead of electromagnets so no power supply is needed; no mechanical contact, no wear, no noise. Film pictures: 'like a bicycle' = the wrong instinct (brake pads squeezing wheels); 'like a magnet in a copper pipe' = the classic eddy-current demonstration and the fin-between-magnets geometry; 'like whirlpools' = the circular eddy currents in the copper fin; 'like a spent wave' = drag proportional to speed, fading to zero as the car slows (a small golden-hour wave runs up a sandbar and collapses - chosen over the earlier 'tired hand' so the analogy can be shown on screen without a human figure); 'like your bike's brakes' = spring-applied fin brakes squeezing pads onto the steel fin and holding the car still. Film simplifications: the brake run is shown as one continuous run of magnet rows followed by one fin-brake caliper; real installations vary (magnetic rows plus friction fin brakes and/or kicker wheels, different magnet types, different numbers of sets), and the glowing swirls inside the copper are an illustrative X-ray. 'Sixty miles an hour' is a representative brake-run entry speed. Some older or small coasters use other brake types (skid brakes, brake operators, drive tires)."
+  },
+  "palette": {
+    "bgTop": "#0c2a66",
+    "bgMid": "#2f6fb4",
+    "bgLow": "#f08a3c",
+    "horizon": "#ffe2a8",
+    "accent": "#ffd21a",
+    "orb": "#fff3cf",
+    "wave": "#1b8a96"
+  },
+  "audio": {
+    "voice": "en-US-GuyNeural",
+    "provider": "fish",
+    "voiceId": "2238393a217d405198c3a8e4023d1e5c",
+    "mix": "remake",
+    "mood": "mechanical",
+    "minRate": 3,
+    "musicGain": 0.55
+  },
+  "topic": "How roller coasters stop without touching anything",
+  "theme": "coaster",
+  "beats": [
+    {
+      "start": 0.0,
+      "end": 4.2,
+      "motif": "hook",
+      "headline": "Nothing [touches].",
+      "say": "Your coaster car slows from sixty miles an hour. Watch. Nothing touches.",
+      "picture": "Golden-hour wide shot of the cobalt coaster train diving off the lagoon crest into a long vermilion brake run: under the car, copper fins hover between rows of dark magnets with a thin air gap, no pad on the rail, sky and water bright behind.",
+      "captions": [
+        "Your coaster car",
+        "slows from sixty",
+        "miles an hour.",
+        "[Watch.]",
+        "Nothing [touches]."
+      ],
+      "capAt": [
+        [
+          0.0,
+          0.815
+        ],
+        [
+          0.815,
+          1.53
+        ],
+        [
+          1.53,
+          2.555
+        ],
+        [
+          2.555,
+          3.103
+        ],
+        [
+          3.103,
+          3.89
+        ]
+      ]
+    },
+    {
+      "start": 4.2,
+      "end": 9.0,
+      "motif": "pads",
+      "headline": "You'd think it's [brake pads]",
+      "say": "So you'd think brake pads squeeze the wheels, like a bicycle. Now look underneath.",
+      "picture": "Example vignette: a clean bicycle brake rig on a small cream plinth over the lagoon at golden hour - a spoked alloy wheel with a rubber tyre and a V-brake caliper whose rubber pads squeeze the spinning rim. Cut back to the coaster's cream road wheel, where a ghosted pad fades away: no pad touches the coaster wheel. Then the camera slips under the chassis to the copper fins hanging beneath the graphite floor, clear of the rail.",
+      "analogy": "a bicycle",
+      "captions": [
+        "So you'd think",
+        "brake pads",
+        "squeeze the wheels,",
+        "like a [bicycle].",
+        "Now [look]",
+        "underneath."
+      ],
+      "capAt": [
+        [
+          4.32,
+          5.04
+        ],
+        [
+          5.04,
+          5.52
+        ],
+        [
+          5.52,
+          6.36
+        ],
+        [
+          6.36,
+          7.392
+        ],
+        [
+          7.392,
+          7.872
+        ],
+        [
+          7.872,
+          8.424
+        ]
+      ]
+    },
+    {
+      "start": 9.0,
+      "end": 13.8,
+      "motif": "magnet",
+      "headline": "The fin glides between [magnets]",
+      "say": "Now a copper fin slides between magnets. It slows the car. No contact.",
+      "picture": "Low 3/4 tracking macro under the rail: a bright copper brake fin slices through the gap between two rows of chrome-and-black magnet blocks mounted between the ties, clear air gap on both sides. The camera eases out a little and glides along the magnet tunnel as the fin runs through it, cool glints sliding along the gap; the car visibly slows with nothing touching it.",
+      "captions": [
+        "Now a copper fin",
+        "slides between",
+        "[magnets].",
+        "It slows the car.",
+        "No [contact]."
+      ],
+      "capAt": [
+        [
+          9.12,
+          10.143
+        ],
+        [
+          10.143,
+          10.654
+        ],
+        [
+          10.654,
+          11.242
+        ],
+        [
+          11.242,
+          12.597
+        ],
+        [
+          12.597,
+          13.44
+        ]
+      ]
+    },
+    {
+      "start": 13.8,
+      "end": 18.6,
+      "motif": "swirl",
+      "headline": "Swirls of [eddy currents]",
+      "say": "Why? The fin stirs electricity into swirls, like whirlpools. These eddy currents push back.",
+      "picture": "X-ray macro of the copper fin between the magnet poles: glowing cyan loops of eddy current swirl like whirlpools inside the copper. Example vignette: a real swirling whirlpool in a round stone lagoon basin, foam streaks spiralling into the dimple. Back to the X-ray: each current loop throws a bright opposing magnetic arc back at the magnet faces and the fin visibly slows.",
+      "analogy": "whirlpools in the fin",
+      "terms": [
+        "eddy currents"
+      ],
+      "captions": [
+        "[Why?]",
+        "The fin stirs",
+        "electricity into",
+        "swirls, like",
+        "[whirlpools].",
+        "These [eddy currents]",
+        "push back."
+      ],
+      "capAt": [
+        [
+          13.892,
+          14.487
+        ],
+        [
+          14.487,
+          15.262
+        ],
+        [
+          15.262,
+          15.78
+        ],
+        [
+          15.78,
+          16.297
+        ],
+        [
+          16.297,
+          16.891
+        ],
+        [
+          16.891,
+          17.667
+        ],
+        [
+          17.667,
+          18.52
+        ]
+      ]
+    },
+    {
+      "start": 18.6,
+      "end": 24.2,
+      "motif": "turn",
+      "headline": "The push fades like a [tired hand]",
+      "say": "But the push fades as the car slows, like a spent wave. How does it stop?",
+      "picture": "Macro of the fin sliding through the magnet row as the car crawls: the eddy-current glow and opposing arcs dim and vanish, the fin glides on with no drag. Example vignette: a single glassy golden wave runs up a smooth sandbar, its crest collapses and slides back spent. Cut to the station ahead: the crawling car drifts toward the waiting fin-brake calipers in warm light.",
+      "analogy": "a spent wave",
+      "captions": [
+        "But the push",
+        "fades as the",
+        "car slows, like",
+        "a spent wave.",
+        "How does it",
+        "[stop]?"
+      ],
+      "capAt": [
+        [
+          18.72,
+          19.355
+        ],
+        [
+          19.355,
+          19.99
+        ],
+        [
+          19.99,
+          20.624
+        ],
+        [
+          20.624,
+          21.534
+        ],
+        [
+          21.534,
+          22.169
+        ],
+        [
+          22.169,
+          22.656
+        ]
+      ]
+    },
+    {
+      "start": 24.2,
+      "end": 28.4,
+      "motif": "clamp",
+      "headline": "Springs squeeze the [fin brakes]",
+      "say": "Then, like your bike's brakes, springs squeeze the fin brakes shut.",
+      "picture": "Example vignette: the same bicycle brake rig - the V-brake arms and return spring snap the rubber pads onto the rim and the wheel stops dead. Match-cut to the coaster's steel fin sliding between a pair of fin-brake calipers: heavy coil springs squeeze the graphite pads tight onto the fin, the fin stops dead, and the empty cobalt car rocks gently once in the station light.",
+      "analogy": "your bike's brakes",
+      "terms": [
+        "fin brakes"
+      ],
+      "captions": [
+        "Then, like your",
+        "bike's brakes,",
+        "springs squeeze",
+        "the [fin brakes]",
+        "shut."
+      ],
+      "capAt": [
+        [
+          24.32,
+          25.187
+        ],
+        [
+          25.187,
+          25.909
+        ],
+        [
+          25.909,
+          26.486
+        ],
+        [
+          26.486,
+          27.353
+        ],
+        [
+          27.353,
+          28.017
+        ]
+      ]
+    },
+    {
+      "start": 28.4,
+      "end": 36.0,
+      "motif": "payoff",
+      "headline": "Magnets slow. Springs [stop].",
+      "say": "So magnets slow you down, and springs hold you still. Your car stops dead every time.",
+      "picture": "Pull-back along the brake run at golden hour: the copper fins glide out from between the magnets, the caliper springs lock the steel fin in the station; the camera rises past the bicycle rig on its plinth to the opening wide lagoon view of the parked train under sunlit clouds as the end card lands.",
+      "captions": [
+        "So magnets slow",
+        "you down, and",
+        "springs hold you",
+        "still.",
+        "Your car [stops]",
+        "dead every time."
+      ],
+      "capAt": [
+        [
+          28.52,
+          29.371
+        ],
+        [
+          29.371,
+          30.222
+        ],
+        [
+          30.222,
+          31.073
+        ],
+        [
+          31.073,
+          31.726
+        ],
+        [
+          31.726,
+          32.577
+        ],
+        [
+          32.577,
+          33.797
+        ]
+      ]
+    }
+  ],
+  "review": {
+    "score": 100,
+    "warnings": [],
+    "zack": {
+      "pass": true,
+      "passed": 34,
+      "total": 34,
+      "failed": []
+    }
+  }
+}
