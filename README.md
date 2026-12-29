@@ -1,6 +1,6 @@
 # coaster-render
 
-Blender 4.5 (Cycles CPU) render sources, caption script/timing, caption font and soundtrack for two
+Blender 4.5 (Cycles CPU) render sources, caption script/timing, caption font and soundtrack for three
 portrait explainer films.
 
 ## Film #1 - "why-roller-coasters-cant-fall-off" (coaster/)
@@ -16,3 +16,15 @@ portrait explainer films.
   end card), muxes brakes/cloud/soundtrack.mp3 and uploads film-brakes (how-roller-coasters-stop.mp4
   + poster jpg) and qa-brakes artifacts.
 - Inputs: brakes/cloud/{script.json,timing.json,soundtrack.mp3}; assets in brakes/assets/{glb,fonts,person}.
+
+## Film #3 - "how-roller-coasters-launch" (launch/, label: launch; 795 frames, 26.5 s)
+- render-launch.yml: same chunked Cycles render for launch/build_scene.py (default frames 0-794).
+  launch/l_common.py reuses the brakes/ modules in this repo (c_common, c_track, c_train, c_riders,
+  c_park, c_sparks, ...) and the same assets under brakes/assets.
+- assemble-launch.yml: runs launch/compose_frames.py (Poppins captions with gold [highlights], launch
+  0-80 km/h HUD in S5 and drag 80-20 km/h HUD in S9, POWER ON/OFF chip, S1/S6/S8/S10 stamps, S2
+  glitch + title, "Final stop uses other brakes." note, end card), muxes
+  launch/cloud/soundtrack.mp3 and uploads film-launch (how-roller-coasters-launch.mp4 + poster jpg)
+  and qa-launch artifacts.
+- Inputs: launch/cloud/{script.json,timing.json,soundtrack.mp3}; launch/audio_calm.py is the calm
+  narration soundtrack builder (Fish Audio, calm fit, music bed + Foley + loudness master).
