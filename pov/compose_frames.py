@@ -353,8 +353,8 @@ class Captions:
 
     def state(self, t):
         if t >= self.end_start - 1e-9:
-            e = ease_out((t - self.end_start) / 0.3)
-            return {"text": self.end_text, "rise": (1.0 - e) * RISE, "end": True}
+            # the end card lockup draws the statement itself; no caption under it (no ghost text)
+            return {"text": "", "rise": 0.0, "end": True}
         idx = 0
         for i, b in enumerate(self.beats):
             if b["start"] <= t < b["end"]:

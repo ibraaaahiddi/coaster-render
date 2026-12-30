@@ -103,7 +103,8 @@ def build_orbit():
 
     # orbit ring: dim full ring + bright trail revealed up to the marker
     A0, A1 = 1.05, -2.75
-    ring, _, _ = K.add_arc_tube("o_ring", Cc, ORBIT_R, A1, A0, ORB_N, m_dim, coll, tube_r=0.50, n=160)
+    m_ringb = K.mat_emit("o_ringb", (0.36, 0.56, 1.0), 1.5)
+    ring, _, _ = K.add_arc_tube("o_ring", Cc, ORBIT_R, -math.pi, math.pi, ORB_N, m_dim, coll, tube_r=0.50, n=240)
     ring.data.bevel_depth = 0.50
     trail, _, _ = K.add_arc_tube("o_trail", Cc, ORBIT_R, A0, A1, ORB_N, m_trail, coll, tube_r=0.55, n=200)
     glow, _, _ = K.add_arc_tube("o_glow", Cc, ORBIT_R, A0, A1, ORB_N, m_gold, coll, tube_r=0.90, n=200)
@@ -119,7 +120,7 @@ def build_orbit():
         root.hide_render = True
 
     S["orbit"] = {"coll": coll, "earth": earth, "clouds": clouds, "atmo": atmo, "atmo2": atmo2,
-                  "ring": ring, "trail": trail, "glow": glow, "marker": marker, "halo": halo,
+                  "ring": ring, "ring_hi": m_ringb, "ring_lo": m_dim, "trail": trail, "glow": glow, "marker": marker, "halo": halo,
                   "fwd": fwd, "grav": grav, "C": Cc, "A0": A0, "A1": A1}
     return coll
 

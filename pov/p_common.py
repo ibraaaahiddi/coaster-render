@@ -116,9 +116,10 @@ def lens_for(shot, frame, f0, f1):
     if shot == "S4":
         return lerp(72.0, 64.0, smoothstep(0.1, 0.7, u))     # rushes in, then holds
     if shot == "S5":
-        return lerp(70.0, 66.0, smoothstep(0.0, 0.8, u))
+        # widens through the dive, then settles as the dive flares out onto the path
+        return lerp(lerp(64.0, 76.0, smoothstep(0.0, 0.62, u)), 62.0, smoothstep(0.64, 1.0, u))
     if shot == "S6":
-        return 64.0
+        return lerp(lerp(66.0, 72.0, smoothstep(0.0, 45.0 / 100.0, u)), 68.0, smoothstep(0.62, 1.0, u))
     if shot == "S7":
         return lerp(38.0, 40.0, u)
     return 40.0

@@ -6,7 +6,7 @@
 import math
 
 import bpy
-from mathutils import Vector
+from mathutils import Vector, Quaternion
 
 import p_common as C
 import p_core as K
@@ -257,100 +257,203 @@ def apply_s34(frame, f0, f1, shot):
 
 
 # =========================================================================== S5/S6 orbit
+# The owner's steer: these beats must feel like the NEXT, BIGGER FALLS (no air, nothing
+# to stop you), with the orbit path only resolving at the end of each beat.  So the
+# camera is first-person throughout: it dives at the planet, pulls out skating over a
+# gold path that shoots out ahead of it, and (S6) falls again, flips over to show the
+# sideways motion, then pulls back to reveal the path wrapping all the way around Earth.
 def _show_arrow(arrow, vis):
     """Hide/show an arrow root AND its shaft/head children (hiding a parent empty does not hide children)."""
     for ob in arrow:
         ob.hide_render = not vis
 
 
-def _orbit_cam(a_m, back, h, ahead, h2, roll, fov):
-    """Orbit POV camera, defined relative to the marker azimuth a_m.
-    The camera rides 'back' radians behind the marker and h above the orbit ring,
-    aimed ahead of the marker and pulled h2 off the ring, with 'outward' as screen up
-    (so the planet sits below the frame like a horizon, and forward is up the screen)."""
-    O = S["orbit"]
-    Cc = O["C"]
-    cam_az = a_m + back
-    pos = W2.orbit_point(Cc, W2.ORBIT_R, cam_az) + W2.orbit_out(cam_az) * h
-    tgt = W2.orbit_point(Cc, W2.ORBIT_R, a_m - ahead) + W2.orbit_out(a_m - ahead) * h2
-    K.set_camera_basis(pos, tgt - pos, W2.orbit_out(cam_az), roll, fov)
-    return pos
+def _orbit_env():
+    K.set_world((0.002, 0.004, 0.016), (0.010, 0.022, 0.070), 1.0, stars=1.0, star_bright=6.0)
+    sd = (0.48, -0.52, 0.71)
+    K.set_sun(sd, 4.2, (1.0, 0.96, 0.90), 1.0)
+    return sd
 
 
-def apply_s56(frame, f0, f1, shot):
+def _ring_cam(a, r_abs, theta_deg, roll, fov, yaw_deg=0.0, pitch_deg=0.0):
+    """First-person camera at azimuth a on the orbit ring, radius r_abs from the planet
+    centre.  The view axis is tilted theta_deg off nadir toward the direction of travel:
+    theta 12 = looking down at the whole planet from far above, theta 55 = diving with the
+    surface filling the frame, theta 70-78 = level, limb as the horizon.  'Ahead' (travel)
+    is up the frame, so the ground streams down toward the lens."""
     O = S["orbit"]
     Cc = O["C"]
+    out = W2.orbit_out(a)
+    tan = W2.orbit_tangent(a)
+    pos = Cc + out * r_abs
+    th = math.radians(theta_deg + pitch_deg)
+    fwd = (-out * math.cos(th) + tan * math.sin(th))
+    if yaw_deg:
+        ya = math.radians(yaw_deg)
+        fwd = fwd * math.cos(ya) + out.cross(tan) * math.sin(ya)
+    fwd.normalize()
+    up_des = out * math.sin(th) + tan * math.cos(th)
+    K.set_camera_basis(pos, fwd, up_des, roll, fov)
+    return pos, out, tan
+
+
+def _set_trail(a_head, trail_r=1.25, glow_r=2.6):
+    O = S["orbit"]
+    k = C.clamp((O["A0"] - a_head) / (O["A0"] - O["A1"]))
+    K.set_curve_reveal(O["trail"], k)
+    K.set_curve_reveal(O["glow"], k)
+    O["trail"].data.bevel_depth = trail_r
+    O["glow"].data.bevel_depth = glow_r
+    return k
+
+
+S5_FALL_U = 0.66                 # dive ends, the path pulls you out
+S5_A = (0.36, -0.34)             # camera azimuth: start -> end
+S5_R = (2600.0, 716.0)           # radius from the planet centre: far above -> over the ring
+S6_A = (-0.34, -1.16)
+
+
+def _orbit_overview(a, r_abs, psi_deg, spin_deg=0.0):
+    """Diagram-free 3D overview: camera lifted psi_deg above the orbit plane, looking
+    down at the planet (so the gold ring reads as an ellipse around it).  Returns the
+    position, forward and up vectors in world space."""
+    O = S["orbit"]
+    Cc = O["C"]
+    out = W2.orbit_out(a)
+    N = W2.ORB_N
+    ps = math.radians(psi_deg)
+    pos = Cc + (out * math.cos(ps) + N * math.sin(ps)) * r_abs
+    fwd = (Cc - pos).normalized()
+    up_des = (-out * math.sin(ps) + N * math.cos(ps)).normalized()
+    if spin_deg:
+        up_des = Quaternion(fwd, math.radians(spin_deg)) @ up_des
+    return pos, fwd, up_des
+
+
+def _pov_vectors(a, r_abs, theta_deg, yaw_deg=0.0, pitch_deg=0.0):
+    O = S["orbit"]
+    Cc = O["C"]
+    out = W2.orbit_out(a)
+    tan = W2.orbit_tangent(a)
+    pos = Cc + out * r_abs
+    th = math.radians(theta_deg + pitch_deg)
+    fwd = (-out * math.cos(th) + tan * math.sin(th))
+    if yaw_deg:
+        ya = math.radians(yaw_deg)
+        fwd = fwd * math.cos(ya) + out.cross(tan) * math.sin(ya)
+    fwd.normalize()
+    up_des = out * math.sin(th) + tan * math.cos(th)
+    return pos, fwd, up_des
+
+
+def _set_ring(vis, hi=0.0):
+    """Show the full orbit ring; hi 0..1 swaps to the brighter material and thickens it."""
+    O = S["orbit"]
+    O["ring"].hide_render = not vis
+    if vis:
+        O["ring"].data.bevel_depth = 0.55 + 1.0 * hi
+        mat = O["ring_hi"] if hi > 0.5 else O["ring_lo"]
+        if O["ring"].data.materials[0] != mat:
+            O["ring"].data.materials[0] = mat
+
+
+def apply_s5(frame, f0, f1, u):
+    O = S["orbit"]
+    t = frame / float(C.FPS)
+    fl = C.clamp(u / S5_FALL_U)                      # 0..1 across the dive
+    kc = C.smoothstep(S5_FALL_U, 1.0, u)             # pull-out
+    # free fall: distance fallen grows with the square of time, so the planet swells slowly
+    # and then rushes up into the frame
+    r_abs = S5_R[1] + (S5_R[0] - S5_R[1]) * (1.0 - fl ** 2.0) + 44.0 * kc
+    a = S5_A[0] + (S5_A[1] - S5_A[0]) * (0.30 * fl ** 1.5 + 0.70 * C.smoothstep(0.45, 1.0, u))
+    theta = C.lerp(12.0, 54.0, fl ** 1.2) + 2.0 * kc
+    fov = C.lens_for("S5", frame, f0, f1)
+    yaw, pit = C.sway(frame, 0.5, 0.9)
+    # speed shake builds with the fall and eases off as the dive flares out into the path
+    sh = (fl ** 2) * (1.0 - 0.6 * kc)
+    roll = 2.0 * math.sin(u * 4.2 + 0.3) * (1.0 - 0.45 * kc) + 1.1 * yaw + 1.5 * sh * math.sin(t * 31.0)
+    yaw_off = C.lerp(2.0, 15.0, C.smoothstep(0.30, 0.80, u))   # trail slides off to one side
+    pos, fwd, up_des = _pov_vectors(a, r_abs, theta, yaw_off + 1.6 * yaw + 2.6 * sh * math.sin(t * 23.0 + 0.4),
+                                    0.7 * pit + 2.0 * sh * math.sin(t * 27.0))
+    # the gold path shoots out ahead of you as the dive bends into an orbit
+    span = C.lerp(0.0, 1.95, C.smoothstep(0.50, 1.0, u))
+    _set_trail(a - span, trail_r=0.95, glow_r=1.5 + 0.5 * kc)
+    if kc > 0.0:
+        # ease up and back above the orbit plane so the path ahead reads as a curve
+        # sweeping around the planet instead of a line seen end-on
+        p_o, f_o, u_o = _orbit_overview(a - span + 0.42, 1560.0, 33.0, 6.0 * kc)
+        pos = pos.lerp(p_o, kc)
+        fwd = fwd.lerp(f_o, kc).normalized()
+        up_des = up_des.lerp(u_o, kc)
+    K.set_camera_basis(pos, fwd, up_des, roll, fov + 0.5 * pit)
+    O["marker"].hide_render = True
+    O["halo"].hide_render = True
+    _show_arrow(O["fwd"], False)
+    _show_arrow(O["grav"], False)
+    _set_ring(u >= 0.70, 0.0)
+    O["earth"].rotation_euler = (0.0, 0.0, 0.95 + 0.030 * (frame - 441) / 30.0)
+    O["clouds"].rotation_euler = (0.0, 0.0, 0.95 + 0.034 * (frame - 441) / 30.0)
+    _orbit_env()
+    return {"shot": "S5", "t": t, "fov": fov}
+
+
+# S6 timeline (u): 0-0.30 still falling (tip back into the dive); 0.24-0.72 the sideways
+# bank (ground slides across the frame, green 'sideways' + orange 'falling' arrows on the
+# path ahead of you); 0.62-1.0 pull-out, rising above the orbit plane so the gold path
+# reads as a ring wrapped around the Earth.
+def apply_s6(frame, f0, f1, u):
+    O = S["orbit"]
     t = frame / float(C.FPS)
     O["earth"].rotation_euler = (0.0, 0.0, 0.95 + 0.030 * (frame - 441) / 30.0)
     O["clouds"].rotation_euler = (0.0, 0.0, 0.95 + 0.034 * (frame - 441) / 30.0)
 
-    if shot == "S5":
-        u = C.beat_u(frame, f0, f1)
-        fov = C.lens_for("S5", frame, f0, f1)
-        a_m = C.lerp(0.66, -0.92, C.smoothstep(0.0, 1.0, u))
-        back = C.lerp(0.13, 0.085, u)
-        h = C.lerp(32.0, 18.0, u)
-        ahead = C.lerp(0.34, 0.30, u)
-        h2 = C.lerp(-28.0, -20.0, u)
-        yaw, pit = C.sway(frame, 0.5, 0.9)
-        roll = 4.0 * math.sin(u * 2.6 + 0.3) + 1.2 * yaw
-        _orbit_cam(a_m, back, h, ahead, h2, roll, fov + 0.6 * pit)
-        # marker rides the orbit; trail follows behind it
-        mp = W2.orbit_point(Cc, W2.ORBIT_R, a_m)
-        O["marker"].location = mp
-        O["halo"].location = mp
-        a_head = min(a_m, O["A0"])
-        k = (O["A0"] - a_head) / (O["A0"] - O["A1"])
-        K.set_curve_reveal(O["trail"], k)
-        K.set_curve_reveal(O["glow"], k)
-        # trail glow is thin early, fuller as the orbit path builds
-        O["glow"].data.bevel_depth = 0.70 + 0.45 * C.smoothstep(0.0, 0.8, u)
-        _show_arrow(O["fwd"], False)
-        _show_arrow(O["grav"], False)
-        K.set_world((0.002, 0.004, 0.016), (0.010, 0.022, 0.070), 1.0, stars=1.0, star_bright=6.0)
-        sd = (0.48, -0.52, 0.71)
-        K.set_sun(sd, 4.2, (1.0, 0.96, 0.90), 1.0)
-        return {"shot": shot, "t": t, "fov": fov}
-
-    # ---- S6: arrows explain the orbit, then resolve into the gold path while the Earth slides
-    u = C.beat_u(frame, f0, f1)
-    fov = 64.0
-    a_m = C.lerp(-0.92, -1.10, C.smoothstep(0.0, 1.0, u))
-    kb = C.smoothstep(0.42, 1.0, u)
-    back = C.lerp(0.115, 0.30, kb)
-    h = C.lerp(36.0, 64.0, kb)
-    ahead = C.lerp(0.45, 0.32, kb)
-    h2 = C.lerp(-50.0, -20.0, kb)
+    # azimuth: skimming forward, sprinting through the bank, easing in the pull-out
+    a = S6_A[0] + (S6_A[1] - S6_A[0]) * (0.22 * u + 0.48 * C.smoothstep(0.22, 0.72, u)
+                                         + 0.30 * C.smoothstep(0.62, 1.0, u))
+    kd = C.smoothstep(0.0, 0.30, u)                 # tip back into the dive
+    kb = C.smoothstep(0.24, 0.72, u)                # bank over (sideways)
+    kp = C.smoothstep(0.62, 1.0, u)                 # pull out and up (overview)
+    fov = C.lens_for("S6", frame, f0, f1)
     yaw, pit = C.sway(frame, 0.4, 0.6)
-    roll = C.lerp(-3.0, 2.0, kb) + 1.0 * yaw
-    _orbit_cam(a_m, back, h, ahead, h2, roll, fov + 0.5 * pit)
-    mp = W2.orbit_point(Cc, W2.ORBIT_R, a_m)
-    O["marker"].location = mp
-    O["halo"].location = mp
-    a_head = min(a_m, O["A0"])
-    k = (O["A0"] - a_head) / (O["A0"] - O["A1"])
-    # the gold path only lights up once the arrows resolve into it
-    k_tr = C.smoothstep(0.46, 0.90, u)
-    K.set_curve_reveal(O["trail"], k_tr)
-    K.set_curve_reveal(O["glow"], k_tr)
-    O["glow"].data.bevel_depth = 1.0
+    roll = C.lerp(-52.0 * kb, 0.0, kp) + 1.4 * yaw + 2.5 * kd * (1.0 - kb) * math.sin(t * 29.0)
 
-    # arrows: grow in (0.04..0.22), hold, shrink into the path (0.44..0.66)
-    grow = C.smoothstep(0.04, 0.22, u) * (1.0 - C.smoothstep(0.44, 0.66, u))
-    fwd_vis = grow > 0.01
-    tan = W2.orbit_tangent(a_m)          # direction of travel (decreasing a)
-    inward = -W2.orbit_out(a_m)
-    _show_arrow(O["fwd"], fwd_vis)
-    _show_arrow(O["grav"], fwd_vis)
-    if fwd_vis:
-        fl = max(8.0, 100.0 * grow)
+    # POV pose (in-plane, skating over the path)
+    r_pov = 760.0 - 46.0 * kd * (1.0 - 0.35 * kb) + 26.0 * kb
+    th_pov = 57.0 - 22.0 * kd + 14.0 * kb
+    yaw_pov = 15.0 * (1.0 - kb) - 9.0 * kb + 3.0 * kb * (1.0 - kp) * math.sin(t * 19.0 + 0.7)
+    p0, f0v, u0 = _pov_vectors(a, r_pov, th_pov, yaw_pov + 1.2 * yaw, 0.6 * pit)
+    # overview pose (lifted above the orbit plane, looking back at the planet so the whole
+    # gold trail and the dim ring wrap around it)
+    p1, f1v, u1 = _orbit_overview(a + 1.05, 1780.0, 40.0, 0.0)
+    pos = p0.lerp(p1, kp)
+    fwd = f0v.lerp(f1v, kp).normalized()
+    up_des = u0.lerp(u1, kp)
+    K.set_camera_basis(pos, fwd, up_des, roll, fov + 0.5 * pit)
+
+    # gold path keeps filling in ahead of you, wrapping around the planet
+    span = C.lerp(1.95, 2.7, C.smoothstep(0.30, 1.0, u))
+    _set_trail(a - span, trail_r=0.95, glow_r=2.0)
+    # the two motions are drawn on the path just ahead of you: green along the path
+    # (sideways) and orange straight down at the planet (falling)
+    O["marker"].hide_render = True
+    O["halo"].hide_render = True
+    a_h = a - 0.52
+    mp = W2.orbit_point(O["C"], W2.ORBIT_R, a_h)
+    grow = C.smoothstep(0.26, 0.46, u) * (1.0 - C.smoothstep(0.66, 0.86, u))
+    vis = grow > 0.01
+    _show_arrow(O["fwd"], vis)
+    _show_arrow(O["grav"], vis)
+    if vis:
+        tan = W2.orbit_tangent(a_h)
+        inward = -W2.orbit_out(a_h)
+        fl = max(8.0, 120.0 * grow)
         K.set_arrow(O["fwd"][0], mp, mp + tan * fl)
-        gl = max(6.0, 46.0 * grow)
+        gl = max(6.0, 62.0 * grow)
         K.set_arrow(O["grav"][0], mp, mp + inward * gl)
-    K.set_world((0.002, 0.004, 0.016), (0.010, 0.022, 0.070), 1.0, stars=1.0, star_bright=6.0)
-    sd = (0.48, -0.52, 0.71)
-    K.set_sun(sd, 4.2, (1.0, 0.96, 0.90), 1.0)
-    return {"shot": shot, "t": t, "fov": fov}
+    # the full ring completes the picture in the overview
+    _set_ring(u >= 0.80, C.smoothstep(0.84, 1.0, u))
+    _orbit_env()
+    return {"shot": "S6", "t": t, "fov": fov}
 
 
 # =========================================================================== S7/S8 Moon distance
@@ -363,16 +466,20 @@ def apply_s78(frame, f0, f1, shot):
     M["moon"].rotation_euler = (0.0, 0.0, 0.55 + 0.03 * (frame - 705) / 30.0)
     M["moon"].hide_render = False
 
-    # static diagram camera centred on the Earth (set x offset must be applied here)
-    cam_pos = Vector((X, -120.0, 0.0))
-    tgt = Vector((X, 0.0, 0.0))
+    # S7 opens tight on the Earth and yanks back to the diagram framing (which is also
+    # S8's camera, so the cut between them is seamless); S8 eases in a little further.
     u = C.beat_u(frame, f0, f1)
     n = len(M["dashes"])
     u_dir, v_dir = M["dash_u"], M["dash_v"]
 
     if shot == "S7":
         fov = C.lens_for("S7", frame, f0, f1)
-        K.set_camera(cam_pos, tgt, fov, 0.0)
+        kb = C.ease_out(C.clamp(u / 0.55)) if hasattr(C, "ease_out") else (1.0 - (1.0 - C.clamp(u / 0.55)) ** 2.2)
+        dist = C.lerp(27.0, 120.0, kb)
+        swayx = 16.0 * (1.0 - kb)
+        cam_pos = Vector((X + 3.0 * swayx, -dist, 2.0 * swayx))
+        tgt = Vector((X, 0.0, 0.0))
+        K.set_camera(cam_pos, tgt, fov, C.lerp(-9.0, 0.0, kb))
         # Moon slides in from the upper right, easing to rest
         slide = 1.0 - C.smoothstep(0.0, 0.46, u)
         e_in = slide * slide
@@ -389,6 +496,9 @@ def apply_s78(frame, f0, f1, shot):
             K.set_curve_reveal(M["paths"][key]["ob"], 0.0)
     else:
         fov = 40.0
+        dist = 120.0 - 9.0 * C.smoothstep(0.0, 1.0, u)
+        cam_pos = Vector((X, -dist, 0.0))
+        tgt = Vector((X, 0.0, 0.0))
         K.set_camera(cam_pos, tgt, fov, 0.0)
         M["moon"].location = Mo
         for ob in M["dashes"]:
@@ -420,8 +530,10 @@ def apply_frame(frame):
         info = apply_s2(frame, f0, f1)
     elif shot in ("S3", "S4"):
         info = apply_s34(frame, f0, f1, shot)
-    elif shot in ("S5", "S6"):
-        info = apply_s56(frame, f0, f1, shot)
+    elif shot == "S5":
+        info = apply_s5(frame, f0, f1, C.beat_u(frame, f0, f1))
+    elif shot == "S6":
+        info = apply_s6(frame, f0, f1, C.beat_u(frame, f0, f1))
     else:
         info = apply_s78(frame, f0, f1, shot)
     info["frame"] = frame
