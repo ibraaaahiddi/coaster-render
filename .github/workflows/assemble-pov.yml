@@ -300,7 +300,8 @@ jobs:
           crop(520, (0.0, 0.72, 1.0, 0.94), "qa/crop_caption_chip.jpg")
           crop(890, (0.0, 0.30, 1.0, 0.72), "qa/crop_endcard.jpg")
           for p in sorted(os.listdir("qa")): print(p, os.path.getsize("qa/" + p))
-          PY      - uses: actions/upload-artifact@v4
+          PY
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: qa-${{ inputs.label }}
