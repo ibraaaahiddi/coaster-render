@@ -1,0 +1,138 @@
+{
+  "id": "falling-pov-rooftop-to-moon",
+  "kicker": "Falling POV - heights explained",
+  "badge": "30-second 3D explainer",
+  "endCard": "Speed + path\ndecide where you go.",
+  "duration": 30,
+  "standard": "reference",
+  "theme": "fallingpov",
+  "topic": "Falling POV: from a rooftop to the Moon's distance",
+  "footnote": "Illustrative graphics - each height is a separate imagined drop, not one fall.",
+  "palette": {
+    "bgTop": "#02040c",
+    "bgMid": "#061530",
+    "bgLow": "#0a2c5a",
+    "horizon": "#6fc0ff",
+    "accent": "#ffc63a",
+    "orb": "#eaf6ff",
+    "wave": "#2c7be5"
+  },
+  "audio": {
+    "voice": "en-US-GuyNeural",
+    "provider": "fish",
+    "voiceId": "2238393a217d405198c3a8e4023d1e5c",
+    "mix": "remake",
+    "mood": "wonder",
+    "minRate": 3,
+    "musicGain": 0
+  },
+  "story": {
+    "idea": "Each height is a separate imagined starting point for a first-person drop. Low down, speed stays low: a fall from a rooftop lasts only seconds. Higher up there is more time for gravity to speed you up, but air drag builds and limits a skydiver to about 200 km/h (about 55 m/s) near the ground. Above the atmosphere there is no air drag to set that limit - and in orbit you are still falling, just moving sideways fast enough to keep missing Earth. At the Moon's distance there is no simple step-off: your speed and path decide what happens.",
+    "spine": "Rooftop: the drop lasts seconds -> higher up, gravity has more time to accelerate you -> in air, drag builds and limits your speed (about 200 km/h) -> near the ground a skydiver reaches terminal velocity -> above the atmosphere there is no air drag to set that limit -> in orbit you keep falling sideways fast enough to miss Earth -> at the Moon's distance there is no simple step-off -> speed and path decide where you go.",
+    "turn": "beat 5 (19.0-23.5 s): falling sideways so fast that the ground keeps curving away is what an orbit is.",
+    "number": "terminal velocity about 55 m/s (about 200 km/h); Karman line 100 km; LEO about 400 km; Moon mean distance 384,400 km.",
+    "question": "What happens if you fall from higher and higher starting points?",
+    "instinct": "Falling further simply means falling faster, all the way down.",
+    "ending": "Speed + path decide where you go - the Moon is in orbit.",
+    "ledger": "Standard physics values: g = 9.81 m/s^2; belly-to-earth skydiver terminal velocity about 55 m/s (about 195-200 km/h); stratosphere about 10-50 km; Karman line 100 km; ISS / LEO about 400 km at about 7.7 km/s; Moon mean distance from Earth's centre 384,400 km (about 30 Earth diameters); Earth radius 6,371 km. Readout: speed climbs to about 200 km/h and holds while air drag builds, then continues climbing where drag falls away. No ground impact is shown; each height is a separate imagined start (disclosed on screen and in the description)."
+  },
+  "beats": [
+    {
+      "start": 0,
+      "end": 3,
+      "motif": "rooftop",
+      "headline": "Falling POV: from a rooftop",
+      "say": "From a rooftop, the drop lasts seconds.",
+      "picture": "First-person view over the roof edge of a tall building, looking straight down at the street far below; the camera leans over, tips forward and begins a short plunge; cut to black just before the street.",
+      "captions": [
+        "From a [rooftop],",
+        "the drop lasts seconds."
+      ]
+    },
+    {
+      "start": 3,
+      "end": 7.2,
+      "motif": "clouds",
+      "headline": "Cloud layer ~10 km",
+      "say": "Go higher, and gravity has more time to accelerate you.",
+      "picture": "A fresh POV start above the clouds: the camera pitches down through a gap in a white cloud deck; the ground is a distant patchwork. The speed readout starts climbing.",
+      "captions": [
+        "Go higher, and [gravity] has",
+        "more time to accelerate you."
+      ]
+    },
+    {
+      "start": 7.2,
+      "end": 10.9,
+      "motif": "strato",
+      "headline": "Stratosphere",
+      "say": "But in air, drag builds and limits your speed.",
+      "picture": "Above the blue atmosphere the horizon curves clearly; the POV drops toward thinner air while the speed readout climbs to about 200 km/h and holds. Tag: AIR DRAG: BUILDING.",
+      "captions": [
+        "But in [air], drag builds",
+        "and limits your speed."
+      ]
+    },
+    {
+      "start": 10.9,
+      "end": 14.7,
+      "motif": "edge",
+      "headline": "~100 km: edge of space",
+      "say": "Near the ground, a skydiver can reach terminal velocity.",
+      "picture": "A fresh POV drop near the edge of space: black sky above, the blue atmospheric rim below narrows; the camera accelerates then holds. The readout continues climbing past 200 km/h; tag: AIR DRAG: DECREASING.",
+      "captions": [
+        "Near the ground, a skydiver",
+        "can reach terminal velocity."
+      ]
+    },
+    {
+      "start": 14.7,
+      "end": 19,
+      "motif": "leo",
+      "headline": "Low Earth orbit ~400 km",
+      "say": "Above the atmosphere, there's no air drag to set that limit.",
+      "picture": "Cut to Earth below from orbital altitude: the POV moves forward and down, but sideways motion carries it around the planet; a clean curved arrow traces an orbit around Earth. Tag: NO AIR DRAG - NO LIMIT.",
+      "captions": [
+        "Above the atmosphere,",
+        "there's [no air drag] to set that limit."
+      ]
+    },
+    {
+      "start": 19,
+      "end": 23.5,
+      "motif": "orbitx",
+      "headline": "Still falling, moving sideways",
+      "say": "In orbit, you're still falling, sideways fast enough to keep missing Earth.",
+      "picture": "The POV continues along the curved path; Earth slides across the frame instead of rushing up. Two simple arrows - forward motion and gravity - resolve into one curved orbit.",
+      "captions": [
+        "In orbit, you're still [falling],",
+        "sideways fast enough",
+        "to keep missing Earth."
+      ]
+    },
+    {
+      "start": 23.5,
+      "end": 27,
+      "motif": "moon",
+      "headline": "Moon's mean distance ~384,400 km",
+      "say": "At the Moon's distance, there's no simple step-off.",
+      "picture": "Pull back to a wide Earth-Moon view: Earth is a small blue disk in the distance, the grey Moon enters to set the scale, a faint dashed orbit ring links them.",
+      "captions": [
+        "At the [Moon's] distance,",
+        "there's no simple step-off."
+      ]
+    },
+    {
+      "start": 27,
+      "end": 30,
+      "motif": "paths",
+      "headline": "Speed + path decide what happens",
+      "say": "Your speed and path decide where you go.",
+      "picture": "The wide Earth-Moon view holds while a minimal orbital diagram draws three paths around Earth: too slow bends into the planet, just right circles it, too fast escapes. The Moon sits at its distance. Sub-label: The Moon is in orbit.",
+      "captions": [
+        "Your [speed and path]",
+        "decide where you go."
+      ]
+    }
+  ]
+}

@@ -28,3 +28,13 @@ portrait explainer films.
   and qa-launch artifacts.
 - Inputs: launch/cloud/{script.json,timing.json,soundtrack.mp3}; launch/audio_calm.py is the calm
   narration soundtrack builder (Fish Audio, calm fit, music bed + Foley + loudness master).
+
+## Film #4 - "falling-pov-rooftop-to-moon" (pov/, label: pov; 900 frames, 30.0 s, no music)
+- render-pov.yml: chunked Cycles (CPU) render for pov/build_scene.py (pov/p_*.py scene modules;
+  S1 rooftop, S2 clouds, S3/S4 planet limb, S5/S6 orbit, S7/S8 Moon-distance diagram).
+- assemble-pov.yml: runs pov/compose_frames.py (navy header banner, Poppins captions with gold
+  [highlights], footnote chip, cut flashes, wind streaks, bloom/grain/vignette, end card), muxes
+  pov/cloud/soundtrack.mp3 (narration + sfx, no music) and uploads film-pov
+  (falling-pov-rooftop-to-moon.mp4 + poster jpg) and qa-pov artifacts.
+- Inputs: pov/cloud/{script.json,timing.json,soundtrack.mp3}; pov/assets/fonts/poppins-800.ttf.
+
