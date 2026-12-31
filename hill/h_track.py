@@ -96,8 +96,8 @@ def _lawn_mat():
 
 def ensure_mats():
     S["mats"]["h_lawn"] = _lawn_mat()
-    _make_fx("h_ghost", "#ff4433", 0.0)
-    _make_fx("h_trace", "#ffc63a", 0.0)
+    _make_fx("h_ghost", "#ff2a14", 0.0)
+    _make_fx("h_trace", "#ffb21e", 0.0)
 
 
 # ---------------------------------------------------------------------------

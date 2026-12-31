@@ -510,15 +510,15 @@ def ghost_state(frame):
         red = seg(tl, 0.02, 0.22)
         out = 1.0 - seg(tl, 4.50, 4.70)
         if tl < t_stall:
-            em = 5.0 * seg(tl, 0.0, 0.10)
+            em = 2.6 * seg(tl, 0.0, 0.10)
         else:
             dt = tl - t_stall
-            em = max(14.0 * math.exp(-dt / 0.30), 5.2 + 1.6 * math.sin(dt * 9.0))
+            em = max(8.0 * math.exp(-dt / 0.30), 2.8 + 0.9 * math.sin(dt * 9.0))
         return m, em * out, red
     if shot == "S5":
         k = clamp(tl / GHOST_SHRINK)
         m = 1.0 - ease_in_out(k)
-        em = (5.2 + 1.6 * math.sin(tl * 9.0)) * (1.0 - k)
+        em = (2.8 + 0.9 * math.sin(tl * 9.0)) * (1.0 - k)
         if k >= 1.0:
             return 0.0, 0.0, 1.0
         return m, em, 1.0
