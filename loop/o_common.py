@@ -88,7 +88,7 @@ for _i in range(1, LOOP_N + 1):
     _RAW_V[_i] = _y
     _RAW_S[_i] = _RAW_S[_i - 1] + _r * _DPSI
 
-LOOP_SCALE = 26.0 / _RAW_V[LOOP_N]
+LOOP_SCALE = 26.0 / max(_RAW_V)   # the curve closes at v = 0; its top is at psi = pi (max(_RAW_V))
 LOOP_H = 26.0
 LOOP_U = [u * LOOP_SCALE for u in _RAW_U]
 LOOP_V = [v * LOOP_SCALE for v in _RAW_V]
