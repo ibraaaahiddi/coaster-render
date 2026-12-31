@@ -54,3 +54,8 @@ portrait explainer films.
 - Shots (30 fps): S1 0-100 POV approach, S2 101-222 blueprint, S3 223-333 POV into the loop,
   S4 334-475 side view (circle ghost vs teardrop), S5 476-607 POV wide bottom, S6 608-759 POV tight
   top, S7 760-878 crane, S8 879-923 end card ("Not a circle. / A teardrop.").
+
+## Hot-water-hits-ice loop (icecube/, label: loopice)
+- render-hotice.yml: chunked Cycles render for icecube/build_scene.py (360 frames @ 30 fps, 1080x1920).
+- assemble-hotice.yml: renumbers frames, muxes icecube/cloud/soundtrack.mp3, encodes the loop master + poster.
+
