@@ -237,11 +237,15 @@ def _pov_camera(frame, E, base, s_c, u, shot):
     import c_shots as CS
     # eye 2.4 m AHEAD of the train along the track (clear of the car body and the front
     # rider, which otherwise occlude the view once the track pitches over the drop)
-    yp, hp, _ = H.real_at(clamp(s_c + 2.4, 0.0, H.TOT - 1e-3))
+    yp, hp, thp = H.real_at(clamp(s_c + 2.4, 0.0, H.TOT - 1e-3))
     ya, ha, _ = H.real_at(clamp(s_c + 10.5, 0.0, H.TOT - 1e-3))
     w = 0.35 + 0.65 * u
-    pos = (0.30 + 0.03 * w * math.sin(frame * 1.9 + 0.4), yp,
-           hp + 1.78 + 0.02 * w * math.sin(frame * 2.3))
+    # offset along the track NORMAL (not world up): on the -62 deg drop a vertical
+    # offset would shrink to ~0.8 m perpendicular and bury the eye inside the car
+    dn = 1.85 + 0.02 * w * math.sin(frame * 2.3)
+    pos = (0.30 + 0.03 * w * math.sin(frame * 1.9 + 0.4),
+           yp - math.sin(thp) * dn,
+           hp + math.cos(thp) * dn)
     tgt = (0.0,
            0.72 * ya + 0.28 * H.Y_C2,
            0.72 * (ha + 1.2) + 0.28 * (H.H_C2 + 2.5))
@@ -310,9 +314,9 @@ def apply_frame(frame):
         CS.set_camera_local(E, pos, tgt, lerp(24.0, 25.0, us), 8.0, focus_l=fcar)
     elif shot == "S6":
         # 3/4 aerial along the layout: the staircase traces over the summits
-        pos = _lerp3((40.0, 4.0, 52.0), (38.0, 6.0, 51.0), us)
-        tgt = _lerp3((0.0, 45.0, 13.0), (0.0, 47.0, 13.0), us)
-        CS.set_camera_local(E, pos, tgt, lerp(21.0, 22.0, us), 9.0, focus_l=(0.0, 50.0, 10.0))
+        pos = _lerp3((40.0, 0.0, 52.0), (38.0, 2.0, 51.0), us)
+        tgt = _lerp3((0.0, 38.0, 13.0), (0.0, 40.0, 13.0), us)
+        CS.set_camera_local(E, pos, tgt, lerp(20.5, 21.5, us), 9.0, focus_l=(0.0, 50.0, 10.0))
     else:
         # S7 / S8: wide crane pull-back from the sunlit +x side, then hold
         k = smootherstep(0.0, 1.0, seg((frame - 760) / float(H.FPS), 0.0, 2.85))
