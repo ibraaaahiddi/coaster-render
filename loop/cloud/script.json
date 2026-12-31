@@ -1,6 +1,6 @@
 {
   "id": "why-coaster-loops-arent-circles",
-  "kicker": "Coaster POV - the teardrop loop",
+  "kicker": "Coaster loops - explained",
   "badge": "31-second 3D explainer",
   "endCard": "Not a circle.\nA teardrop.",
   "duration": 30.8,
@@ -42,9 +42,9 @@
       "start": 0,
       "end": 3.38,
       "motif": "approach",
-      "headline": "Front row: the teardrop loop",
+      "headline": "Heading for the loop",
       "say": "You're heading for a loop. It isn't a circle.",
-      "picture": "Front-row POV in the lead car of the cobalt train: golden-hour park, lagoon and trees rushing past, gloved hands gripping the restraint bar at the bottom of frame, a tall vertical loop filling the upper two-thirds ahead. A white outline traces the track profile; a dashed perfect circle ghosts over it for contrast and the real loop visibly sticks out of it - bulging wide at the bottom, narrow at the top. Wind streaks start.",
+      "picture": "Golden-hour 3/4 establishing shot from the sunlit approach side: the cobalt train (two cars, two riders) rounds the straight from the lower left toward the teardrop loop, which fills the right of the frame against the warm sky, the park skyline, giga coaster, trees and lagoon behind and below. The loop stands out at the top right of frame, wide at the bottom and tight at the top; the camera pushes in as the train reaches the foot of the loop.",
       "captions": [
         "You're heading",
         "for a [loop].",

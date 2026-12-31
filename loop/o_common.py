@@ -156,7 +156,7 @@ def loop_frame_pts(side=0.0, lift=0.0):
 # ---------------------------------------------------------------------------
 # Train choreography (hero car centre s along the ride path; pure function of frame)
 # ---------------------------------------------------------------------------
-S1_S0, S1_S1 = -46.0, -14.0
+S1_S0, S1_S1 = -30.6, -10.5              # S1: establishing shot, train on the approach
 S3_F_BOT = 246                        # S3: reaches the loop entry (s = 0) on this frame
 S3_S0 = -15.0
 S3_PSI1 = 2.72                        # S3 ends at 156 deg (climbing the far shoulder)
@@ -169,7 +169,7 @@ def train_s(frame):
     shot, f0, f1 = shot_at(frame)
     u = (frame - f0) / float(f1 - f0)
     if shot == "S1":
-        k = ease_in_out(0.15 * u + 0.85 * u * u)
+        k = 0.35 * u + 0.65 * u * u
         return lerp(S1_S0, S1_S1, k)
     if shot == "S2":
         return -30.0

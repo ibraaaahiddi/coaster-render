@@ -3,7 +3,8 @@
 Burns the 2D HUD over the raw Cycles frames of loop/render_frames.py (1080x1920, 30 fps, 924
 frames), mirroring the overlay kit of the reference stage:
 
-  * S1         navy header banner (kicker + main line, accent bar, pop-in) on the approach
+  * S1         navy header banner (kicker + main line, accent bar, pop-in) over the 3/4
+               establishing shot of the train heading for the loop
   * S2         opaque 2D blueprint side view: teardrop profile, ghost circle, wide-bottom and
                tight-top radius fans, travelling dot, captions, footnote chip
   * S3         banner + captions + speed bar (fast at the bottom, slow at the top)
@@ -66,8 +67,8 @@ FOOT = "Illustrative graphics - one generic teardrop loop, rounded figures."
 EC_FOOT = "Illustrative graphics - one generic teardrop loop, rounded figures"
 
 BEATS = [
-    {"id": "approach", "t0": 0.0, "t1": 3.38, "kicker": "COASTER POV · THE TEARDROP LOOP",
-     "main": "Front row: the teardrop loop", "accent": "#ffc63a",
+    {"id": "approach", "t0": 0.0, "t1": 3.38, "kicker": "COASTER LOOPS · EXPLAINED",
+     "main": "Heading for the loop", "accent": "#ffc63a",
      "caps": [(0.02, 0.457, "You're heading"), (0.457, 1.386, "for a [loop]."),
               (1.386, 1.818, "It isn't"), (1.818, 2.726, "a [circle].")]},
     {"id": "shape", "t0": 3.38, "t1": 7.43, "kicker": "THE SHAPE · RADIUS OF CURVATURE",

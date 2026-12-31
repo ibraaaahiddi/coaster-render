@@ -21,6 +21,9 @@ from c_materials import _make_fx
 TAU = 2.0 * math.pi
 _DPSI = TAU / O.LOOP_N
 _UP = Vector((0.0, 0.0, 1.0))
+# gold trace: floated just off the camera-side rail (+x) and above the rail plane so it
+# reads as a clean outline in the S7 crane view instead of hiding between the rails
+TRACE_OFF = Vector((0.62, 0.0, 0.42))
 
 
 def E_frame():
@@ -45,7 +48,50 @@ def _loop_rail_pt(psi, side):
 # ---------------------------------------------------------------------------
 # materials
 # ---------------------------------------------------------------------------
+def _lawn_mat():
+    """Mown-lawn material for the loop islet: two-tone noise patches + fine grass bump."""
+    import c_common as C0
+    m = bpy.data.materials.get("o_lawn")
+    if m is not None:
+        return m
+    m = bpy.data.materials.new("o_lawn")
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 0.16
+    nz.inputs["Detail"].default_value = 5.0
+    nz.inputs["Roughness"].default_value = 0.62
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    e0, e1 = ramp.color_ramp.elements[0], ramp.color_ramp.elements[1]
+    e0.position = 0.36
+    e0.color = (C0.srgb("#31602d")[0], C0.srgb("#31602d")[1], C0.srgb("#31602d")[2], 1.0)
+    e1.position = 0.68
+    e1.color = (C0.srgb("#568a3c")[0], C0.srgb("#568a3c")[1], C0.srgb("#568a3c")[2], 1.0)
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    nt.links.new(nz.outputs[0], ramp.inputs[0])
+    nt.links.new(ramp.outputs[0], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.94
+    try:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.25
+    except Exception:  # noqa: BLE001
+        pass
+    nz2 = nt.nodes.new("ShaderNodeTexNoise")
+    nz2.inputs["Scale"].default_value = 2.4
+    nz2.inputs["Detail"].default_value = 3.0
+    nz2.inputs["Roughness"].default_value = 0.6
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.22
+    bp.inputs["Distance"].default_value = 0.06
+    nt.links.new(tc.outputs["Object"], nz2.inputs["Vector"])
+    nt.links.new(nz2.outputs[0], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
+    return m
+
+
 def ensure_mats():
+    S["mats"]["o_lawn"] = _lawn_mat()
     _make_fx("o_ghost", "#e8f1ff", 0.0)
     _make_fx("o_glow_red", "#ff3030", 0.0)
     _make_fx("o_glow_blue", "#3fa4ff", 0.0)
@@ -178,14 +224,15 @@ def _build_columns(E, grp, M):
 
 
 def _build_islet(E, grp, M):
-    """Flat lawn island under the loop so the supports stand on ground, not the lagoon."""
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=16, radius=1.0,
-                                         location=(O.LX, O.LY + 2.0, O.ISLET_Z0))
+    """Low mown-lawn island under the loop so the supports stand on ground; kept tight
+    (x +-24, y -60..+52) so the lagoon shows around it from the side and crane shots."""
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=20, radius=1.0,
+                                         location=(O.LX, O.LY - 4.0, O.ISLET_Z0))
     ob = bpy.context.object
     ob.name = "loop_islet"
-    ob.scale = (56.0, 74.0, O.ISLET_H)
+    ob.scale = (24.0, 56.0, O.ISLET_H)
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    ob.data.materials.append(M["park_lawn"])
+    ob.data.materials.append(M["o_lawn"])
     ob.data.shade_smooth()
     grp.append(ob)
     return ob
@@ -212,10 +259,10 @@ def _build_trace(E, grp, M):
     for k in range(n):
         i0 = int(round(k * O.LOOP_N / float(n)))
         i1 = min(O.LOOP_N, int(round((k + 1) * O.LOOP_N / float(n))) + 2)
-        pts = [E @ _loop_rail_pt(min(j, O.LOOP_N) * _DPSI, 0.0) for j in range(i0, i1 + 1, 2)]
+        pts = [E @ (_loop_rail_pt(min(j, O.LOOP_N) * _DPSI, 0.0) + TRACE_OFF) for j in range(i0, i1 + 1, 2)]
         if len(pts) < 2:
             continue
-        ob = CT._rail_curve_open("o_trace_%03d" % k, pts, M["o_trace"], 0.16)
+        ob = CT._rail_curve_open("o_trace_%03d" % k, pts, M["o_trace"], 0.21)
         ob.hide_render = True
         grp.append(ob)
         segs.append(ob)
@@ -234,7 +281,8 @@ def _arc_pts(E, a0, a1, lift=0.16, n=36):
 def _build_glows(E, grp, M):
     red = CT._rail_curve_open("o_glow_red", _arc_pts(E, -0.56, 0.56, 0.17, 30), M["o_glow_red"], 0.15)
     blue = CT._rail_curve_open("o_glow_blue", _arc_pts(E, -0.60, 0.60, 0.22, 30), M["o_glow_blue"], 0.21)
-    gold = CT._rail_curve_open("o_glow_gold", _arc_pts(E, math.pi - 0.62, math.pi + 0.62, 0.17, 30), M["o_glow_gold"], 0.16)
+    # the top arc is seen from 1.5 m away in the S6 POV: short, thin and lifted clear of the spine
+    gold = CT._rail_curve_open("o_glow_gold", _arc_pts(E, math.pi - 0.45, math.pi + 0.45, 0.30, 30), M["o_glow_gold"], 0.085)
     for ob in (red, blue, gold):
         ob.hide_render = True
         grp.append(ob)
