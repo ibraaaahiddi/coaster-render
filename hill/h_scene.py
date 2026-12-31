@@ -227,20 +227,23 @@ def _look_rigid(base, pos_l, tgt_l, lens, fstop=6.3, focus_l=None, roll_deg=0.0)
     cam.data.shift_y = 0.0
 
 
-def _pov_camera(frame, base, u, shot):
-    """Front-row POV (lens in the right seat): gentle track chatter, the track ahead.
-    S2 is a placeholder (the composer's blueprint board covers the frame)."""
-    w = 0.35 + 0.65 * u
-    px, py, pz = POV_POS
+def _pov_camera(frame, E, base, s_c, u, shot):
+    """S2: placeholder POV hold (the composer's blueprint board covers the frame).
+    S3: crest-and-drop POV - a world-up eye riding the track, aimed along the drop with
+    hill 2's crest in the upper frame, so the horizon stays in shot as the car pitches over."""
     if shot == "S2":
         _look_rigid(base, POV_POS, (0.22, 3.3, 1.40), 18.4, 6.3, POV_FOCUS)
         return
-    # S3: crest -> the 30 m drop falls away -> the valley -> up toward hill 2
-    pos = (px + 0.004 * w * math.sin(frame * 1.9 + 0.3), py + 0.02 * u,
-           pz + 0.006 * w * math.sin(frame * 2.3) + 0.004 * w * math.sin(frame * 3.5 + 0.2))
-    tgt = (lerp(0.22, 0.16, u), 3.3, lerp(1.32, 1.16, u))
-    _look_rigid(base, pos, tgt, lerp(18.4, 17.0, u), 6.3, POV_FOCUS,
-                roll_deg=0.9 * w * math.sin(frame * 1.55 + 0.8))
+    import c_shots as CS
+    yp, hp, _ = H.real_at(clamp(s_c + 0.9, 0.0, H.TOT - 1e-3))
+    ya, ha, _ = H.real_at(clamp(s_c + 9.0, 0.0, H.TOT - 1e-3))
+    w = 0.35 + 0.65 * u
+    pos = (0.32 + 0.035 * w * math.sin(frame * 1.9 + 0.4), yp,
+           hp + 2.12 + 0.025 * w * math.sin(frame * 2.3))
+    tgt = (0.0,
+           0.70 * ya + 0.30 * H.Y_C2,
+           0.70 * (ha + 1.5) + 0.30 * (H.H_C2 + 2.5))
+    CS.set_camera_local(E, pos, tgt, lerp(18.4, 17.2, u), 6.3, focus_l=(0.0, ya, ha))
 
 
 # ---------------------------------------------------------------------------
@@ -278,7 +281,7 @@ def apply_frame(frame):
         drawn = max(1, drawn)
     for i, ob in enumerate(segs):
         _show(ob, i < drawn and fade > 0.01)
-    _set_em("h_trace", 1.7 * fade)           # AgX clips anything brighter to white; keep it gold
+    _set_em("h_trace", 1.15 * fade)          # AgX clips anything brighter to cream; keep it gold
 
     # ---- cameras ----------------------------------------------------------
     base = E @ HT.car_frame(clamp(s_c if kind == "real" else H.S_P1 + min(s_c, 0.0), 0.0, H.TOT - 1e-3))
@@ -286,11 +289,11 @@ def apply_frame(frame):
     if shot == "S1":
         # 3/4 establishing from the sunlit +x side: the lift hill fills the upper frame,
         # slow push-in while the train climbs
-        pos = _lerp3((36.0, 30.0, 12.0), (31.0, 27.0, 12.0), us)
-        tgt = _lerp3((0.0, -14.0, 14.0), (0.0, -11.0, 16.5), us)
-        CS.set_camera_local(E, pos, tgt, 24.0, 8.0, focus_l=fcar)
+        pos = _lerp3((32.0, 27.0, 11.0), (28.0, 24.0, 11.5), us)
+        tgt = _lerp3((0.0, -12.0, 15.0), (0.0, -9.0, 17.0), us)
+        CS.set_camera_local(E, pos, tgt, lerp(26.0, 27.5, us), 8.0, focus_l=fcar)
     elif shot in ("S2", "S3"):
-        _pov_camera(frame, base, u, shot)
+        _pov_camera(frame, E, base, s_c, u, shot)
     elif shot == "S4":
         # side 3/4 of hills 1 -> 2: the red ghost snaps hill 2 up to 30 m; re-frame toward
         # the ghost peak during the rise, then a slow push-in to the stall
@@ -305,14 +308,14 @@ def apply_frame(frame):
         CS.set_camera_local(E, pos, tgt, lerp(24.0, 25.0, us), 8.0, focus_l=fcar)
     elif shot == "S6":
         # 3/4 aerial along the layout: the staircase traces over the summits
-        pos = _lerp3((40.0, -8.0, 62.0), (39.0, -6.0, 61.0), us)
-        tgt = _lerp3((0.0, 68.0, 6.0), (0.0, 69.0, 6.0), us)
-        CS.set_camera_local(E, pos, tgt, lerp(22.5, 23.5, us), 9.0, focus_l=(0.0, 80.0, 8.0))
+        pos = _lerp3((38.0, 2.0, 56.0), (37.0, 4.0, 55.0), us)
+        tgt = _lerp3((0.0, 42.0, 8.0), (0.0, 44.0, 8.0), us)
+        CS.set_camera_local(E, pos, tgt, lerp(23.5, 24.5, us), 9.0, focus_l=(0.0, 50.0, 10.0))
     else:
         # S7 / S8: wide crane pull-back from the sunlit +x side, then hold
         k = smootherstep(0.0, 1.0, seg((frame - 760) / float(H.FPS), 0.0, 2.85))
-        pos = _lerp3((112.0, 14.0, 52.0), (152.0, 16.0, 70.0), k)
-        tgt = _lerp3((0.0, 42.0, 11.0), (0.0, 40.0, 9.0), k)
+        pos = _lerp3((96.0, 12.0, 44.0), (116.0, 14.0, 54.0), k)
+        tgt = _lerp3((0.0, 44.0, 12.0), (0.0, 42.0, 8.0), k)
         CS.set_camera_local(E, pos, tgt, lerp(26.0, 27.0, k), 10.0, focus_l=(0.0, 60.0, 10.0))
 
     return {"t": frame / float(H.FPS), "shot": shot, "s": s_c, "kind": kind}

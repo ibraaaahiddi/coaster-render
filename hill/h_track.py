@@ -28,8 +28,8 @@ import c_track as CT  # noqa: E402
 S = C.S
 GHOST_N = 120                 # rings along the ghost hill
 GHOST_K = 12                  # sides per ring
-GHOST_R = 0.26                # tube radius
-TRACE_R = 0.30                # gold staircase tube radius
+GHOST_R = 0.32                # tube radius
+TRACE_R = 0.46                # gold staircase tube radius
 
 
 def E_frame():
