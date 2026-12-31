@@ -87,7 +87,6 @@ jobs:
               chunks = [fr[i:i + ch] for i in range(0, len(fr), ch)]
           else:
               n = max(1, int(math.ceil(len(fr) / float(ch))))
-              chunks = [c for c in chunks if c]
               chunks = [fr[i::n] for i in range(n)]; chunks = [c for c in chunks if c]
           include = [{"idx": i + 1, "frames": ",".join(str(x) for x in c)} for i, c in enumerate(chunks)]
           print("frames=%d chunks=%d" % (len(fr), len(include)))
