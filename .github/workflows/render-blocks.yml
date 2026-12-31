@@ -161,6 +161,7 @@ jobs:
           echo "blender ready $(date -u +%FT%TZ)"
       - name: Render chunk
         env:
+          BRAKES_RIDER_DIR: ${{ github.workspace }}/blocks/assets/person
           FRAMES: ${{ matrix.frames }}
           SAMPLES: ${{ inputs.samples }}
           PERCENT: ${{ inputs.percent }}
