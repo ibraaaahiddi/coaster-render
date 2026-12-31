@@ -265,7 +265,7 @@ def apply_frame(frame):
         drawn = max(1, drawn)
     for i, ob in enumerate(segs):
         _show(ob, i < drawn and fade > 0.01)
-    _set_em("o_trace", 6.5 * fade)
+    _set_em("o_trace", 1.7 * fade)           # AgX clips anything brighter to white; keep it gold
 
     gr, gb, gg = O.glow_state(frame)
     _show(S.get("o_glow_red"), gr > 0.012)
@@ -273,7 +273,7 @@ def apply_frame(frame):
     _show(S.get("o_glow_blue"), gb > 0.012)
     _set_em("o_glow_blue", 26.0 * gb)
     _show(S.get("o_glow_gold"), gg > 0.012)
-    _set_em("o_glow_gold", 5.5 * gg)       # POV rides 1.5 m from the arc: keep it gold, not white
+    _set_em("o_glow_gold", 2.4 * gg)       # POV rides 1.5 m from the arc: keep it gold, not white
 
     # ---- cameras ----------------------------------------------------
     base = E @ OT.car_frame(s_c)

@@ -21,9 +21,15 @@ from c_materials import _make_fx
 TAU = 2.0 * math.pi
 _DPSI = TAU / O.LOOP_N
 _UP = Vector((0.0, 0.0, 1.0))
-# gold trace: floated just off the camera-side rail (+x) and above the rail plane so it
-# reads as a clean outline in the S7 crane view instead of hiding between the rails
-TRACE_OFF = Vector((0.62, 0.0, 0.42))
+# gold trace: a halo that hugs the outside of the loop (0.95 m out along the loop's
+# outward normal, 0.70 m toward the S7 camera side) so it reads as a clean outline
+# around the teardrop instead of hiding under the cream spine
+TRACE_D = 0.95
+TRACE_X = 0.70
+
+
+def _trace_pt(psi):
+    return _loop_rail_pt(psi, 0.0) + Vector((TRACE_X, TRACE_D * math.sin(psi), -TRACE_D * math.cos(psi)))
 
 
 def E_frame():
@@ -259,10 +265,10 @@ def _build_trace(E, grp, M):
     for k in range(n):
         i0 = int(round(k * O.LOOP_N / float(n)))
         i1 = min(O.LOOP_N, int(round((k + 1) * O.LOOP_N / float(n))) + 2)
-        pts = [E @ (_loop_rail_pt(min(j, O.LOOP_N) * _DPSI, 0.0) + TRACE_OFF) for j in range(i0, i1 + 1, 2)]
+        pts = [E @ _trace_pt(min(j, O.LOOP_N) * _DPSI) for j in range(i0, i1 + 1, 2)]
         if len(pts) < 2:
             continue
-        ob = CT._rail_curve_open("o_trace_%03d" % k, pts, M["o_trace"], 0.21)
+        ob = CT._rail_curve_open("o_trace_%03d" % k, pts, M["o_trace"], 0.24)
         ob.hide_render = True
         grp.append(ob)
         segs.append(ob)
