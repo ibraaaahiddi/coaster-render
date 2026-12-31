@@ -27,7 +27,9 @@ if HERE not in sys.path:
 import bpy  # noqa: E402
 
 import h_common as L  # noqa: E402
-from h_common import FPS, S  # noqa: E402
+from h_common import FPS  # noqa: E402
+import h_track  # noqa: E402,F401  (adds brakes/ to sys.path)
+from c_common import S  # noqa: E402
 
 DEFAULT_OUT = os.path.join(HERE, "stills")
 
