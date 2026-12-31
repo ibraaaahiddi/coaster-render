@@ -36,12 +36,12 @@ POST_X = 2.75          # post centre offset from the track centreline
 POST_W = 0.34          # square post side
 BEAM_Z = 4.56          # crossbeam centre above rail top
 BEAM_H = 0.34
-HEAD_Z = 5.30          # signal head centre above rail top
-HEAD_W = 0.60          # across the track
-HEAD_D = 0.38          # along the track
-HEAD_H = 1.22
-LAMP_Z = 0.30          # lamp offset above/below the head centre
-LAMP_R = 0.165
+HEAD_Z = 5.34          # signal head centre above rail top
+HEAD_W = 0.80          # across the track
+HEAD_D = 0.46          # along the track
+HEAD_H = 1.62
+LAMP_Z = 0.42          # lamp offset above/below the head centre
+LAMP_R = 0.24
 GLOW_LAT = 1.08        # block rope sideset from the centreline
 GLOW_UP = 0.34
 
@@ -186,11 +186,12 @@ def _build_ghost():
     tr = C.get_track()
     v, f = [], []
     for off in (0.0, -C.CAR_PITCH):
-        F = tr.frame(GHOST_S + off) @ Matrix.Translation((0.0, 0.0, 0.82)) @ Matrix.Rotation(math.radians(90.0), 4, "X")
-        # rounded-ish slab: a main body box + a narrower roof box, both in car-local units
-        CT.add_box(v, f, F, (1.24, 0.34, 2.86), center=(0.0, 0.0, 0.0))
-        CT.add_box(v, f, F, (1.02, 0.46, 2.30), center=(0.0, 0.28, 0.0))
-        CT.add_box(v, f, F, (0.72, 0.22, 1.90), center=(0.0, 0.56, 0.0))
+        # boxes are built straight in the track frame: x = right, y = forward along the track,
+        # z = track normal (up), so the ghost reads as a two-car train silhouette
+        F = tr.frame(GHOST_S + off)
+        CT.add_box(v, f, F, (1.30, 2.92, 0.72), center=(0.0, 0.0, 0.66))
+        CT.add_box(v, f, F, (1.10, 2.30, 0.52), center=(0.0, 0.05, 1.30))
+        CT.add_box(v, f, F, (0.86, 1.70, 0.16), center=(0.0, 0.10, 1.64))
     ob = CT.mesh_obj("blk_ghost", v, f, S["mats"]["blk_ghost"], smooth_angle=30.0)
     mod = ob.modifiers.new("bevel", "BEVEL")
     mod.width = 0.09

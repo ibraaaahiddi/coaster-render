@@ -299,9 +299,9 @@ def _shot_camera(shot, frame, f0, f1, t):
     us = smootherstep(0.0, 1.0, u)
     sb = B.pos_B(t) % B.L
     if shot == "S1":
-        pos = _lerp3((62.0, 26.0, 17.0), (52.0, 10.0, 14.5), us)
-        tgt = _lerp3((25.0, 4.0, 10.0), (29.0, -5.0, 11.0), us)
-        CS.set_camera_world(pos, tgt, lerp(21.0, 22.0, us), 8.0, focus=B.at(sb))
+        pos = _lerp3((40.0, 31.0, 14.0), (37.0, 27.5, 11.5), us)
+        tgt = _lerp3((23.5, 5.0, 6.9), (23.0, 5.8, 8.2), us)
+        CS.set_camera_world(pos, tgt, lerp(19.0, 20.0, us), 8.0, focus=B.at(sb))
     elif shot == "S2":
         pos = _lerp3((56.0, -2.0, 30.0), (52.0, -4.0, 27.0), us)
         CS.set_camera_world(pos, (14.0, -4.0, 6.0), 24.0, 8.0, focus=(14.0, -4.0, 6.0))
@@ -318,19 +318,22 @@ def _shot_camera(shot, frame, f0, f1, t):
         tgt = _lerp3((26.0, -20.0, 6.6), (27.0, -22.0, 6.2), us)
         CS.set_camera_world(pos, tgt, lerp(28.0, 32.0, us), 8.0, focus=B.at(sb))
     elif shot == "S5":
-        pos = _lerp3((68.0, -14.0, 21.0), (63.0, -10.0, 18.5), us)
-        tgt = _lerp3((27.0, -6.0, 10.0), (27.0, -9.0, 10.5), us)
-        CS.set_camera_world(pos, tgt, 21.0, 8.0, focus=B.at(106.0))
+        # two keys: gate 134 first (B released at 16.2), then gate 100 (C released at 18.27)
+        k = smootherstep(16.85, 17.75, t)
+        pos = _lerp3((47.5, -31.0, 11.5), (48.0, 7.0, 16.5), k)
+        tgt = _lerp3((26.6, -26.0, 6.8), (28.3, 3.5, 14.6), k)
+        CS.set_camera_world(pos, tgt, 25.0, 8.0, focus=B.at(sb) if k < 0.5 else B.at(97.6))
     elif shot == "S6":
-        pos = _lerp3((64.0, -32.0, 58.0), (60.0, -28.0, 55.0), us)
-        tgt = _lerp3((15.0, -12.0, 5.0), (9.0, -16.0, 5.0), us)
-        CS.set_camera_world(pos, tgt, 22.0, 11.0, focus=(14.0, -12.0, 6.0))
+        # near-vertical blueprint-come-alive look: the loop as an upright oval, all three trains
+        pos = _lerp3((24.0, -58.0, 74.0), (20.0, -54.0, 68.0), us)
+        tgt = _lerp3((13.0, -4.0, 4.0), (13.0, -5.0, 4.0), us)
+        CS.set_camera_world(pos, tgt, 24.0, 11.0, focus=(13.0, -5.0, 5.0))
     else:
-        # S7 / S8: wide crane pull-back (0 - 2.85 s of S7), then hold
-        k = smootherstep(0.0, 1.0, (t - 760.0 / 30.0) / 2.85)
-        pos = _lerp3((80.0, -24.0, 36.0), (98.0, -30.0, 46.0), k)
-        tgt = _lerp3((15.0, -4.0, 4.0), (15.0, -6.0, 5.0), k)
-        CS.set_camera_world(pos, tgt, lerp(22.0, 24.0, k), 11.0, focus=(15.0, -6.0, 6.0))
+        # S7 / S8: closer crane pull-back (0 - 2.8 s of S7), then hold on C at gate 134
+        k = smootherstep(0.0, 1.0, (t - 760.0 / 30.0) / 2.8)
+        pos = _lerp3((48.0, -32.0, 11.0), (62.0, -37.0, 22.0), k)
+        tgt = _lerp3((27.0, -20.0, 7.6), (20.0, -12.0, 6.0), k)
+        CS.set_camera_world(pos, tgt, lerp(25.0, 27.0, k), 11.0, focus=(22.0, -14.0, 6.5))
     return pos, tgt
 
 
@@ -349,8 +352,8 @@ def apply_frame(frame):
     sig = B.signals(t)
     for k, gate in enumerate(S.get("b_gates", [])):
         red = sig[k]
-        _set_em("blk_s%d_red" % k, 3.2 if red else 0.03)
-        _set_em("blk_s%d_green" % k, 0.03 if red else 2.0)
+        _set_em("blk_s%d_red" % k, 4.5 if red else 0.03)
+        _set_em("blk_s%d_green" % k, 0.03 if red else 3.4)
     ropes_on = 223 <= frame < 879
     occ = B.block_holders(t)
     for k, ob in enumerate(S.get("b_glow", [])):
@@ -358,10 +361,10 @@ def apply_frame(frame):
         if ropes_on:
             if occ[k]:
                 _set_em_color("blk_glow_%d" % k, (1.0, 0.13, 0.06))
-                _set_em("blk_glow_%d" % k, 0.9)
+                _set_em("blk_glow_%d" % k, 1.1)
             else:
                 _set_em_color("blk_glow_%d" % k, (0.10, 1.0, 0.42))
-                _set_em("blk_glow_%d" % k, 0.75)
+                _set_em("blk_glow_%d" % k, 0.95)
     # ---- red ghost train (S1 hook) ----------------------------------------
     gh = S.get("b_ghost")
     if gh is not None:
@@ -371,7 +374,8 @@ def apply_frame(frame):
         _show(gh, g_on)
         if g_on:
             pulse = 0.78 + 0.22 * math.sin(t * 22.0)
-            _set_em("blk_ghost", 3.0 * pulse * k_in * k_out)
+            _set_em_color("blk_ghost", (1.0, 0.08, 0.03))
+            _set_em("blk_ghost", 1.25 * pulse * k_in * k_out)
     # ---- camera -----------------------------------------------------------
     _shot_camera(shot, frame, f0, f1, t)
     return {"t": t, "shot": shot, "s_A": B.pos_A(t), "s_B": B.pos_B(t), "s_C": B.pos_C(t)}
