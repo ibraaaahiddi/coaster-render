@@ -304,7 +304,8 @@ def _shot_camera(shot, frame, f0, f1, t):
         CS.set_camera_world(pos, tgt, lerp(19.0, 20.0, us), 8.0, focus=B.at(sb))
     elif shot == "S2":
         pos = _lerp3((56.0, -2.0, 30.0), (52.0, -4.0, 27.0), us)
-        CS.set_camera_world(pos, (14.0, -4.0, 6.0), 24.0, 8.0, focus=(14.0, -4.0, 6.0))
+        tgt = (14.0, -4.0, 6.0)
+        CS.set_camera_world(pos, tgt, 24.0, 8.0, focus=(14.0, -4.0, 6.0))
     elif shot == "S3":
         s_cam = sb - 6.0
         p = B.at(s_cam)
