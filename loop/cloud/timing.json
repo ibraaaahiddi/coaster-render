@@ -1,0 +1,316 @@
+{
+ "id": "why-coaster-loops-arent-circles",
+ "duration": 30.8,
+ "voice": "Fish Audio Liam (2238393a217d405198c3a8e4023d1e5c)",
+ "endCardT": 29.31,
+ "beats": [
+  {
+   "index": 0,
+   "beat": [
+    0.0,
+    3.38
+   ],
+   "say": "You're heading for a loop. It isn't a circle.",
+   "tempo": 0.84,
+   "start": 0.06,
+   "end": 2.566,
+   "dur": 2.506,
+   "nat": 2.112,
+   "caps": [
+    {
+     "d0": 0.02,
+     "d1": 0.482,
+     "text": "You're heading",
+     "say0": 0.06,
+     "say1": 0.492
+    },
+    {
+     "d0": 0.457,
+     "d1": 1.411,
+     "text": "for a loop.",
+     "say0": 0.492,
+     "say1": 1.421
+    },
+    {
+     "d0": 1.386,
+     "d1": 1.843,
+     "text": "It isn't",
+     "say0": 1.421,
+     "say1": 1.853
+    },
+    {
+     "d0": 1.818,
+     "d1": 2.726,
+     "text": "a circle.",
+     "say0": 1.853,
+     "say1": 2.566
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "beat": [
+    3.38,
+    7.43
+   ],
+   "say": "It's a teardrop: wide where you enter, tight at the top.",
+   "tempo": 0.84,
+   "start": 3.43,
+   "end": 6.751,
+   "dur": 3.321,
+   "nat": 2.809,
+   "caps": [
+    {
+     "d0": 3.4,
+     "d1": 4.433,
+     "text": "It's a teardrop:",
+     "say0": 3.43,
+     "say1": 4.443
+    },
+    {
+     "d0": 4.408,
+     "d1": 5.493,
+     "text": "wide where you enter,",
+     "say0": 4.443,
+     "say1": 5.503
+    },
+    {
+     "d0": 5.468,
+     "d1": 6.911,
+     "text": "tight at the top.",
+     "say0": 5.503,
+     "say1": 6.751
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "beat": [
+    7.43,
+    11.14
+   ],
+   "say": "At the bottom you're fastest. At the top, you're slowest.",
+   "tempo": 0.84,
+   "start": 7.48,
+   "end": 10.558,
+   "dur": 3.078,
+   "nat": 2.59,
+   "caps": [
+    {
+     "d0": 7.45,
+     "d1": 8.175,
+     "text": "At the bottom",
+     "say0": 7.48,
+     "say1": 8.185
+    },
+    {
+     "d0": 8.15,
+     "d1": 8.95,
+     "text": "you're fastest.",
+     "say0": 8.185,
+     "say1": 8.96
+    },
+    {
+     "d0": 8.925,
+     "d1": 9.773,
+     "text": "At the top,",
+     "say0": 8.96,
+     "say1": 9.783
+    },
+    {
+     "d0": 9.748,
+     "d1": 10.718,
+     "text": "you're slowest.",
+     "say0": 9.783,
+     "say1": 10.558
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "beat": [
+    11.14,
+    15.88
+   ],
+   "say": "A circle keeps that sharp turn at the bottom, six times your weight.",
+   "tempo": 0.84,
+   "start": 11.2,
+   "end": 15.054,
+   "dur": 3.854,
+   "nat": 3.242,
+   "caps": [
+    {
+     "d0": 11.16,
+     "d1": 11.971,
+     "text": "A circle keeps",
+     "say0": 11.2,
+     "say1": 11.981
+    },
+    {
+     "d0": 11.946,
+     "d1": 12.752,
+     "text": "that sharp turn",
+     "say0": 11.981,
+     "say1": 12.762
+    },
+    {
+     "d0": 12.727,
+     "d1": 13.664,
+     "text": "at the bottom,",
+     "say0": 12.762,
+     "say1": 13.674
+    },
+    {
+     "d0": 13.639,
+     "d1": 14.184,
+     "text": "six times",
+     "say0": 13.674,
+     "say1": 14.194
+    },
+    {
+     "d0": 14.159,
+     "d1": 15.214,
+     "text": "your weight.",
+     "say0": 14.194,
+     "say1": 15.054
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "beat": [
+    15.88,
+    20.27
+   ],
+   "say": "Widen the bottom instead: you get a gentler turn, about four G's.",
+   "tempo": 0.9417,
+   "start": 15.93,
+   "end": 19.99,
+   "dur": 4.06,
+   "nat": 3.833,
+   "caps": [
+    {
+     "d0": 15.9,
+     "d1": 16.803,
+     "text": "Widen the bottom",
+     "say0": 15.93,
+     "say1": 16.813
+    },
+    {
+     "d0": 16.778,
+     "d1": 17.685,
+     "text": "instead: you get",
+     "say0": 16.813,
+     "say1": 17.695
+    },
+    {
+     "d0": 17.66,
+     "d1": 18.715,
+     "text": "a gentler turn,",
+     "say0": 17.695,
+     "say1": 18.725
+    },
+    {
+     "d0": 18.69,
+     "d1": 20.15,
+     "text": "about four G's.",
+     "say0": 18.725,
+     "say1": 19.99
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "beat": [
+    20.27,
+    25.34
+   ],
+   "say": "The top is tight, so you almost float, but the seat still holds you.",
+   "tempo": 0.84,
+   "start": 20.32,
+   "end": 24.692,
+   "dur": 4.372,
+   "nat": 3.687,
+   "caps": [
+    {
+     "d0": 20.29,
+     "d1": 21.517,
+     "text": "The top is tight,",
+     "say0": 20.32,
+     "say1": 21.527
+    },
+    {
+     "d0": 21.492,
+     "d1": 22.322,
+     "text": "so you almost",
+     "say0": 21.527,
+     "say1": 22.332
+    },
+    {
+     "d0": 22.297,
+     "d1": 22.724,
+     "text": "float,",
+     "say0": 22.332,
+     "say1": 22.734
+    },
+    {
+     "d0": 22.699,
+     "d1": 23.529,
+     "text": "but the seat",
+     "say0": 22.734,
+     "say1": 23.539
+    },
+    {
+     "d0": 23.504,
+     "d1": 24.852,
+     "text": "still holds you.",
+     "say0": 23.539,
+     "say1": 24.692
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "beat": [
+    25.34,
+    30.8
+   ],
+   "say": "Next time a loop fills your view, look for the teardrop.",
+   "tempo": 0.84,
+   "start": 25.39,
+   "end": 28.762,
+   "dur": 3.372,
+   "nat": 2.843,
+   "caps": [
+    {
+     "d0": 25.36,
+     "d1": 26.434,
+     "text": "Next time a loop",
+     "say0": 25.39,
+     "say1": 26.444
+    },
+    {
+     "d0": 26.409,
+     "d1": 27.356,
+     "text": "fills your view,",
+     "say0": 26.444,
+     "say1": 27.366
+    },
+    {
+     "d0": 27.331,
+     "d1": 27.883,
+     "text": "look for",
+     "say0": 27.366,
+     "say1": 27.893
+    },
+    {
+     "d0": 27.858,
+     "d1": 28.922,
+     "text": "the teardrop.",
+     "say0": 27.893,
+     "say1": 28.762
+    }
+   ]
+  }
+ ]
+}

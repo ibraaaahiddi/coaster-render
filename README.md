@@ -38,3 +38,19 @@ portrait explainer films.
   (falling-pov-rooftop-to-moon.mp4 + poster jpg) and qa-pov artifacts.
 - Inputs: pov/cloud/{script.json,timing.json,soundtrack.mp3}; pov/assets/fonts/poppins-800.ttf.
 
+
+## Film #5 in this repo - "why-coaster-loops-arent-circles" (loop/, label: loop; 924 frames, 30.8 s)
+- render-loop.yml: chunked Cycles (CPU) render for loop/build_scene.py (default frames 0-923).
+  loop/o_scene.py builds the world (teardrop loop, islet, park, lights, emissive FX) and reuses the
+  brakes/ kit read-only (c_common, c_track, c_train, c_riders, c_park, c_materials, c_shots) plus
+  brakes/assets; loop/o_track.py holds the loop curve and set pieces, loop/o_common.py the
+  choreography and 8-shot camera list.
+- assemble-loop.yml: runs loop/compose_frames.py (kicker banner, Poppins captions with gold
+  [highlights], footnote chip, speed bar, G gauge, S2 blueprint, S4 analytic loop outline + slam,
+  end card; the ghost circle, trace and glows are rendered in Cycles), muxes
+  loop/cloud/soundtrack.mp3 (narration + synth bed) and uploads film-loop
+  (why-coaster-loops-arent-circles.mp4 + poster jpg) and qa-loop artifacts.
+- Inputs: loop/cloud/{script.json,timing.json,soundtrack.mp3}; loop/assets/fonts/poppins-800.ttf.
+- Shots (30 fps): S1 0-100 POV approach, S2 101-222 blueprint, S3 223-333 POV into the loop,
+  S4 334-475 side view (circle ghost vs teardrop), S5 476-607 POV wide bottom, S6 608-759 POV tight
+  top, S7 760-878 crane, S8 879-923 end card ("Not a circle. / A teardrop.").

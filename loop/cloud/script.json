@@ -1,0 +1,141 @@
+{
+  "id": "why-coaster-loops-arent-circles",
+  "kicker": "Coaster POV - the teardrop loop",
+  "badge": "31-second 3D explainer",
+  "endCard": "Not a circle.\nA teardrop.",
+  "duration": 30.8,
+  "fps": 30,
+  "standard": "reference",
+  "theme": "teardrop",
+  "topic": "Why roller coaster loops aren't circles (the teardrop loop)",
+  "footnote": "Illustrative graphics - one generic teardrop loop, rounded figures.",
+  "palette": {
+    "bgTop": "#06121f",
+    "bgMid": "#0b2238",
+    "bgLow": "#143a58",
+    "horizon": "#ffb347",
+    "accent": "#ffc63a",
+    "orb": "#f7e8ca",
+    "wave": "#2c7be5"
+  },
+  "audio": {
+    "voice": "Liam",
+    "provider": "fish",
+    "voiceId": "2238393a217d405198c3a8e4023d1e5c",
+    "mix": "remake",
+    "mood": "wonder",
+    "minRate": 3,
+    "musicGain": 0.55
+  },
+  "story": {
+    "idea": "A roller coaster loop is never a circle: it is a teardrop, wide at the bottom and tight at the top. At the bottom you are fastest, so a circular loop would press you into the seat with about six times your weight; the teardrop widens the bottom so that turn is gentler, about four G's. At the top you are slowest, so the teardrop tightens the top, which is enough to keep you in your seat while you feel almost weightless.",
+    "spine": "You head for a loop that isn't a circle -> it's a teardrop: wide where you enter, tight at the top -> at the bottom you're fastest, at the top you're slowest -> a circle keeps that sharp turn at the bottom: six times your weight -> widen the bottom and the turn is gentler: about four G's -> the top is tight, so you almost float, but the seat still holds you -> next time a loop fills your view, look for the teardrop.",
+    "turn": "beat B3 (11.14-15.88 s): the perfect-circle overlay snaps onto the loop and the gauge slams to six times your weight at the bottom.",
+    "number": "circular loop at the minimum crest speed: about 6 g at the bottom; teardrop loop: about 4-4.5 g at the bottom and close to 0 g (slightly positive) at the top; values rounded and representative, not a specific ride.",
+    "question": "Why is a coaster loop shaped like a teardrop instead of a circle?",
+    "instinct": "A loop is a circle, and a circle is a circle.",
+    "ending": "Not a circle. A teardrop - wide at the bottom, tight at the top.",
+    "ledger": "Curvature: a circle has one radius everywhere, so at the bottom (fastest) the centripetal demand v^2/r is largest. A circular loop sized for the minimum speed at the crest (v^2/r = g at the top, zero apparent weight) gives v^2 = 5 g r at the bottom and an apparent weight of 6 g. A teardrop loop has a large radius of curvature at the bottom (lower v^2/r) and a small radius at the top (so the low crest speed still gives v^2/r of about g); representative real designs: about 4-4.5 g at the bottom, close to 0 to +1 g at the top. History (not narrated): Werner Stengel's teardrop loop for Revolution (Six Flags Magic Mountain, 1976) replaced the brutal circular loops of 1900s coasters; clothoid/Euler-spiral transitions smooth the entry. Gauge values are explanatory; no ride is named."
+  },
+  "beats": [
+    {
+      "start": 0,
+      "end": 3.38,
+      "motif": "approach",
+      "headline": "Front row: the teardrop loop",
+      "say": "You're heading for a loop. It isn't a circle.",
+      "picture": "Front-row POV in the lead car of the cobalt train: golden-hour park, lagoon and trees rushing past, gloved hands gripping the restraint bar at the bottom of frame, a tall vertical loop filling the upper two-thirds ahead. A white outline traces the track profile; a dashed perfect circle ghosts over it for contrast and the real loop visibly sticks out of it - bulging wide at the bottom, narrow at the top. Wind streaks start.",
+      "captions": [
+        "You're heading",
+        "for a [loop].",
+        "It isn't",
+        "a [circle]."
+      ]
+    },
+    {
+      "start": 3.38,
+      "end": 7.43,
+      "motif": "shape",
+      "headline": "Wide at the bottom, tight at the top",
+      "say": "It's a teardrop: wide where you enter, tight at the top.",
+      "picture": "Cut to a dark blueprint side-on cutaway of the loop (same x-ray family as the brake films): the track profile glows gold-white; a blue radius arc fans out at the bottom (wide), a short gold radius arc curls at the top (tight); 'WIDE' and 'TIGHT' brackets slide in. A train dot climbs the right side, slowing as it rises, its trail shortening.",
+      "captions": [
+        "It's a [teardrop]:",
+        "wide where you enter,",
+        "tight at the [top]."
+      ]
+    },
+    {
+      "start": 7.43,
+      "end": 11.14,
+      "motif": "speed",
+      "headline": "Fast at the bottom, slow at the top",
+      "say": "At the bottom you're fastest. At the top, you're slowest.",
+      "picture": "Back to POV at the foot of the loop: the camera is low, fast and shaking, wind streaks dense and white, hands tight on the bar; a slim SPEED bar on the right edge is near full. As the train climbs, the streaks thin, the shake dies, the horizon rolls, and the bar falls toward a third.",
+      "captions": [
+        "At the bottom",
+        "you're [fastest].",
+        "At the top,",
+        "you're [slowest]."
+      ]
+    },
+    {
+      "start": 11.14,
+      "end": 15.88,
+      "motif": "circle",
+      "headline": "If it were a circle: ~6 G",
+      "say": "A circle keeps that sharp turn at the bottom — six times your weight.",
+      "picture": "THE TURN. Two-frame hold at the bottom of the loop; a dashed perfect-circle outline snaps over the track so its tight bottom radius sits where the train is. A red G-gauge on the right slams to 6 G and pegs; red vignette pulse, seat compresses, camera dips, hands clench. Hold the pegged gauge for ~0.6 s of 'wait, what?' before the beat ends.",
+      "captions": [
+        "A circle keeps",
+        "that sharp turn",
+        "at the bottom —",
+        "six times",
+        "your [weight]."
+      ]
+    },
+    {
+      "start": 15.88,
+      "end": 20.27,
+      "motif": "fix",
+      "headline": "Wide bottom: ~4 G",
+      "say": "Widen the bottom instead: you get a gentler turn — about four G's.",
+      "picture": "The red circle ghost dissolves; the real loop's wide bottom radius glows blue and the track sweeps under the train in a long, gentle curve. Gauge swings down from red 6 G to amber/green 4 G and settles. Side inset: circle bottom vs teardrop bottom with the same speed arrow - the teardrop arc is flatter, so the push is smaller.",
+      "captions": [
+        "Widen the [bottom]",
+        "instead: you get",
+        "a gentler turn —",
+        "about four G's."
+      ]
+    },
+    {
+      "start": 20.27,
+      "end": 25.34,
+      "motif": "top",
+      "headline": "Tight top: almost weightless",
+      "say": "The top is tight, so you almost float — but the seat still holds you.",
+      "picture": "POV crests the loop: the camera rolls completely upside down, sky and park rotating overhead, the track's tight top arc curling just over the wheels. Wind and roar drop to near-silence (heartbeat, harness creak); the gloved hands lift off the bar and drift a few centimetres; straps and hair float. Gauge reads near zero, barely positive. A small 'seat still holding' pressure tick pulses under the text.",
+      "captions": [
+        "The top is [tight],",
+        "so you almost",
+        "float —",
+        "but the seat",
+        "still holds you."
+      ]
+    },
+    {
+      "start": 25.34,
+      "end": 30.8,
+      "motif": "endcard",
+      "headline": "Look for the teardrop",
+      "say": "Next time a loop fills your view, look for the teardrop.",
+      "picture": "Camera releases from the train into a golden-hour wide crane shot of the whole teardrop loop: the cobalt train drops out of the bottom and sweeps away along the track, the loop outline traced gold and the dashed circle ghost fading beside it. End card lands at 29.31 s over a dimmed navy version of the same shot, holds to 30.80: 'Not a circle. / A teardrop.'",
+      "captions": [
+        "Next time a loop",
+        "fills your view,",
+        "look for",
+        "the [teardrop]."
+      ]
+    }
+  ]
+}
