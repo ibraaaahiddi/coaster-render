@@ -20,9 +20,18 @@ Options after the `--` separator:
   --still-ext png|jpg  output format for stills (default png)
 """
 import argparse
+import faulthandler
 import os
 import sys
 import time
+
+# line-buffered stdout so CI logs show progress up to a hard crash (block buffering hides it)
+try:
+    sys.stdout.reconfigure(line_buffering=True)
+    sys.stderr.reconfigure(line_buffering=True)
+except Exception:  # noqa: BLE001
+    pass
+faulthandler.enable()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:

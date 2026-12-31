@@ -39,6 +39,15 @@ def build_all(samples=16, percent=100, gpu=False, denoise=True, exposure=0.0, th
     import c_track
     import c_train
 
+    import resource
+    import time
+    t0 = time.perf_counter()
+
+    def _step(label):
+        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
+        print("[loop build] %-22s t=%6.1fs maxrss=%.0fMB objects=%d" % (
+            label, time.perf_counter() - t0, rss, len(bpy.data.objects)), flush=True)
+
     bpy.ops.wm.read_factory_settings(use_empty=True)
     S.clear()
     S["objs"] = {}
@@ -46,15 +55,25 @@ def build_all(samples=16, percent=100, gpu=False, denoise=True, exposure=0.0, th
     S["groups"] = {}
 
     c_materials.build_materials()
+    _step("materials")
     c_train.build_train()
+    _step("train")
     c_riders.build_riders()
+    _step("riders")
     c_track.build_track()
+    _step("track")
     c_park.build_park()
+    _step("park")
     OT.build_loop_set()
+    _step("loop set")
     c_shots.setup_scene(samples=samples, prefer_gpu=gpu, denoise=denoise)
+    _step("setup_scene")
     c_shots.build_world()
+    _step("world")
     c_shots.build_lights()
+    _step("lights")
     c_shots.build_camera()
+    _step("camera")
 
     sc = S["scene"]
     sc.render.resolution_percentage = int(percent)
