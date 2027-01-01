@@ -13,9 +13,9 @@ Everything here is built from h_common.py (pure model) and the brakes/ kit helpe
   * the mown-lawn islet under the layout (kept in S["hl_islet"], never hidden, so it
     shows in the ghost shot too);
   * the ghost set (S4, whole shot): level straight red rails (s -16..76 so no rail cap
-    pops into frame) + a red two-car ghost silhouette that rolls about the rail-centre
-    line, with a warm chest dot and a white head dot (its own materials hl_ghost /
-    hl_ghost_chest so the track can stay a dimmer red).
+    pops into frame, rails only so nothing blocks the on-axis camera) + a warm chest
+    marker and a white head marker (hl_ghost_chest / hl_ghost_head).  The rolling ghost
+    train is the real cobalt train + Remy, placed with frame_matrix(s, ghost=True).
 """
 import math
 import os
@@ -253,42 +253,29 @@ def _build_islet():
 
 
 def _build_ghost_set():
-    """Level straight red rails (rails only) + red two-car ghost silhouette + chest / head dots.
+    """Level straight red rails (rails only) + head / chest marker dots for the ghost take.
 
     The S4 camera looks down the rail axis from 10 m ahead, so any tie or spine on the
     ghost track would sit right in front of the lens: the ghost track is the two rails
-    only.  The ghost cars are an open tub + backrest + a seated torso so the glowing
-    chest dot (front of the torso, facing the camera) and the white-hot head sphere stay
-    visible while the whole silhouette cartwheels around the rails.
+    only, slightly slimmer than the real ones so the near-camera ends stay thin.  The
+    ghost TRAIN is the real cobalt train + Remy (h_scene places it with
+    frame_matrix(s, ghost=True)), so the riders themselves cartwheel around the rails;
+    these two glowing spheres mark the ghost head and chest on the composer's rings.
     """
     M = S["mats"]
     v, f = [], []
     s = GT_S0
+    rr = C.RAIL_R * 0.62
     while s <= GT_S1 + 1e-6:
         for side in (-1.0, 1.0):
             c0 = Vector((s, side * C.GAUGE_HALF, H.RAIL_Z + C.RAIL_CZ))
             c1 = Vector((s + 1.5, side * C.GAUGE_HALF, H.RAIL_Z + C.RAIL_CZ))
-            CT.add_cyl(v, f, c0, c1, C.RAIL_R, C.RAIL_R, segs=12)
+            CT.add_cyl(v, f, c0, c1, rr, rr, segs=12)
         s += 1.5
     gtrack = CT.mesh_obj("hl_ghost_track", v, f, M["hl_red"], smooth_angle=35.0)
-    # ghost train silhouette (two rigid cars, built car-local: x lateral, y fore/aft, z up
-    # from the rail-top plane; the object matrix is frame_matrix(s, ghost=True) each frame)
-    v, f = [], []
-    I4 = Matrix.Identity(4)
-    for off in (0.0, -C.CAR_PITCH):
-        CT.add_box(v, f, I4, (1.30, 2.92, 0.70), center=(0.0, off, 0.50))
-        CT.add_box(v, f, I4, (1.06, 0.24, 0.66), center=(0.0, off - 0.26, 1.04))
-        # torso stops just behind the chest dot so the dot sits proud on its front face
-        CT.add_box(v, f, I4, (0.44, 0.30, 0.60), center=(H.CHEST[0], off + 0.02, 1.16))
-    gtrain = CT.mesh_obj("hl_ghost_train", v, f, M["hl_ghost"], smooth_angle=30.0)
-    mod = gtrain.modifiers.new("bevel", "BEVEL")
-    mod.width = 0.09
-    mod.segments = 2
-    mod.limit_method = "ANGLE"
-    mod.angle_limit = math.radians(35)
-    ghead = _sphere("hl_ghost_head", 0.125, "hl_ghost_head")
-    gchest = _sphere("hl_ghost_chest", 0.095, "hl_ghost_chest")
-    S["hl_ghost"] = {"track": gtrack, "train": gtrain, "head": ghead, "chest": gchest}
+    ghead = _sphere("hl_ghost_head", 0.13, "hl_ghost_head")
+    gchest = _sphere("hl_ghost_chest", 0.13, "hl_ghost_chest")
+    S["hl_ghost"] = {"track": gtrack, "head": ghead, "chest": gchest}
 
 
 def build_h_set():

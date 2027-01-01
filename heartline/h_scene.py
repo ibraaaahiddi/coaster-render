@@ -21,12 +21,12 @@ Shot list (CUTS in h_common.py):
   S2  cut        2D end-view blueprint (composer) - raw is a placeholder aerial hold
   S3  rule       side-on tracking locked to the heartline: rails + car corkscrew around the
                  straight gold line while the chest dot stays dead centre
-  S4  turn       GHOST, whole shot (10.7-15.1 s): red ghost train (open tub + backrest +
-                 torso, glowing chest dot and white-hot head sphere) rolls about the centre
-                 of LEVEL red rails (rails only - no ties/spine to block the lens); camera
-                 sits on the roll axis 10 m ahead, so the head orbit projects as a true
-                 circle around image centre.  The ghost lands upright at
-                 T_GHOST_END = 14.046 s and glides on upright to the cut
+  S4  turn       GHOST, whole shot (10.7-15.1 s): the real train + Remy roll about the
+                 centre of LEVEL red rails (rails only - no ties/spine to block the lens),
+                 with glowing chest + head markers; camera sits on the roll axis 10 m ahead,
+                 so the head orbit projects as a true circle around image centre (the
+                 composer draws the ring and the growing head trail on it).  The train
+                 lands upright at T_GHOST_END = 14.046 s and glides on upright to the cut
   S5  release    slow-motion rider close-up, side-on locked to the heart: the car turns and
                  the seat's push rotates (force dial in composer), body barely moves
   S6  payoff     high 3/4 from the north-east, wide: the whole corkscrew spiralling around
@@ -189,21 +189,21 @@ def build_all(samples=16, percent=100, gpu=False, denoise=True, exposure=0.0, th
 # ---------------------------------------------------------------------------
 # placement
 # ---------------------------------------------------------------------------
-def _place_train(s):
+def _place_train(s, ghost=False):
+    """Place the two-car train + Remy; ghost=True rolls the SAME train about the level rails."""
     for car in S["train"]["cars"]:
-        car["root"].matrix_world = HT.frame_matrix(s + car["off"])
+        car["root"].matrix_world = HT.frame_matrix(s + car["off"], ghost=ghost)
         for pv in car["pivots"]:
             pv.rotation_euler = (0.0, 0.0, 0.0)
     for bg in S["train"]["bogies"].values():
         sb = s + bg["off"]
-        bg["root"].matrix_world = HT.frame_matrix(sb)
+        bg["root"].matrix_world = HT.frame_matrix(sb, ghost=ghost)
         for wob, R in bg["wheels"]:
             wob.rotation_euler = (-(sb / R % H.TAU), 0.0, 0.0)
 
 
 def _place_ghost(s):
     g = S["hl_ghost"]
-    g["train"].matrix_world = HT.frame_matrix(s, ghost=True)
     g["head"].location = Vector(H.ghost_head(s))
     g["chest"].location = Vector(H.ghost_chest(s))
 
@@ -321,23 +321,18 @@ def apply_frame(frame):
     s, ghost = H.take_at(shot, t)
     ghost_phase = bool(ghost) and shot == "S4"
 
-    _place_train(s)
+    _place_train(s, ghost=ghost_phase)
     _place_ghost(s)
-    if ghost_phase:
-        _show_list(S["hl_real_objs"], False)
-        _show_list(S["hl_track"], False)
-        _show(S["hl_heartline"], False)
-        _show(S["hl_dot"], False)
-    else:
-        _show_list(S["hl_real_objs"], True)
-        _show_list(S["hl_track"], True)
-        _show(S["hl_heartline"], True)
-        _show(S["hl_dot"], True)
+    # the train + Remy stay visible in the ghost phase: they roll about the LEVEL rails
+    _show_list(S["hl_real_objs"], True)
+    _show_list(S["hl_track"], not ghost_phase)
+    _show(S["hl_heartline"], not ghost_phase)
+    _show(S["hl_dot"], not ghost_phase)
+    if not ghost_phase:
         S["hl_dot"].location = Vector(H.heart(s))
 
     g = S["hl_ghost"]
     _show(g["track"], ghost_phase)
-    _show(g["train"], ghost_phase)
     _show(g["head"], ghost_phase)
     _show(g["chest"], ghost_phase)
 
@@ -346,8 +341,6 @@ def apply_frame(frame):
         gp = 0.82 + 0.18 * math.sin(t * 20.0)
         _set_em_color("hl_red", RED_C)
         _set_em("hl_red", 0.5)                      # ghost track: dim red
-        _set_em_color("hl_ghost", GHOST_C)
-        _set_em("hl_ghost", 1.1 * gp)               # ghost train body
         _set_em_color("hl_ghost_chest", GHOST_CHEST_C)
         _set_em("hl_ghost_chest", 1.6 * gp)         # ghost chest dot (warm orange)
         _set_em_color("hl_ghost_head", WHEAD_C)
