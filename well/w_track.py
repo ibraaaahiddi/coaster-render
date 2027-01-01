@@ -136,7 +136,7 @@ def ensure_mats():
     _make("well_saree_e", "#f5efe2", rough=0.6)
     _make("well_saree_f", "#ff7a2e", rough=0.6)
     _make("well_saree_g", "#7c4fc4", rough=0.6)
-    _make("well_ground", _ground_mat())
+    M["well_ground"] = _ground_mat()
     return M
 
 
