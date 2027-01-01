@@ -1,0 +1,350 @@
+{
+  "id": "how-roller-coasters-launch",
+  "kicker": "Everyday engineering, explained",
+  "badge": "26-second 3D explainer",
+  "endCard": "Which would you trust —\n[launch] or brake?",
+  "duration": 26.5,
+  "standard": "discovery",
+  "story": {
+    "idea": "Many modern launch coasters have no engine on board and no chain on the track: electromagnets in the track switch on in a wave and pull the train across an empty air gap, timed by sensors to 80 km/h (50 mph) in two seconds. Then cut the power: the brakes are permanent magnets, not electromagnets, and a metal fin on the train dragging between them slows it harder the faster it goes, with no electricity at all (other brakes make the final stop).",
+    "spine": "TWO-PAYOFF (explicit exception to the one-mechanism rule) with continuous narration: 0-0.95 Hook: green light snaps, train fires past camera, 'No engine.' -> 0.95-4.15 Reset: 'No chain. How it stops is crazier - stay for it.' -> 4.15-6.95 'The track switches on, magnets firing in a wave.' -> 6.95-9.45 'Nothing touches you - you cross an empty gap.' -> 9.45-12.85 'Sensors time it to you: eighty kilometres an hour, two seconds.' (front-seat POV, HUD 0-80 km/h / 50 mph) -> 12.85-15.35 PAYOFF 1: 'The motor isn't your train - it's the track.' -> 15.35-16.65 Cliffhanger: 'Now cut the power.' lights die, train still at speed -> 16.65-19.15 'Permanent magnets still drag on a metal fin.' -> 19.15-21.60 'The faster you go, the harder they pull.' (HUD 80 to 20) -> 21.60-24.267 PAYOFF 2: 'Power launches you; physics slows you down.' -> 24.267-26.50 Loop to green light: 'Which would you trust - launch or brake?'",
+    "turn": "Two payoffs instead of a single turn: payoff 1 at B5 (12.85-15.35 s) 'The motor isn't your train - it's the track.'; cliffhanger at B6 (15.35-16.65 s) 'Now cut the power.'; payoff 2 at B9 (21.60-24.27 s) 'Power launches you; physics slows you down.'",
+    "number": "80 km/h (shown with 50 mph beneath) in two seconds: matches the ledger's VelociCoaster 0-50 mph in 2.0 s launch figure; representative LSM launch figure, not a measured record of a named ride. Brake HUD falls 80 to about 20 km/h (illustrative).",
+    "question": "What launches a roller coaster car from a flat track with no chain, no cable and no hill — and where is the motor?",
+    "instinct": "Intuition says a launch needs an engine or chain and a brake needs power or contact. The film shows the bare flat track, the empty gap, then cuts the power and lets the permanent-magnet brake keep dragging.",
+    "ending": "Payoff 2 'Power launches you; physics slows you down.' then the loop cut returns to the green light with the question 'Which would you trust - launch or brake?' (the caption settles into the two-line end card) and the small note 'Final stop uses other brakes.'",
+    "loop": "Opening green-light snap (0.00) -> reset -> wave -> gap -> POV HUD 80 -> payoff 1 -> power cut -> fin in permanent magnets -> HUD falls -> payoff 2 (split panels) -> at 24.27 s a hard match-cut returns to the opening green-light gantry frame; the end card holds from 25.76 s to 26.50 s, so the last frame loops straight into frame 0.",
+    "ledger": "Launch side unchanged from v3: Wikipedia 'Launched roller coaster' and 'Linear motor' (read 29 Dec 2026) - LIM/LSM electromagnets in the track, no mechanical contact between stator and rotor; 'VelociCoaster' 0-50 mph in 2.0 s (first launch) and 40-70 mph in 2.4 s (second). Brake side (from the 29 Dec 2026 owner analytics critique): magnetic brakes on coasters use strong permanent magnets, not electromagnets, so even in a total power outage the car is still slowed; a conductive copper or aluminium fin on the train passes through the magnetic field and creates an opposing drag with no contact and no electrical power; braking force is proportional to velocity, so it pulls back harder the faster the train goes; magnetic brakes usually cannot hold a train completely still - they slow it and other brakes make the final stop. Film wording guardrails: say 'slows', never 'stops', for the magnetic brake; say 'many modern coasters' in the caption (not every coaster uses magnetic launch or brake); description carries 'illustrative graphics'. 'Blocks flip poles' remains simplified (AC windings switch polarity); the stator wave crest, N/S colours and HUD are explanatory graphics. 'No electricity' refers to the brake magnet rows and fin only - the rest of the park is dark and the train is coasting; the on-screen note 'Final stop uses other brakes.' is kept. Narration v4.1 (owner feedback: lines must flow as continuous speech, not one-line-per-fact): 'stay for it', 'magnets firing in a wave', 'you cross an empty gap', 'Sensors time it to you: ...', 'still drag on a metal fin' (the word 'still' carries 'works with the power cut'), 'the harder they pull', 'Which would you trust - launch or brake?'"
+  },
+  "palette": {
+    "bgTop": "#0c2a66",
+    "bgMid": "#2f6fb4",
+    "bgLow": "#f08a3c",
+    "horizon": "#ffe2a8",
+    "accent": "#ffd21a",
+    "orb": "#fff3cf",
+    "wave": "#1b8a96"
+  },
+  "audio": {
+    "voice": "en-US-GuyNeural",
+    "provider": "fish",
+    "voiceId": "2238393a217d405198c3a8e4023d1e5c",
+    "mix": "remake",
+    "mood": "mechanical",
+    "minRate": 3,
+    "musicGain": 0.55,
+    "note": "Fish Audio narration: calm, unhurried read throughout (owner direction 29 Dec 2026: 'let it be calmer'); natural take with pitch eased ~0.8 semitone and the smallest per-beat tempo that fits; never above +10 %. Built by launch/audio_calm.py. Samples reviewed by owner before audio lock.",
+    "calm": true,
+    "calmPitch": 0.955,
+    "calmCap": 10,
+    "lead": 0.05,
+    "tail": 0.05
+  },
+  "topic": "How roller coasters launch and brake with magnets",
+  "theme": "coaster",
+  "beats": [
+    {
+      "start": 0.0,
+      "end": 0.95,
+      "motif": "hook",
+      "headline": "No [engine].",
+      "say": "No engine.",
+      "picture": "Cold open on motion: golden-hour low 3/4 wide at the head of a flat launch track. A trackside start-light gantry snaps from red to green in the first frame; the cobalt train with Remy in the left front seat and Boss in the right fires past the camera in a whip-pan with dust and leaves, riders pinned back. Bold stamp text 'NO ENGINE.' slams over the streak. No setup, no pause.",
+      "captions": [
+        "No [engine]."
+      ],
+      "capAt": [
+        [
+          0.0,
+          0.89
+        ]
+      ]
+    },
+    {
+      "start": 0.95,
+      "end": 4.15,
+      "motif": "reset",
+      "headline": "How it starts… and how it [stops].",
+      "say": "No chain. How it stops is crazier — stay for it.",
+      "picture": "Record-scratch rewind (streaks reverse for three frames) back to the paused train on the flat launch track; bare rails ahead with no chain trough, no lift hill, no cable. Top-title text 'HOW IT STARTS… AND HOW IT STOPS' sits above the car, clear of captions. Remy glances at the camera on 'stay for it.'",
+      "captions": [
+        "No chain.",
+        "How it stops",
+        "is crazier —",
+        "stay for it."
+      ],
+      "capAt": [
+        [
+          1.01,
+          1.62
+        ],
+        [
+          1.62,
+          2.32
+        ],
+        [
+          2.32,
+          2.76
+        ],
+        [
+          2.76,
+          3.98
+        ]
+      ]
+    },
+    {
+      "start": 4.15,
+      "end": 6.95,
+      "motif": "stators",
+      "headline": "The track switches on magnets.",
+      "say": "The track switches on, magnets firing in a wave.",
+      "picture": "Low 3/4 under-rail tracking shot ahead of the train: stator blocks between the rails (copper coil windows, dark steel cores) light up in sequence from near to far, a ripple of light racing ahead of the undercarriage magnet bar at the frame edge. A cyan wave crest runs down the stators, warm gold park bokeh behind.",
+      "captions": [
+        "The track switches on,",
+        "magnets firing",
+        "in a [wave]."
+      ],
+      "capAt": [
+        [
+          4.22,
+          5.41
+        ],
+        [
+          5.41,
+          6.0
+        ],
+        [
+          6.0,
+          6.89
+        ]
+      ]
+    },
+    {
+      "start": 6.95,
+      "end": 9.45,
+      "motif": "gap",
+      "headline": "Just an [empty gap].",
+      "say": "Nothing touches you — you cross an empty gap.",
+      "picture": "Side macro of the air gap, held: one stator pole face lower-left, one train-magnet face upper-right, a clean glowing empty gap between them with ties blurred behind. Thin field arcs flicker across the gap, but nothing touches: no contact, no spark; the gap glows cyan on 'empty gap' and the camera barely moves.",
+      "captions": [
+        "Nothing touches you —",
+        "you cross",
+        "an [empty gap]."
+      ],
+      "capAt": [
+        [
+          7.02,
+          7.91
+        ],
+        [
+          7.91,
+          8.5
+        ],
+        [
+          8.5,
+          9.39
+        ]
+      ]
+    },
+    {
+      "start": 9.45,
+      "end": 12.85,
+      "motif": "sensors",
+      "headline": "[80 km/h] in two seconds.",
+      "say": "Sensors time it to you: eighty kilometres an hour, two seconds.",
+      "picture": "Front-seat rider POV from the right front row: hands on the lap bar and the blue nose at the bottom of frame, the lit cyan stator band racing down the straight track toward the nose, sensor pods on the ties pinging (LEDs) as the car passes, lamp poles flashing by, lift hill on the right. HUD upper third climbs 0 -> 80 KM/H (50 MPH beneath) and locks on 'two seconds'. Calm push-in, light rail chatter.",
+      "captions": [
+        "Sensors time it",
+        "to you: [eighty]",
+        "kilometres an hour,",
+        "two seconds."
+      ],
+      "capAt": [
+        [
+          9.52,
+          10.41
+        ],
+        [
+          10.41,
+          11.3
+        ],
+        [
+          11.3,
+          12.2
+        ],
+        [
+          12.2,
+          12.79
+        ]
+      ]
+    },
+    {
+      "start": 12.85,
+      "end": 15.35,
+      "motif": "reframe",
+      "headline": "The motor is the [track].",
+      "say": "The motor isn't your train — it's the track.",
+      "picture": "Payoff 1: crane-up and pull-back as the train leaves the powered stators at speed; the stator glow dies block by block behind it while the track itself stays lit as the hero. Stamp text 'THE MOTOR IS THE TRACK' lands on the crane-up. Golden-hour park and lagoon in the wide.",
+      "captions": [
+        "The motor isn't",
+        "your train —",
+        "it's the [track]."
+      ],
+      "capAt": [
+        [
+          12.92,
+          13.81
+        ],
+        [
+          13.81,
+          14.4
+        ],
+        [
+          14.4,
+          15.29
+        ]
+      ]
+    },
+    {
+      "start": 15.35,
+      "end": 16.65,
+      "motif": "cut",
+      "headline": "[POWER: OFF].",
+      "say": "Now cut the power.",
+      "picture": "Hard cut to the HUD corner light flipping from green 'POWER: ON' to red 'POWER: OFF' as a breaker drops (camera pushes in on the lamp). Park lights, station lamps and the stator glow die in one beat; the train keeps rolling at speed by inertia, Remy gripping the bar wide-eyed, Boss shouting. Sound drops to near-silence.",
+      "captions": [
+        "Now cut",
+        "the [power]."
+      ],
+      "capAt": [
+        [
+          15.42,
+          16.0
+        ],
+        [
+          16.0,
+          16.59
+        ]
+      ]
+    },
+    {
+      "start": 16.65,
+      "end": 19.15,
+      "motif": "fin",
+      "headline": "No electricity. Still [slowing].",
+      "say": "Permanent magnets still drag on a metal fin.",
+      "picture": "X-ray cutaway, side-on: a copper-coloured metal fin hanging from the train glides between two rows of thick permanent magnets mounted on the track with no wires, coils or power cable anywhere in the shot. Field lines quiver as the fin passes; a soft glow marks the fin without any electricity symbol. Dark blueprint background, calm palette.",
+      "captions": [
+        "Permanent magnets",
+        "still drag on",
+        "a [metal fin]."
+      ],
+      "capAt": [
+        [
+          16.72,
+          17.31
+        ],
+        [
+          17.31,
+          18.2
+        ],
+        [
+          18.2,
+          19.09
+        ]
+      ]
+    },
+    {
+      "start": 19.15,
+      "end": 21.6,
+      "motif": "drag",
+      "headline": "The faster you go, the harder they [pull].",
+      "say": "The faster you go, the harder they pull.",
+      "picture": "Same x-ray angle, now tracking the fin between the magnet rows: the HUD (upper third) falls smoothly from 80 KM/H toward 20 with 50 MPH→12 beneath, tick marks decelerating; drag arcs between fin and magnets thicken and brighten at higher speed and fade as the car slows. Calm palette, Remy exhales and sinks back on the last word.",
+      "captions": [
+        "The faster you go,",
+        "the harder",
+        "they [pull]."
+      ],
+      "capAt": [
+        [
+          19.22,
+          20.41
+        ],
+        [
+          20.41,
+          21.0
+        ],
+        [
+          21.0,
+          21.57
+        ]
+      ]
+    },
+    {
+      "start": 21.6,
+      "end": 24.267,
+      "motif": "payoff",
+      "headline": "Launch needs power. The brake [doesn't].",
+      "say": "Power launches you; physics slows you down.",
+      "picture": "Payoff 2: split-screen, left then right, stamp text 'LAUNCH NEEDS POWER. THE BRAKE DOESN'T.' over the two panels: left half the lit stators chasing under a powered track (power), right half the copper fin sliding between permanent magnets with no power. The speed readout has just landed at 20 KM/H on the cut; small lower note 'Final stop uses other brakes.' fades in and stays.",
+      "captions": [
+        "Power launches you;",
+        "physics slows",
+        "you down."
+      ],
+      "capAt": [
+        [
+          21.68,
+          22.62
+        ],
+        [
+          22.62,
+          23.22
+        ],
+        [
+          23.22,
+          24.22
+        ]
+      ]
+    },
+    {
+      "start": 24.267,
+      "end": 26.5,
+      "motif": "loop",
+      "headline": "Which would you [trust]?",
+      "say": "Which would you trust — launch or brake?",
+      "picture": "Hard match-cut back to the opening green-light gantry frame (same paused train, same flat launch track, same start light) so the last frame loops into frame 0. Captions run the question 'Which would you trust - launch or brake?' and the caption settles into the two-line end card (question, with 'launch' in gold) over the green light; small note 'Final stop uses other brakes.' stays. No CTA button.",
+      "captions": [
+        "Which would you trust —",
+        "launch",
+        "or [brake]?"
+      ],
+      "capAt": [
+        [
+          24.32,
+          25.44
+        ],
+        [
+          25.44,
+          25.76
+        ],
+        [
+          25.76,
+          26.5
+        ]
+      ]
+    }
+  ],
+  "review": {
+    "score": 100,
+    "warnings": [],
+    "discovery": {
+      "pass": true,
+      "passed": 7,
+      "total": 7,
+      "failed": []
+    }
+  },
+  "question": "How does a roller coaster launch and stop with no engine - and what happens to the brakes when the power goes off?"
+}

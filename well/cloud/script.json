@@ -1,0 +1,141 @@
+{
+  "id": "how-indians-ride-a-bike-on-walls",
+  "kicker": "Well of death - explained",
+  "badge": "31-second 3D explainer",
+  "endCard": "Go faster.\nThe wall holds you.",
+  "duration": 30.8,
+  "fps": 30,
+  "standard": "reference",
+  "theme": "well",
+  "topic": "How riders ride a motorbike around the vertical wooden wall of an Indian well of death (maut ka kuan): speed makes the wall push inward, and that push is what gives the tyres grip",
+  "footnote": "Illustrative graphics - one generic well, rounded figures.",
+  "palette": {
+    "bgTop": "#0b1c3c",
+    "bgMid": "#1d3f7a",
+    "bgLow": "#3f63a8",
+    "horizon": "#ffd27a",
+    "accent": "#ffc63a",
+    "orb": "#fff3d6",
+    "wave": "#e8792b"
+  },
+  "audio": {
+    "voice": "Liam",
+    "provider": "fish",
+    "voiceId": "2238393a217d405198c3a8e4023d1e5c",
+    "mix": "remake",
+    "mood": "driving",
+    "minRate": 3,
+    "musicGain": 0.55
+  },
+  "story": {
+    "idea": "At Indian fairs and village melas, the well of death (maut ka kuan) is a tall wooden drum. A rider on a motorbike drops onto the flat floor, then climbs onto the vertical plank wall and rides around it, often one-handed, waving to the crowd above. Nothing holds the bike up except the wall's inward push. Moving in a circle of radius R at speed v, the wall has to push inward with N = m v squared over R. Tyres grip in proportion to that push, so the friction they can give is mu N. If mu N is less than the bike's weight m g, the bike slides down the wall. So there is a minimum speed: v critical = square root of g R over mu, about 34 km/h for an 18-foot well. Above it, faster means more push, more grip and a deeper lean (tan of lean = v squared over g R) until the rider is almost horizontal.",
+    "spine": "No seatbelt. No net. Yet this bike rides a wall. How? -> a wooden drum, a flat floor and a bike -> go too slow? you slide down: the wall only pushes if you go fast -> the wall pushes inward with force N = mass times speed squared over radius -> faster means more push, more push means more grip; by fifty km/h the tyres bite more than twice as hard -> no hands, almost horizontal, the wall does the holding -> so next mela, when the bikes climb the wall, look closer: the wall is holding them up.",
+    "turn": "beat B3 (6.9-10.7 s): the red wrong guess 'go steady and stay on' fails - below about 34 km/h the wall's push is too small for grip and the bike slides down; the gold reveal is N = m v squared over R.",
+    "number": "well radius R = 5.5 m (diameter 11 m, about 18 ft), plank wall 7.2 m tall; bike + rider m = 115 kg; rubber on dry hardwood mu = 0.62; g = 9.81 m/s^2; minimum speed v critical = square root of g R / mu = 9.33 m/s = 33.6 km/h; at 19 km/h N = 0.57 kN and grip is 0.31 x weight (slides); at 35 km/h N = 1.9 kN and grip is 1.06 x weight (holds); at 50 km/h N = 3.98 kN and grip is 2.19 x weight; lean from vertical 75 degrees at 51 km/h. Rounded illustrative figures for one generic well, not a specific ride.",
+    "question": "How does a motorbike ride around the vertical wall of a well of death without falling?",
+    "instinct": "The rider just balances and goes steady - speed is only for the show.",
+    "ending": "Go faster. The wall holds you - the inward push grows with speed squared, and that push is the grip.",
+    "ledger": "A well of death (Hindi: maut ka kuan) is a fairground stunt show common at Indian melas: a vertical wooden drum (typically about 10-12 m across and 7-8 m tall) inside which motorbike riders, and sometimes cars, ride around the wall above a flat floor (reported widely in Indian press coverage of well-of-death shows; the Kalyani Sati Ma fair photos on Wikimedia Commons show a motorbike and a car on such a wall). A body moving in a circle of radius R at speed v has centripetal acceleration v^2 / R toward the centre, supplied by the wall's normal force N = m v^2 / R (standard circular motion). The maximum static friction the tyres can exert is mu N; staying up needs mu N >= m g, so v >= v critical = square root of g R / mu (standard friction-circle / banked-wall problems). The attitude that balances moments about the contact patch has tan(lean from vertical) = v^2 / (g R). Numbers: R = 5.5 m, m = 115 kg, mu = 0.62, g = 9.81 m/s^2 -> v critical = 9.33 m/s = 33.6 km/h; at 5.2 m/s N = 0.57 kN, grip 0.31 x weight; at 9.6 m/s N = 1.93 kN, grip 1.06; at 13.8 m/s N = 3.98 kN, grip 2.19; lean 74.9 degrees at 14.2 m/s. Film statements are qualitative and rounded; no specific fair or rider is named. The 3D model is illustrative: a motorbike though the real Kalyani frame shows a car too."
+  },
+  "beats": [
+    {
+      "start": 0,
+      "end": 4,
+      "motif": "hook",
+      "headline": "No seatbelt. No net. Yet this bike rides a wall.",
+      "say": "No seatbelt. No net. Yet this bike rides a wall. How?",
+      "picture": "Frames 0-59: the real Kalyani photo (Pinakpani, CC BY-SA 4.0, Wikimedia Commons) - a red-and-white car streaking round the upper wall of the well of death, crowd behind the railing on the rim - with a slow push-in (no audio). Hard cut at 2.0 s to 3D: sunlit aerial 3/4 reveal of the wooden well, bike riding the far wall. Banner: WELL OF DEATH - EXPLAINED.",
+      "captions": [
+        "No [seatbelt].",
+        "No [net].",
+        "Yet this bike",
+        "rides a [wall]. [How]?"
+      ]
+    },
+    {
+      "start": 4,
+      "end": 6.9,
+      "motif": "cut",
+      "headline": "A wooden drum. A flat floor. And a bike.",
+      "say": "A wooden drum. A flat floor. And a bike.",
+      "picture": "Split board: left half the real photo playing, gold divider, right half a 2D cutaway of the well (plank drum, flat floor, bike up on the wall with speed arrow). Banner: THE REAL ONE - OUR 3D MODEL.",
+      "captions": [
+        "A wooden [drum].",
+        "A flat [floor].",
+        "And a [bike]."
+      ]
+    },
+    {
+      "start": 6.9,
+      "end": 10.7,
+      "motif": "rule",
+      "headline": "Go too slow? You slide down.",
+      "say": "Go too slow? You slide down. The wall only pushes if you go fast.",
+      "picture": "Elevated camera outside over the rim, whole far wall in view: the bike slows to 5.2 m/s (19 km/h) and slides down the planks to the floor. Red pill: TOO SLOW - SLIDES DOWN. Banner: THE RULE - SPEED = PUSH.",
+      "captions": [
+        "Go too [slow]?",
+        "You [slide] down.",
+        "The wall only pushes",
+        "if you go [fast]."
+      ]
+    },
+    {
+      "start": 10.7,
+      "end": 15.1,
+      "motif": "turn",
+      "headline": "The wall pushes inward: N = mv^2 / R",
+      "say": "The wall pushes inward with force N: mass times speed squared, over radius.",
+      "picture": "Camera inside the well tracking the bike at 9.6 m/s: two cards - red TOO SLOW 19 km/h (N 0.6 kN, grip 0.3 x weight, slides) vs gold FAST ENOUGH 35 km/h (N 1.9 kN, grip 1.1 x weight, holds). Banner: THE RULE - N = mv^2 / R.",
+      "captions": [
+        "The wall pushes inward",
+        "with force [N]:",
+        "mass times speed [squared],",
+        "over [radius]."
+      ]
+    },
+    {
+      "start": 15.1,
+      "end": 21.6,
+      "motif": "squeeze",
+      "headline": "More speed, more push, more grip",
+      "say": "Faster means more push. More push means more grip. By fifty kilometres an hour, the tyres bite more than twice as hard.",
+      "picture": "Inside the well, the bike ramps from 35 to 50 km/h while the lean deepens; live HUD: speed, wall push N and grip (x weight) rising 1.1 -> 2.2. Banner: THE SQUEEZE - MORE GRIP.",
+      "captions": [
+        "Faster means [more push].",
+        "More push means",
+        "more [grip].",
+        "By fifty kilometres",
+        "an hour, the tyres bite",
+        "more than [twice] as hard."
+      ]
+    },
+    {
+      "start": 21.6,
+      "end": 24.6,
+      "motif": "payoff",
+      "headline": "No hands. Almost horizontal.",
+      "say": "No hands. Almost horizontal. The wall does the holding.",
+      "picture": "Low hero camera inside the well looking up: the rider is 75 degrees over, hands off the bars, 14.2 m/s (51 km/h), grip 2.3 x weight. Gold chip: LEAN 75 deg. Banner: THE PAYOFF - NO HANDS.",
+      "captions": [
+        "No [hands].",
+        "Almost [horizontal].",
+        "The wall does the [holding]."
+      ]
+    },
+    {
+      "start": 24.6,
+      "end": 30.8,
+      "motif": "reframe",
+      "headline": "The wall is holding them up",
+      "say": "So next mela, when the bikes climb the wall, look closer: the wall is holding them up.",
+      "picture": "Crane pulls up and out of the well over the crowd and the fairground; bike still circling. Banner: YOUR NEXT MELA. Then end card: Go faster. / The wall holds you. + NEXT TIME: Why a spinning top never falls over.",
+      "captions": [
+        "So next [mela],",
+        "when the bikes",
+        "climb the [wall],",
+        "look closer:",
+        "the wall is [holding] them up."
+      ]
+    }
+  ]
+}

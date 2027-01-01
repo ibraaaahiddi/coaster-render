@@ -1,0 +1,143 @@
+{
+  "id": "why-track-twists-heartline-roll",
+  "kicker": "Coaster heartline rolls - explained",
+  "badge": "31-second 3D explainer",
+  "endCard": "The track spins.\nYou don't.",
+  "duration": 30.8,
+  "fps": 30,
+  "standard": "reference",
+  "theme": "heartline",
+  "topic": "Why a roller coaster heartline roll turns riders upside down while their chests move in a straight line",
+  "footnote": "Illustrative graphics - one classic heartline roll, rounded figures.",
+  "palette": {
+    "bgTop": "#06121f",
+    "bgMid": "#0b2238",
+    "bgLow": "#143a58",
+    "horizon": "#ffb347",
+    "accent": "#ffc63a",
+    "orb": "#f7e8ca",
+    "wave": "#2c7be5"
+  },
+  "audio": {
+    "voice": "Liam",
+    "provider": "fish",
+    "voiceId": "2238393a217d405198c3a8e4023d1e5c",
+    "mix": "remake",
+    "mood": "mechanical",
+    "minRate": 3,
+    "musicGain": 0.55
+  },
+  "story": {
+    "idea": "A heartline roll flips a coaster train upside down, yet the riders' chests travel in a nearly straight line. It looks wrong because the track, not the rider, does the spinning. Designers draw the roll around a point in the rider's chest, the heartline, about a metre above the centre of the rails (heartlining, pioneered by Werner Stengel). The rails corkscrew around that straight line, so the rider's body moves almost straight at nearly constant speed, and the total push from the seat stays about one g the whole time. Only its direction turns relative to the rider: up when upright, sideways at ninety degrees, into the restraint upside down. So a heartline roll feels calm and strange instead of violent. Next time a roll feels strangely calm, it is not spinning you: it is spinning around you.",
+    "spine": "A coaster roll flips you upside down, yet your chest goes straight -> designers build the roll around one point, your heart -> the rails twist around a straight line through your chest, the heartline -> spin the train around the rails instead and your head swings a big circle -> roll around the heart and your body barely moves: the seat's push just turns sideways, then upside down, near one g -> that is heartlining: the track does the spinning, not you -> next time a roll feels strangely calm, it is not spinning you, it is spinning around you.",
+    "turn": "beat B3 (10.7-15.1 s): the red ghost train rolls about the centre of the rails instead, so the rider's head dot swings a big red circle, while in the real roll the gold chest dot holds a straight line.",
+    "number": "one straight heartline section about 46 m long; train about 12 m/s (43 km/h), a full 360 degree roll in about 3.8 s; heartline about 1.0 m above the centre of the rails (heartline height on a sit-down train), head about 0.75 m above the heart; total push from the seat about 1 g throughout (up in the world frame), turning through lateral at 90 degrees and into the restraint at 180 degrees; real example for scale: Liseberg's Helix ends with a heartline roll close to 70 m long, more than a full turn, at roughly 11-17 m/s; values rounded and illustrative, not a specific ride.",
+    "question": "Why does a coaster roll that flips you upside down feel calm?",
+    "instinct": "The roll spins the rider around, so the rider should be tumbling head over heels.",
+    "ending": "The track spins. You don't - a heartline roll rotates the track around the rider's heart, not the rider around the track.",
+    "ledger": "Heartlining designs a roll about an axis near the rider's chest (the heartline), about 1 m above the centre of the rails on a regular sit-down coaster, instead of about the rail centre; rolling about the rail centre would swing riders' heads and throw them sideways (Vaisanen, Design of roller coasters, Aalto University thesis 2018, section 3.1.1; Coaster101, Coasters-101: Track Modeling in CAD, 2011). A heartline roll is a 360 degree roll where the train moves in a nearly straight line while rotating about the heartline, so the rails trace a corkscrew around a straight line (Pendrill, Smartphones and Newton's first law in escalators and roller coasters, Phys. Educ. 55 (2020) 035016, section 3, figures 10-12; Pendrill, Phys. Educ. 43 (2008) 483). Because the body moves at nearly constant velocity, the total force from the train on the rider stays about mg; relative to the rider its direction rotates: up when upright, lateral at 90 degrees, and from the restraint into the body upside down (Pendrill 2020 section 3). Werner Stengel pioneered heartlining (MIT ESP, The Design and Analysis of Roller Coasters, Olague, 2009). Liseberg's Helix (2014) ends with a heartline roll nearly 70 m long, more than one turn, at roughly 11-17 m/s over 4-6 s (tivoli.fysik.org, Lund University). The film speaks of the total push staying near one g and its direction rotating relative to the rider; it does not claim zero g or weightlessness, and no park or ride is named. Numbers: 46 m straight heartline roll, 12 m/s, 3.8 s, heartline 1.0 m above rail centre, head 0.75 m above heart, roll angle theta(s) = 360 degrees times s over the section length with eased ends; illustrative rounded figures for one generic steel coaster."
+  },
+  "beats": [
+    {
+      "start": 0,
+      "end": 4.0,
+      "motif": "hook",
+      "headline": "Upside down, going straight",
+      "say": "This coaster roll flips you upside down — yet your chest goes straight. How?",
+      "picture": "Low 3/4 hero shot of the cobalt train entering the heartline roll on its golden-hour track: the rider's chest carries a gold heart-dot that rides along a straight gold line; a red ghost copy of the train rolls about the centre of the rails instead, its head dot swinging on a big red ring, with a red chip reading WRONG GUESS - HEAD CIRCLE. Banner + footnote chip.",
+      "captions": [
+        "This coaster roll",
+        "flips you [upside down] —",
+        "yet your chest",
+        "goes [straight]. How?"
+      ]
+    },
+    {
+      "start": 4.0,
+      "end": 6.9,
+      "motif": "blueprint",
+      "headline": "Built around your heart",
+      "say": "Designers build the roll around one point: your heart.",
+      "picture": "Opaque blueprint board (composer): side elevation of the roll - the train and seat at the start of the roll, the centre of the rails marked with a white cross, the heartline point floating 1.0 m above it inside the rider's chest, a gold straight heartline through it, and the rail path corkscrewing around that line as the roll angle runs 0 to 360 degrees; legend HEARTLINE +1.0 m ABOVE RAILS and ROTATION 360 degrees.",
+      "captions": [
+        "Designers build",
+        "the roll around",
+        "one point:",
+        "your [heart]."
+      ]
+    },
+    {
+      "start": 6.9,
+      "end": 10.7,
+      "motif": "rule",
+      "headline": "The rails twist around a straight line",
+      "say": "The rails twist around a straight line through your chest — the heartline.",
+      "picture": "3D side-on tracking shot locked to the heartline: the gold heart marker is held dead centre in frame while the rail spiral and the whole world rotate around it; the gold heartline stays a straight horizontal line across the frame. Chip: HEARTLINE - 1 m ABOVE THE RAILS.",
+      "captions": [
+        "The rails twist",
+        "around a straight line",
+        "through your chest —",
+        "the [heartline]."
+      ]
+    },
+    {
+      "start": 10.7,
+      "end": 15.1,
+      "motif": "turn",
+      "headline": "Roll about the rails: head circle",
+      "say": "Spin the train around the rails instead, and your head swings a big circle.",
+      "picture": "THE TURN. Side-on: the red ghost train rolls 360 degrees about the centre of the rails (wrong guess); its white head dot traces a big red circle that draws itself around the rail centre, with the radius marked 0.75 m + 1.0 m; then the real cobalt train follows, and its gold chest dot stays pinned on the straight gold heartline. Red flash on the ghost, chip: AROUND THE RAILS?",
+      "captions": [
+        "Spin the train",
+        "around the [rails] instead,",
+        "and your head swings",
+        "a big [circle]."
+      ]
+    },
+    {
+      "start": 15.1,
+      "end": 21.6,
+      "motif": "release",
+      "headline": "One g, turning direction",
+      "say": "Roll around the heart, and your body barely moves — the seat's push turns sideways, then upside down, near one g.",
+      "picture": "Rider close-up tracking through the heartline roll: a gold force arrow on the rider's chest stays about 1 g long and points up in the world the whole way, while the rider rotates around it; a force dial shows the total hold steady near 1 g and the direction readout rotates UP -> SIDEWAYS -> UPSIDE DOWN (LATERAL at 90 degrees, INTO THE RESTRAINT at 180 degrees). Chip: 1 g - DIRECTION ROTATES.",
+      "captions": [
+        "Roll around the [heart],",
+        "and your body",
+        "barely moves —",
+        "the seat's push turns",
+        "[sideways], then upside down,",
+        "near one [g]."
+      ]
+    },
+    {
+      "start": 21.6,
+      "end": 24.6,
+      "motif": "payoff",
+      "headline": "That's heartlining",
+      "say": "That's heartlining. The track does the spinning, not you.",
+      "picture": "Wide aerial: the whole roll reads as a corkscrew of track wrapped around the straight gold heartline, the cobalt train threading through it upside down; the gold heartline glows as the axis the rails wind around. Chip: HEARTLINING.",
+      "captions": [
+        "That's [heartlining].",
+        "The track does",
+        "the spinning —",
+        "not [you]."
+      ]
+    },
+    {
+      "start": 24.6,
+      "end": 30.8,
+      "motif": "endcard",
+      "headline": "It spins around you",
+      "say": "So next time a roll feels strangely calm, remember: it isn't spinning you. It's spinning around you.",
+      "picture": "Crane pull-back from the calm upside-down rider gliding along the straight heartline, the golden rails winding around them; end card lands at 29.88 s: 'The track spins. / You don't.' with the 3D EXPLAINERS - No. 07 tag and comment prompt.",
+      "captions": [
+        "So next time a roll",
+        "feels strangely [calm],",
+        "remember:",
+        "it isn't spinning you.",
+        "It's spinning [around you]."
+      ]
+    }
+  ]
+}

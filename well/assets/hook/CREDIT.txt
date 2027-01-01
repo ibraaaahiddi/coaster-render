@@ -1,0 +1,17 @@
+hook.mp4 - the real hook clip for "How Indians Ride a Bike on Walls" (well of death).
+
+Source photograph:
+  File:The game of death wall in Sati Ma fair at Kalyani 03.jpg
+  https://commons.wikimedia.org/wiki/File:The_game_of_death_wall_in_Sati_Ma_fair_at_Kalyani_03.jpg
+  Author: Pinakpani
+  Licence: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+What the film does to it:
+  The 4128 x 2322 original is cropped to a 9:16 window centred on the red-and-white car
+  high on the wall of the well of death at the Sati Ma fair, Kalyani (West Bengal, India),
+  with a slow 1.00 -> 1.10 push-in over 60 frames (2.0 s at 30 fps) and scaled to
+  1080 x 1920.  No other edits.  The clip plays silently (frames 0-59 of the film) and
+  is reused in short "real" slices at the start of later beats.
+
+Attribution: Photo: Pinakpani, CC BY-SA 4.0, via Wikimedia Commons (cropped, zoomed).

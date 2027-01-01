@@ -1,0 +1,140 @@
+{
+  "id": "how-coaster-trains-never-collide",
+  "kicker": "Coaster block sections - explained",
+  "badge": "31-second 3D explainer",
+  "endCard": "One track.\nOne at a time.",
+  "duration": 30.8,
+  "fps": 30,
+  "standard": "reference",
+  "theme": "blocks",
+  "topic": "How roller coaster trains never hit each other (block sections: one train per block)",
+  "footnote": "Illustrative graphics - one classic block-section coaster, rounded figures.",
+  "palette": {
+    "bgTop": "#06121f",
+    "bgMid": "#0b2238",
+    "bgLow": "#143a58",
+    "horizon": "#ffb347",
+    "accent": "#ffc63a",
+    "orb": "#f7e8ca",
+    "wave": "#2c7be5"
+  },
+  "audio": {
+    "voice": "Liam",
+    "provider": "fish",
+    "voiceId": "2238393a217d405198c3a8e4023d1e5c",
+    "mix": "remake",
+    "mood": "mechanical",
+    "minRate": 3,
+    "musicGain": 0.55
+  },
+  "story": {
+    "idea": "Three roller coaster trains share one track and nobody steers. The track is cut into sections called blocks, and the rule is absolute: one train per block, ever. Each block's entrance has a signal that looks at the block ahead. While that block still holds any part of a train, the signal stays red and the brakes hold the next train at the gate. The instant the tail of the train clears the block, the signal turns green and the brakes let go. The track is a chain of permissions, passed from train to train - so a stopped train is not stuck, it is waiting its turn.",
+    "spine": "Three trains, one track, nobody steering -> the track is cut into five blocks -> the rule: only one train per block, ever -> the block ahead is still full, so the signal is red and the brakes stop the next train dead -> the instant that block empties, the signal turns green and the brakes let go (and the train behind it is released in turn) -> the track is a chain of permissions -> next time your train stops on a straightaway, it is waiting its turn.",
+    "turn": "beat B3 (11.14-15.88 s): the hero train starts braking at 11.00 s and stops dead at 12.20 s, 2.4 m short of the valley gate, because the block ahead still holds the leader; behind it the third train brakes at 13.80 s and stops at 15.00 s at the crest-2 gate.",
+    "number": "five blocks on one circuit (gates at 0, 50, 100, 134 and 200 m of a 220 m lap); two-car train, 4.6 m long, about 3.2 m/s minimum and 17.2 m/s (62 km/h) top speed; hero train brakes 11.00-12.20 s, holds 4.0 s, released at 16.20 s as the leader's tail clears the gate; the leader's tail clears at 16.20 s, the third train is released at 18.27 s and parks at the same valley gate at 27.50 s; values rounded and illustrative, not a specific ride.",
+    "question": "How do roller coaster trains never hit each other?",
+    "instinct": "The driver brakes in time - or each train has its own track.",
+    "ending": "One track. One at a time - the track is a chain of permissions.",
+    "ledger": "A block-section coaster divides its track into blocks (here five). The safety rule is one train per block: a signal at each block entrance displays the occupancy of the block ahead (red = occupied, green = clear), and a train is held at the entrance by its brakes until the block ahead is empty. Because the block ahead cannot be entered until the previous train's tail has cleared it, trains cannot catch each other even with no driver. Real rides pair this with a computer/relay block controller, anti-rollback ratchets on lifts and multiple sensors per boundary; modern rides can split blocks at the station and use moving-block systems. Numbers: 220 m lap, gates 0/50/100/134/200 m; 4.6 m two-car train; brake 11.00-12.20 s, hold 4.0 s, release 16.20 s; third train stops 15.00 s, released 18.27 s, stops again 27.50 s; illustrative rounded figures for one generic steel coaster layout; no ride or park is named."
+  },
+  "beats": [
+    {
+      "start": 0,
+      "end": 3.38,
+      "motif": "hook",
+      "headline": "Three trains, one track",
+      "say": "Three trains. One track. Nobody steering. How do they never collide?",
+      "picture": "Fast low 3/4 aerial hook sweeping over the circuit: three two-car trains - teal leader (A), cobalt hero (B) and pearl third (C) - are strung around the same loop, all rolling toward each other's tails; a red collision flash/ghost warns 'wrong guess' as the camera dives toward the gap between the cobalt and pearl trains. Chip: CRASH?",
+      "captions": [
+        "Three trains.",
+        "One track.",
+        "Nobody [steering].",
+        "How do they never [collide]?"
+      ]
+    },
+    {
+      "start": 3.38,
+      "end": 7.43,
+      "motif": "blueprint",
+      "headline": "The track is cut into blocks",
+      "say": "Look closer. The track is cut into five sections, called blocks.",
+      "picture": "Opaque blueprint plan view of the whole circuit (top-down, x-ray family): the closed track draws itself, five gold gates land at the block boundaries and slice the loop into five colour-coded blocks (B1-B5); three train dots sit in their blocks with their tail spans, and a BLOCK / ONE TRAIN legend repeats the rule.",
+      "captions": [
+        "Look [closer].",
+        "The track is cut",
+        "into five sections,",
+        "called [blocks]."
+      ]
+    },
+    {
+      "start": 7.43,
+      "end": 11.14,
+      "motif": "rule",
+      "headline": "One train per block, ever",
+      "say": "The rule is simple. Only one train per block, ever.",
+      "picture": "3D low chase shot along the circuit past the gold gates and their signal posts: the signals at the gates ahead glow red while blocks are occupied; each block is highlighted as it passes. Chip: 5 BLOCKS - 5 SIGNALS.",
+      "captions": [
+        "The rule is simple.",
+        "Only one train",
+        "per [block], ever."
+      ]
+    },
+    {
+      "start": 11.14,
+      "end": 15.88,
+      "motif": "turn",
+      "headline": "Full block: red, stop",
+      "say": "The block ahead is full. The signal is red. The brakes stop this train.",
+      "picture": "THE TURN. Side-on 3/4 of the valley gate: the cobalt hero train brakes (11.00-12.20 s) and stops dead 2.4 m short of the gate, its nose under the red signal lamp; the block ahead glows red because the teal leader is still in it. Behind, the pearl third train brakes and stops at the crest-2 gate (15.00 s). Red pulse, chip: BLOCK FULL - STOP.",
+      "captions": [
+        "The block ahead is full.",
+        "The signal is [red].",
+        "The brakes stop",
+        "this train."
+      ]
+    },
+    {
+      "start": 15.88,
+      "end": 20.27,
+      "motif": "release",
+      "headline": "Empty block: the brakes let go",
+      "say": "The instant that block empties, the signal turns green, and the brakes let go.",
+      "picture": "Same camera family: the leader's tail clears the gate and the block ahead goes dark; the signal snaps from red to green, the hero train rolls forward off the gate (16.20-17.80 s); the third train is released at the crest-2 gate at 18.27 s and rolls too. Chip: BLOCK CLEAR - GO.",
+      "captions": [
+        "The instant that",
+        "block [empties],",
+        "the signal turns [green],",
+        "and the brakes let go."
+      ]
+    },
+    {
+      "start": 20.27,
+      "end": 25.34,
+      "motif": "payoff",
+      "headline": "A chain of permissions",
+      "say": "The track is really a chain of permissions, passed from one train to the next.",
+      "picture": "3/4 aerial along the circuit: the five blocks light up in turn as each train enters and frees the next, a gold link chain traces gate to gate (permission passed): leader into block 1, hero climbs into block 4, third rolls into block 3. Chip: ONE BLOCK - ONE TRAIN.",
+      "captions": [
+        "The track is really",
+        "a [chain] of permissions,",
+        "passed from one train",
+        "to the next."
+      ]
+    },
+    {
+      "start": 25.34,
+      "end": 30.8,
+      "motif": "endcard",
+      "headline": "It's just waiting its turn",
+      "say": "Next time your train stops on a straightaway, look ahead. It's just waiting its turn.",
+      "picture": "Wide crane pull-back from the sunlit side of the whole layout: three trains strung around the loop, signals green and red; the pearl third train brakes (26.30-27.50 s) and parks at the valley gate behind the hero, waiting. End card lands at 29.88 s: 'One track. / One at a time.' with the 3D EXPLAINERS - No. 06 tag.",
+      "captions": [
+        "Next time your train",
+        "stops on a straightaway,",
+        "look ahead.",
+        "It's just waiting",
+        "its [turn]."
+      ]
+    }
+  ]
+}
