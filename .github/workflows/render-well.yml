@@ -211,3 +211,17 @@ jobs:
           path: out
           if-no-files-found: warn
           retention-days: 7
+      - name: Publish preview stills to well-stills branch
+        if: ${{ always() && inputs.thumb == '1' && matrix.idx == 1 }}
+        run: |
+          set -euo pipefail
+          ls out | head -3 || true
+          if ! ls out/*.jpg >/dev/null 2>&1; then echo "no jpgs to publish"; exit 0; fi
+          mkdir -p well/stills
+          cp out/*.jpg well/stills/
+          git config user.name "well-preview"
+          git config user.email "well-preview@users.noreply.github.com"
+          git checkout --orphan stills-tmp
+          git add -f well/stills
+          git commit -q -m "well preview stills run ${GITHUB_RUN_ID}"
+          git push -f origin HEAD:well-stills
