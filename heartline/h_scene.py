@@ -12,16 +12,21 @@ Spine2 (chest) and Head bones in car-local coordinates and H.set_chest_head() re
 the whole model (heartline, roll frame, ghost, radii) on those measured points.
 
 Shot list (CUTS in h_common.py):
-  S1  hook       low 3/4 from the sunlit south side, tracking the train: it rolls upside
+  S1  hook       elevated 3/4 from the sunlit side, tracking the train: it rolls upside
                  down over the straight gold heartline at 1.65 s (chest dot glued to the
-                 line); park skyline (ferris, giga, drop tower, gate) sits above the roll
+                 line); park skyline (ferris, giga, drop tower, gate) sits above the roll.
+                 The camera sits ~8 m off the track and ~1.9 m above the heartline so the
+                 spine that orbits the heartline passes under the train, never in front
+                 of the lens; lens 24 keeps the whole two-car train in frame all 4 s
   S2  cut        2D end-view blueprint (composer) - raw is a placeholder aerial hold
   S3  rule       side-on tracking locked to the heartline: rails + car corkscrew around the
                  straight gold line while the chest dot stays dead centre
-  S4  turn       GHOST, whole shot (10.7-15.1 s): red ghost train rolls about the centre of
-                 LEVEL red rails; camera sits on the roll axis ahead, so the head orbit
-                 projects as a true circle around image centre.  The ghost lands upright
-                 at T_GHOST_END = 14.046 s and glides on upright to the cut
+  S4  turn       GHOST, whole shot (10.7-15.1 s): red ghost train (open tub + backrest +
+                 torso, glowing chest dot and white-hot head sphere) rolls about the centre
+                 of LEVEL red rails (rails only - no ties/spine to block the lens); camera
+                 sits on the roll axis 10 m ahead, so the head orbit projects as a true
+                 circle around image centre.  The ghost lands upright at
+                 T_GHOST_END = 14.046 s and glides on upright to the cut
   S5  release    slow-motion rider close-up, side-on locked to the heart: the car turns and
                  the seat's push rotates (force dial in composer), body barely moves
   S6  payoff     high 3/4 from the north-east, wide: the whole corkscrew spiralling around
@@ -257,11 +262,13 @@ def _shot_camera(shot, frame, f0, f1, t, s, ghost):
     hx = H.heart(s)[0]
     hc = (hx, H.ZX, H.ZZ)
     if shot == "S1":
-        # low 3/4 from the sunlit south side, travelling with the train; lens 25, the
-        # heart lands at ~(555, 999) and the park skyline sits on the horizon above the roll
-        pos = _lerp3((hx + 6.6, 6.9, 9.2), (hx + 5.6, 6.1, 9.6), us)
-        tgt = (hx + 0.15, H.ZX, H.ZZ + 0.25)
-        CS.set_camera_world(pos, tgt, 25.0, 5.6, focus=hc)
+        # elevated 3/4 from the sunlit side, travelling just ahead of the train; lens 24,
+        # the two-car train stays in frame all shot (x ~60..1040, y ~760..1300), the park
+        # skyline sits on the horizon at y ~400-450 and the orbiting spine passes under
+        # / over the train ~6.5 m from the lens instead of filling the frame
+        pos = _lerp3((hx + 1.8, 8.6, 13.0), (hx + 0.8, 8.2, 13.3), us)
+        tgt = (hx - 1.5, H.ZX, H.ZZ + 0.1)
+        CS.set_camera_world(pos, tgt, 24.0, 5.6, focus=hc)
     elif shot == "S2":
         # placeholder aerial hold (the composer lays the blueprint board over it)
         pos = _lerp3((50.0, -20.0, 24.0), (47.0, -20.0, 22.5), us)
@@ -276,6 +283,7 @@ def _shot_camera(shot, frame, f0, f1, t, s, ghost):
         # GHOST for the whole shot: the camera sits on the roll axis ahead of the ghost, so
         # the head orbit projects as a true circle about image centre (540, 960):
         # head ring radius = 1866.67 * R_GHOST_HEAD / 10 = ~295 px, chest ~239 px
+        # (the composer draws those rings + the growing red head trail on top)
         D = 10.0
         ax_x = s + H.HEAD[1]
         pos = (ax_x + D, 0.0, H.RAIL_Z)

@@ -253,19 +253,22 @@ def _build_islet():
 
 
 def _build_ghost_set():
-    """Level straight red rails + red two-car ghost silhouette + chest / head dots."""
+    """Level straight red rails (rails only) + red two-car ghost silhouette + chest / head dots.
+
+    The S4 camera looks down the rail axis from 10 m ahead, so any tie or spine on the
+    ghost track would sit right in front of the lens: the ghost track is the two rails
+    only.  The ghost cars are an open tub + backrest + a seated torso so the glowing
+    chest dot (front of the torso, facing the camera) and the white-hot head sphere stay
+    visible while the whole silhouette cartwheels around the rails.
+    """
     M = S["mats"]
     v, f = [], []
-    G = Matrix.Identity(4)
     s = GT_S0
     while s <= GT_S1 + 1e-6:
         for side in (-1.0, 1.0):
             c0 = Vector((s, side * C.GAUGE_HALF, H.RAIL_Z + C.RAIL_CZ))
             c1 = Vector((s + 1.5, side * C.GAUGE_HALF, H.RAIL_Z + C.RAIL_CZ))
             CT.add_cyl(v, f, c0, c1, C.RAIL_R, C.RAIL_R, segs=12)
-        # ties run ACROSS the level track (+-Y), so the long axis is y here
-        CT.add_box(v, f, G, (0.115, 1.46, 0.095), center=(s, 0.0, H.RAIL_Z - 0.505))
-        CT.add_box(v, f, G, (1.5, 0.36, 0.22), center=(s + 0.75, 0.0, H.RAIL_Z - 0.55))
         s += 1.5
     gtrack = CT.mesh_obj("hl_ghost_track", v, f, M["hl_red"], smooth_angle=35.0)
     # ghost train silhouette (two rigid cars, built car-local: x lateral, y fore/aft, z up
@@ -273,9 +276,10 @@ def _build_ghost_set():
     v, f = [], []
     I4 = Matrix.Identity(4)
     for off in (0.0, -C.CAR_PITCH):
-        CT.add_box(v, f, I4, (1.30, 2.92, 0.72), center=(0.0, off, 0.66))
-        CT.add_box(v, f, I4, (1.10, 2.30, 0.52), center=(0.0, off + 0.05, 1.30))
-        CT.add_box(v, f, I4, (0.86, 1.70, 0.16), center=(0.0, off + 0.10, 1.64))
+        CT.add_box(v, f, I4, (1.30, 2.92, 0.70), center=(0.0, off, 0.50))
+        CT.add_box(v, f, I4, (1.06, 0.24, 0.66), center=(0.0, off - 0.26, 1.04))
+        # torso stops just behind the chest dot so the dot sits proud on its front face
+        CT.add_box(v, f, I4, (0.44, 0.30, 0.60), center=(H.CHEST[0], off + 0.02, 1.16))
     gtrain = CT.mesh_obj("hl_ghost_train", v, f, M["hl_ghost"], smooth_angle=30.0)
     mod = gtrain.modifiers.new("bevel", "BEVEL")
     mod.width = 0.09

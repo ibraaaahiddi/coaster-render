@@ -314,7 +314,7 @@ jobs:
         with:
           name: film-${{ inputs.label }}
           path: |
-            out/how-coaster-trains-never-collide.mp4
-            out/how-coaster-trains-never-collide-poster.jpg
+            out/why-track-twists-heartline-roll.mp4
+            out/why-track-twists-heartline-roll-poster.jpg
           if-no-files-found: error
           retention-days: 14

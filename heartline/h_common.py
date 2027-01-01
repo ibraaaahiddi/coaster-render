@@ -27,8 +27,9 @@ One straight roll section of a steel coaster.  World +X is the direction of trav
   * Real head: the head centre sits 0.31 m above the heart, so it orbits the heartline
     at R_REAL_HEAD = 0.31 m while the chest does not move off the line at all.
   * Forces: the total push from the seat stays 1 g pointing straight up in the world
-    the whole way; in the rider frame its components are (-sin θ, 0, cos θ) g:
-    up at 0 deg, lateral (to the rider's left) at 90 deg, into the restraint at 180 deg.
+    the whole way; in the rider frame (R = rider's right, F = forward, U = up) its
+    components are (-sin θ, 0, cos θ) g: up at 0 deg, the rider's LEFT at 90 deg, into
+    the restraint at 180 deg, the rider's right at 270 deg, back to up at 360 deg.
 
 Train timing (seconds of film time, t = frame / 30): each shot is its own take with
 s(t) = S0 + V * (t - t0), all in m and m/s:
@@ -219,7 +220,7 @@ def ghost_chest(s):
 
 
 def force_components(s):
-    """Push from the seat in the rider frame, in g: (lateral-left, fore/aft, up)."""
+    """Push from the seat in the rider frame, in g: (along rider's RIGHT, fore/aft, up)."""
     th = theta(s)
     return (-math.sin(th), 0.0, math.cos(th))
 
@@ -238,10 +239,10 @@ def force_label(s):
     if d < 202.5:
         return "INTO THE RESTRAINT"
     if d < 247.5:
-        return "RESTRAINT + BACK"
+        return "RESTRAINT + SIDEWAYS"
     if d < 292.5:
-        return "DOWN"
-    return "BACK TO UP"
+        return "SIDEWAYS"
+    return "SIDEWAYS + UP"
 
 
 # ---- timeline ----------------------------------------------------------------------
