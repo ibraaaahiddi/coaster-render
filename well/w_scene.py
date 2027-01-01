@@ -382,7 +382,9 @@ def _shot_camera(shot, frame, f0, f1, t, C0, fwd, left, up, a):
         tg0 = Vector((0.0, 0.0, 4.2))
         tg1 = Vector((0.0, 0.6, 3.4))
         tgt = tg0.lerp(tg1, k)
-        CS.set_camera_world((P.x, P.y, P.z), (tgt.x, tgt.y, tgt.z), 24.0, 6.4, focus=(0.0, 1.5, 3.6))
+        pos = (P.x, P.y, P.z)
+        tgt = (tgt.x, tgt.y, tgt.z)
+        CS.set_camera_world(pos, tgt, 24.0, 6.4, focus=(0.0, 1.5, 3.6))
     else:
         # S8: hold the S7 end with a tiny drift
         pos = _lerp3((3.2, -14.5, 14.2), (3.3, -14.8, 14.4), us)
