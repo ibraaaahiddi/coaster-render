@@ -64,6 +64,10 @@ on:
         description: "Artifact label (short)"
         required: false
         default: "well"
+      thumb:
+        description: "1 = compress the rendered PNGs to small JPEGs before upload (preview only)"
+        required: false
+        default: "0"
 
 permissions:
   contents: read
@@ -187,6 +191,18 @@ jobs:
           echo "render start $(date -u +%FT%TZ) frames=$FRAMES samples=$SAMPLES adaptive=$ADAPTIVE min=$MIN_SAMPLES bounces=$BOUNCES prefilter=$PREFILTER"
           /opt/blender/blender -b --python-exit-code 1 -P well/build_scene.py -- $ARGS
           echo "render done $(date -u +%FT%TZ)"
+          if [ "${{ inputs.thumb }}" = "1" ]; then
+            python3 -m pip install --quiet pillow
+            python3 - <<'PY'
+          import glob, os
+          from PIL import Image
+          for f in sorted(glob.glob("out/*.png")):
+              im = Image.open(f).convert("RGB")
+              im = im.resize((540, 960), Image.LANCZOS)
+              im.save(f[:-4] + ".jpg", quality=76, optimize=True)
+              os.remove(f)
+          PY
+          fi
           ls -la out
       - uses: actions/upload-artifact@v4
         if: always()
