@@ -378,8 +378,8 @@ def _build_well_shell():
     # steel hoops (curves) around the outside of the planks
     hoops = []
     for k, z in enumerate((0.55, 2.45, 4.35, 6.25, H - 0.08)):
-        pts = [(rw + T * 0.5 + 0.03) * math.cos(TAU * i / 96), (rw + T * 0.5 + 0.03) * math.sin(TAU * i / 96), z]
-        pts = [(p[0], p[1], p[2]) for p in pts]
+        rr = rw + T * 0.5 + 0.03
+        pts = [(rr * math.cos(TAU * i / 96), rr * math.sin(TAU * i / 96), z) for i in range(96)]
         hoops.append(_ring_curve("well_hoop_%d" % k, pts, S["mats"]["well_hoop"], 0.055))
     # railing rails (top + mid)
     rails = []
