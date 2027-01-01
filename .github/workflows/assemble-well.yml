@@ -44,7 +44,7 @@ on:
         default: ""
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 jobs:
@@ -308,6 +308,19 @@ jobs:
           crop(905, (0.0, 0.30, 1.0, 0.72), "qa/crop_endcard.jpg")
           for p in sorted(os.listdir("qa")): print(p, os.path.getsize("qa/" + p))
           PY
+      - name: Publish QA sheets to well-qa branch
+        if: always()
+        run: |
+          set -euo pipefail
+          if ! ls qa/contact_sheet.jpg >/dev/null 2>&1; then echo "no qa sheets"; exit 0; fi
+          mkdir -p well/qa
+          cp qa/*.jpg well/qa/ || true
+          git config user.name "well-qa"
+          git config user.email "well-qa@users.noreply.github.com"
+          git checkout --orphan qa-tmp
+          git add -f well/qa
+          git commit -q -m "well qa sheets run ${GITHUB_RUN_ID}"
+          git push -f origin HEAD:well-qa
       - uses: actions/upload-artifact@v4
         if: always()
         with:
