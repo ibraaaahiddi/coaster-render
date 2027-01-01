@@ -70,7 +70,7 @@ on:
         default: "0"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   plan:
