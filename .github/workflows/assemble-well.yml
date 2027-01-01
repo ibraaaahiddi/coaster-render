@@ -321,6 +321,20 @@ jobs:
           git add -f well/qa
           git commit -q -m "well qa sheets run ${GITHUB_RUN_ID}"
           git push -f origin HEAD:well-qa
+      - name: Publish film + poster to well-film branch
+        if: always()
+        run: |
+          set -euo pipefail
+          if ! ls out/how-indians-ride-a-bike-on-walls.mp4 >/dev/null 2>&1; then echo "no film"; exit 0; fi
+          mkdir -p well/film
+          cp out/how-indians-ride-a-bike-on-walls.mp4 out/how-indians-ride-a-bike-on-walls-poster.jpg well/film/
+          ls -la well/film
+          git config user.name "well-film"
+          git config user.email "well-film@users.noreply.github.com"
+          git checkout --orphan film-tmp
+          git add -f well/film
+          git commit -q -m "well film run ${GITHUB_RUN_ID}"
+          git push -f origin HEAD:well-film
       - uses: actions/upload-artifact@v4
         if: always()
         with:
