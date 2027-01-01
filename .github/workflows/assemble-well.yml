@@ -5,7 +5,7 @@ name: assemble-well
 # Downloads the raw Cycles frame artifacts of one or more finished `render-well` runs, extracts the
 # 60 royalty-free hook frames from well/assets/hook/hook.mp4, burns in the captions, kicker banner,
 # footnote chip, the real-vs-3D board, the TOO SLOW / FAST ENOUGH cards, the live speed / push / grip
-gauge, the lean chip and the end card
+# gauge, the lean chip and the end card
 # (well/compose_frames.py), muxes the narration + music soundtrack and encodes the final
 # 924-frame H.264 master, then uploads `film-<label>` (mp4 + poster jpg) and `qa-<label>` (ffprobe json,
 # samples, contact sheet, keyframes, motion strips, 100% crops).
