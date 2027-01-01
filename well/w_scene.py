@@ -38,9 +38,9 @@ TAU = 2.0 * math.pi
 # sun: elevation ~47 deg, from the -Y/-X side so it lights the far (camera-facing) wall
 SUN_DIR = Vector((-0.40, -0.55, 0.73)).normalized()
 SKY_STRENGTH = 1.0
-ENV_STRENGTH = 0.85
+ENV_STRENGTH = 1.0
 SUN_ENERGY = 4.4
-FILL_ENERGY = 0.55
+FILL_ENERGY = 1.5
 DEFAULT_EXPOSURE = 0.30
 
 # which way the bike travels round the wall in each shot (+1 = increasing theta, CCW from above)
@@ -363,8 +363,8 @@ def _shot_camera(shot, frame, f0, f1, t, C0, fwd, left, up, a):
         CS.set_camera_world(pos, tgt, 28.0, 8.0, focus=(0.0, 0.0, 3.6))
     elif shot == "S3":
         pos = _lerp3((1.8, -7.9, 12.4), (1.2, -7.6, 12.0), us)
-        tgt = (0.2, 1.8, 2.9)
-        CS.set_camera_world(pos, tgt, 26.0, 5.6, focus=C0)
+        tgt = (0.3, 2.6, 2.9)
+        CS.set_camera_world(pos, tgt, 32.0, 5.6, focus=C0)
     elif shot in TRACK_CAM:
         rc, zc, lead, lens, fstop = TRACK_CAM[shot]
         ang = a + lead
@@ -373,17 +373,12 @@ def _shot_camera(shot, frame, f0, f1, t, C0, fwd, left, up, a):
         CS.set_camera_world(pos, tgt, lens, fstop, focus=mid)
     elif shot == "S7":
         k = us
-        # start inside the well near the bike, crane up and out over the rim to the fairground
-        ang0 = 150.0 + 25.0 * u
-        pin = Vector((1.5 * math.cos(math.radians(ang0)), 1.5 * math.sin(math.radians(ang0)),
-                      3.4 + 1.6 * clamp(u * 2.0)))
-        pout = Vector((3.2, -14.5, 14.2))
-        P = pin.lerp(pout, k)
-        tg0 = Vector((0.0, 0.0, 4.2))
-        tg1 = Vector((0.0, 0.6, 3.4))
-        tgt = tg0.lerp(tg1, k)
+        # look down into the drum from just outside the rim on the side opposite the rider,
+        # then rise up and back to the wide fairground view that S8 holds
+        P = Vector((5.4, 6.2, 11.9)).lerp(Vector((3.2, -14.5, 14.2)), k)
+        tg = Vector((0.0, 0.0, 3.3)).lerp(Vector((0.0, 0.6, 3.4)), k)
         pos = (P.x, P.y, P.z)
-        tgt = (tgt.x, tgt.y, tgt.z)
+        tgt = (tg.x, tg.y, tg.z)
         CS.set_camera_world(pos, tgt, 24.0, 6.4, focus=(0.0, 1.5, 3.6))
     else:
         # S8: hold the S7 end with a tiny drift
