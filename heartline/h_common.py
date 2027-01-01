@@ -9,7 +9,8 @@ The model
 One straight roll section of a steel coaster.  World +X is the direction of travel.
 
   * The rider (Remy) sits in the hero car; the heart point sits at car-local CHEST
-    (x = -0.37 left seat, y = +0.21 forward, z = +1.05 above the rail top).
+    (measured on Remy's rig by h_measure.measure_remy: x = -0.370 left seat, y = +0.212
+    forward, z = +1.227 above the rail top); the head centre at HEAD = (-0.377, 0.239, 1.536).
   * The HEARTLINE is the straight world line through that point as the car rolls:
         H(s) = (s + CHEST_y, -CHEST_x, RAIL_Z + CHEST_z)
     The gold heartline tube and the gold heart dot ride on it.
@@ -19,25 +20,26 @@ One straight roll section of a steel coaster.  World +X is the direction of trav
     rotated about the world X axis by theta; position P(s) = H(s) - (R*ax + F*ay + U*az)
     so the chest point stays exactly on the heartline while the rails corkscrew
     around it at radius |(ax, az)| = 1.11 m.
-  * Wrong-guess GHOST: the same car rolled about the centre of LEVEL straight rails:
-    orientation R(θ), F, U(θ) but position G(s) = (s, 0, RAIL_Z).  Its chest orbits at
-    1.11 m and its head orbits at R_GHOST_HEAD = 1.54 m around the rail-centre line.
-  * Real head: the head centre sits 0.45 m above the heart, so it orbits the heartline
-    at R_REAL_HEAD = 0.45 m while the chest does not move off the line at all.
+  * Wrong-guess GHOST (shot S4, the whole shot): the same car rolled about the centre of
+    LEVEL straight rails: orientation R(θ), F, U(θ) but position G(s) = (s, 0, RAIL_Z).
+    Its chest orbits at RAIL_RAD = 1.28 m and its head orbits at R_GHOST_HEAD = 1.58 m
+    around the rail-centre line, so the head swings a circle 3.2 m across.
+  * Real head: the head centre sits 0.31 m above the heart, so it orbits the heartline
+    at R_REAL_HEAD = 0.31 m while the chest does not move off the line at all.
   * Forces: the total push from the seat stays 1 g pointing straight up in the world
     the whole way; in the rider frame its components are (-sin θ, 0, cos θ) g:
     up at 0 deg, lateral (to the rider's left) at 90 deg, into the restraint at 180 deg.
 
 Train timing (seconds of film time, t = frame / 30): each shot is its own take with
 s(t) = S0 + V * (t - t0), all in m and m/s:
-    S1  hook       0.00  -6.0  12.0    enters the roll, upside down at ~2.4 s
+    S1  hook       0.00   1.5  13.0    upside down at 1.65 s, full turn at 3.42 s
     S2  blueprint  4.00  22.0   1.0    (raw placeholder; the composer draws the board)
     S3  heartline  6.90   3.0  11.5    tracking locked to the heartline, ~full turn
-    S4  turn      10.70   2.5  12.0    GHOST rolls about the rails until 13.15 s
-                  13.15   2.0  12.0    then the REAL car (chest straight) to 15.10 s
+    S4  ghost     10.70   2.5  13.0    GHOST rolls about the rails the whole shot; it
+                                       lands upright at T_GHOST_END = 14.046 s
     S5  release   15.10   3.0   6.6    slow motion through the roll (force dial)
-    S6  payoff    21.60  -3.0  17.5    wide: the whole corkscrew around the gold line
-    S7  reframe   24.60  36.0   5.5    calm exit glide, crane pulls back
+    S6  payoff    21.60   6.0  12.5    elevated 3/4 along the roll: whole corkscrew
+    S7  reframe   24.60  36.0   5.5    exit glide, 3/4 front tracking, crane drifts back
     S8  end card  29.30  61.85  2.5    same camera; composer lands the end card 29.88 s
 validate() checks the geometry and the timeline at dt = 0.01 s.
 """
@@ -71,19 +73,22 @@ ROLL_TIME = L_ROLL / SPEED                      # 3.83 s for one turn
 TAU = 6.283185307179586
 
 RAIL_Z = 10.0                                   # world z of the rail top when upright
-CHEST = (-0.370, 0.210, 1.050)                  # car-local heart point (from remy rig)
-HEAD = (-0.370, 0.250, 1.500)                   # car-local head centre
+CHEST = (-0.370, 0.212, 1.227)                  # car-local heart point (h_measure.measure_remy)
+HEAD = (-0.377, 0.239, 1.536)                   # car-local head centre (h_measure.measure_remy)
 HAND = (0.0, 0.0, 1.0)                          # placeholder for composer geometry
 
 AX, AY, AZ = CHEST
 ZX = -AX                       # world y of the heartline (0.37 m left of the track centre)
 ZY = 0.0
 ZZ = RAIL_Z + AZ               # world z of the heartline (11.05 m)
-RAIL_RAD = math.hypot(AX, AZ)  # chest orbit radius about the rail centre (1.113 m)
-R_GHOST_HEAD = math.hypot(HEAD[0], HEAD[2])   # ghost head orbit about the rail centre (1.545 m)
-R_REAL_HEAD = math.hypot(HEAD[0] - CHEST[0], HEAD[2] - CHEST[2])  # 0.45 m about the heartline
+RAIL_RAD = math.hypot(AX, AZ)  # chest orbit radius about the rail centre (1.282 m)
+R_GHOST_HEAD = math.hypot(HEAD[0], HEAD[2])   # ghost head orbit about the rail centre (1.582 m)
+R_REAL_HEAD = math.hypot(HEAD[0] - CHEST[0], HEAD[2] - CHEST[2])  # 0.309 m about the heartline
 
-T_GHOST_END = 13.15            # S4: ghost demonstration ends, the real car takes over
+# S4 is the wrong-guess ghost for the whole shot: it starts at s = 2.5 at 10.7 s and rolls
+# at 13 m/s, so it lands upright (s = L_ROLL) at this time and glides on upright.
+_S4_T0, _S4_S0, _S4_V = 10.7, 2.5, 13.0
+T_GHOST_END = _S4_T0 + (L_ROLL - _S4_S0) / _S4_V        # 14.046 s
 
 
 def set_chest_head(chest, head):
@@ -100,21 +105,21 @@ def set_chest_head(chest, head):
     return {"CHEST": CHEST, "HEAD": HEAD, "RAIL_RAD": RAIL_RAD,
             "R_GHOST_HEAD": R_GHOST_HEAD, "R_REAL_HEAD": R_REAL_HEAD}
 
-# per-shot takes: (t0, s0, v) - S4 has two takes (ghost, then real)
+# per-shot takes: (t0, s0, v).  S4 is the ghost for the whole shot (always is_ghost=True).
 TAKES = {
-    "S1": [(0.0, -6.0, 12.0)],
+    "S1": [(0.0, 1.5, 13.0)],
     "S2": [(4.0, 22.0, 1.0)],
     "S3": [(6.9, 3.0, 11.5)],
-    "S4": [(10.7, 2.5, 18.0), (T_GHOST_END, 2.0, 12.0)],
+    "S4": [(_S4_T0, _S4_S0, _S4_V)],
     "S5": [(15.1, 3.0, 6.6)],
-    "S6": [(21.6, -3.0, 17.5)],
+    "S6": [(21.6, 6.0, 12.5)],
     "S7": [(24.6, 36.0, 5.5)],
     "S8": [(29.3, 61.85, 2.5)],
 }
 
 EVENTS = {
     "T_GHOST_END": T_GHOST_END,
-    "T_UPSIDE_DOWN_HOOK": (-6.0 + 23.0) / 12.0,   # 2.417 s, hook reaches 180 deg
+    "T_UPSIDE_DOWN_HOOK": (23.0 - 1.5) / 13.0,    # 1.654 s, hook reaches 180 deg
     "T_END_CARD": END_CARD_T,
 }
 
@@ -241,16 +246,9 @@ def force_label(s):
 
 # ---- timeline ----------------------------------------------------------------------
 def take_at(shot, t):
-    """(s, is_ghost) for a shot at film time t."""
-    takes = TAKES[shot]
-    if shot == "S4":
-        if t < T_GHOST_END:
-            t0, s0, v = takes[0]
-            return s0 + v * (t - t0), True
-        t0, s0, v = takes[1]
-        return s0 + v * (t - t0), False
-    t0, s0, v = takes[0]
-    return s0 + v * (t - t0), False
+    """(s, is_ghost) for a shot at film time t.  S4 is always the ghost car."""
+    t0, s0, v = TAKES[shot][0]
+    return s0 + v * (t - t0), (shot == "S4")
 
 
 def state(t):
@@ -372,5 +370,7 @@ if __name__ == "__main__":
     for nm in ("S1", "S3", "S4", "S5", "S6", "S7", "S8"):
         f0, f1 = [(a, b) for a, b, n2 in CUTS if n2 == nm][0]
         sa, ga = take_at(nm, f0 / 30.0 + 1e-4)
-        sb, gb = take_at(nm, min(f1 / 30.0 - 1e-4, (T_GHOST_END - 1e-4) if nm == "S4" else 99))
-        print("  %s  s %.1f -> %.1f   theta %.0f -> %.0f deg" % (nm, sa, sb, theta_deg(sa), theta_deg(sb)))
+        sb, gb = take_at(nm, f1 / 30.0 - 1e-4)
+        print("  %s  s %.1f -> %.1f   theta %.0f -> %.0f deg%s" % (
+            nm, sa, sb, theta_deg(sa), theta_deg(sb), "  (ghost)" if ga else ""))
+    print("T_GHOST_END %.4f   T_UPSIDE_DOWN_HOOK %.4f" % (T_GHOST_END, EVENTS["T_UPSIDE_DOWN_HOOK"]))

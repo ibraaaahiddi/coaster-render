@@ -5,12 +5,17 @@ Everything here is built from h_common.py (pure model) and the brakes/ kit helpe
 
   * the heartline track: two rails, chamfered spine, ties + arms, built on the frame
     M(s) of h_common (upright entry straight, 46 m corkscrew roll around the straight
-    heartline, upright exit straight), plus columns outside the roll and two goal-post
-    arches framing the roll (columns inside the roll would cut through the heartline);
-  * the gold heartline tube (straight emissive line through the rider's chest) and the
-    gold heart dot that rides on it;
-  * the ghost set (S4, first phase): level straight red rails + a red two-car ghost
-    silhouette that rolls about the rail-centre line, with a white-red head dot.
+    heartline, upright exit straight), plus columns outside the roll and ONE goal-post
+    arch at the roll entry (s = 0).  The exit arch at s = L_ROLL was removed: its north
+    column swept across frame centre in S1 and S7;
+  * the gold heartline tube (straight emissive line through the rider's chest, s -16..68
+    so it never ends in frame) and the gold heart dot that rides on it;
+  * the mown-lawn islet under the layout (kept in S["hl_islet"], never hidden, so it
+    shows in the ghost shot too);
+  * the ghost set (S4, whole shot): level straight red rails (s -16..76 so no rail cap
+    pops into frame) + a red two-car ghost silhouette that rolls about the rail-centre
+    line, with a warm chest dot and a white head dot (its own materials hl_ghost /
+    hl_ghost_chest so the track can stay a dimmer red).
 """
 import math
 import os
@@ -34,6 +39,11 @@ S = C.S
 S_MIN = -22.0
 S_MAX = 68.0
 
+HL_S0, HL_S1 = -16.0, 68.0      # gold heartline tube extent
+GT_S0, GT_S1 = -16.0, 76.0      # ghost track extent (camera ends at x ~ 70)
+ISLET_LOC = (23.0, 0.0, -2.0)   # centre of the lawn islet
+ISLET_SCALE = (56.0, 27.0, 3.4)  # crown z = 1.4, waterline x -33..79, y +-27
+
 
 def frame_matrix(s, ghost=False):
     """4x4 world matrix of the car frame at s (real roll, or ghost roll about level rails)."""
@@ -50,12 +60,57 @@ def frame_matrix(s, ghost=False):
     ))
 
 
+def _lawn_mat():
+    """Mown-lawn material for the islet (ported from the hill film): two-tone noise
+    patches + fine grass bump.  Stored in S["mats"]["hl_lawn"]."""
+    m = bpy.data.materials.get("hl_lawn")
+    if m is not None:
+        return m
+    m = bpy.data.materials.new("hl_lawn")
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 0.16
+    nz.inputs["Detail"].default_value = 5.0
+    nz.inputs["Roughness"].default_value = 0.62
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    e0, e1 = ramp.color_ramp.elements[0], ramp.color_ramp.elements[1]
+    e0.position = 0.36
+    e0.color = (C.srgb("#31602d")[0], C.srgb("#31602d")[1], C.srgb("#31602d")[2], 1.0)
+    e1.position = 0.68
+    e1.color = (C.srgb("#568a3c")[0], C.srgb("#568a3c")[1], C.srgb("#568a3c")[2], 1.0)
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    nt.links.new(nz.outputs[0], ramp.inputs[0])
+    nt.links.new(ramp.outputs[0], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.94
+    try:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.25
+    except Exception:  # noqa: BLE001
+        pass
+    nz2 = nt.nodes.new("ShaderNodeTexNoise")
+    nz2.inputs["Scale"].default_value = 2.4
+    nz2.inputs["Detail"].default_value = 3.0
+    nz2.inputs["Roughness"].default_value = 0.6
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.22
+    bp.inputs["Distance"].default_value = 0.06
+    nt.links.new(tc.outputs["Object"], nz2.inputs["Vector"])
+    nt.links.new(nz2.outputs[0], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
+    return m
+
+
 def ensure_mats():
     M = S["mats"]
     _make_fx("hl_gold", "#ffc63a", 0.0)
     _make_fx("hl_dot", "#ffd257", 0.0)
     _make_fx("hl_red", "#ff2a14", 0.0)
+    _make_fx("hl_ghost", "#ff3a1e", 0.0)
+    _make_fx("hl_ghost_chest", "#ffa040", 0.0)
     _make_fx("hl_ghost_head", "#fff1d6", 0.0)
+    M["hl_lawn"] = _lawn_mat()
 
 
 # ---------------------------------------------------------------------------
@@ -124,7 +179,7 @@ def _build_ties():
 
 
 def _build_columns():
-    """Teal columns on the two straight legs + two goal-post arches framing the roll."""
+    """Teal columns on the two straight legs + ONE goal-post arch at the roll entry (s=0)."""
     M = S["mats"]
     verts, faces = [], []
     for s in (S_MIN + 2.5, S_MIN + 9.5, S_MIN + 16.0, S_MAX - 16.0, S_MAX - 9.0, S_MAX - 2.0):
@@ -133,8 +188,9 @@ def _build_columns():
         CT.add_cyl(verts, faces, (top.x, top.y, -1.4), (top.x, top.y, top.z), 0.20, 0.15, segs=24)
         CT.add_box(verts, faces, Mx, (0.80, 0.46, 0.17), center=(0.0, 0.0, -0.72))
         CT.add_box(verts, faces, Mx, (1.16, 0.16, 0.10), center=(0.0, 0.0, -0.80))
-    # goal-post arches at the roll entry (s = 0) and exit (s = L_ROLL)
-    for sx in (0.0, H.L_ROLL):
+    # goal-post arch at the roll entry only (the exit arch's north column swept across
+    # frame centre in S1 and S7, so it is not built)
+    for sx in (0.0,):
         Mx = frame_matrix(sx)
         base_z = -(H.RAIL_Z + 1.4)
         top_z = 4.6
@@ -167,33 +223,49 @@ def _sphere(name, radius, mat_key):
 
 
 def _build_heartline():
+    """Straight gold tube through the chest (s -16..68) + the gold heart dot."""
     M = S["mats"]
     pts = []
-    s = -10.0
-    while s <= 58.0 + 1e-6:
-        h = H.heart(s)
-        pts.append(Vector(h))
+    s = HL_S0
+    while s <= HL_S1 + 1e-6:
+        pts.append(Vector(H.heart(s)))
         s += 0.5
-    tube = CT._rail_curve_open("hl_heartline", pts, M["hl_gold"], 0.04)
-    dot = _sphere("hl_chest_dot", 0.115, "hl_dot")
-    gp = CT._mesh_obj_parented  # noqa: F841  (kept for parity with the kit helpers)
+    tube = CT._rail_curve_open("hl_heartline", pts, M["hl_gold"], 0.045)
+    dot = _sphere("hl_chest_dot", 0.13, "hl_dot")
     S["hl_heartline"] = tube
     S["hl_dot"] = dot
 
 
+def _build_islet():
+    """Low mown-lawn islet under the layout so the supports and arch stand on ground.
+    Kept in S["hl_islet"] (NOT in S["hl_track"]) so it stays visible in the ghost shot."""
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=72, ring_count=20, radius=1.0,
+                                         location=ISLET_LOC)
+    ob = bpy.context.object
+    ob.name = "hl_islet"
+    ob.data.name = "hl_islet"
+    ob.scale = ISLET_SCALE
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    ob.data.materials.append(S["mats"]["hl_lawn"])
+    ob.data.shade_smooth()
+    S["hl_islet"] = [ob]
+    return ob
+
+
 def _build_ghost_set():
-    """Level straight red rails + red two-car ghost silhouette + its white-red head dot."""
+    """Level straight red rails + red two-car ghost silhouette + chest / head dots."""
     M = S["mats"]
     v, f = [], []
-    G = Matrix.Translation((0.0, 0.0, 0.0))
-    s = -4.0
-    while s <= 52.0:
+    G = Matrix.Identity(4)
+    s = GT_S0
+    while s <= GT_S1 + 1e-6:
         for side in (-1.0, 1.0):
             c0 = Vector((s, side * C.GAUGE_HALF, H.RAIL_Z + C.RAIL_CZ))
             c1 = Vector((s + 1.5, side * C.GAUGE_HALF, H.RAIL_Z + C.RAIL_CZ))
             CT.add_cyl(v, f, c0, c1, C.RAIL_R, C.RAIL_R, segs=12)
-        CT.add_box(v, f, G, (1.46, 0.115, 0.095), center=(s, 0.0, H.RAIL_Z - 0.505))
-        CT.add_box(v, f, G, (0.36, 1.5, 0.22), center=(s + 0.75, 0.0, H.RAIL_Z - 0.55))
+        # ties run ACROSS the level track (+-Y), so the long axis is y here
+        CT.add_box(v, f, G, (0.115, 1.46, 0.095), center=(s, 0.0, H.RAIL_Z - 0.505))
+        CT.add_box(v, f, G, (1.5, 0.36, 0.22), center=(s + 0.75, 0.0, H.RAIL_Z - 0.55))
         s += 1.5
     gtrack = CT.mesh_obj("hl_ghost_track", v, f, M["hl_red"], smooth_angle=35.0)
     # ghost train silhouette (two rigid cars, built car-local: x lateral, y fore/aft, z up
@@ -204,14 +276,14 @@ def _build_ghost_set():
         CT.add_box(v, f, I4, (1.30, 2.92, 0.72), center=(0.0, off, 0.66))
         CT.add_box(v, f, I4, (1.10, 2.30, 0.52), center=(0.0, off + 0.05, 1.30))
         CT.add_box(v, f, I4, (0.86, 1.70, 0.16), center=(0.0, off + 0.10, 1.64))
-    gtrain = CT.mesh_obj("hl_ghost_train", v, f, M["hl_red"], smooth_angle=30.0)
+    gtrain = CT.mesh_obj("hl_ghost_train", v, f, M["hl_ghost"], smooth_angle=30.0)
     mod = gtrain.modifiers.new("bevel", "BEVEL")
     mod.width = 0.09
     mod.segments = 2
     mod.limit_method = "ANGLE"
     mod.angle_limit = math.radians(35)
     ghead = _sphere("hl_ghost_head", 0.125, "hl_ghost_head")
-    gchest = _sphere("hl_ghost_chest", 0.085, "hl_red")
+    gchest = _sphere("hl_ghost_chest", 0.095, "hl_ghost_chest")
     S["hl_ghost"] = {"track": gtrack, "train": gtrain, "head": ghead, "chest": gchest}
 
 
@@ -223,5 +295,6 @@ def build_h_set():
     cols = _build_columns()
     S["hl_track"] = railed + [spine, ties, cols]
     _build_heartline()
+    _build_islet()
     _build_ghost_set()
     return S["hl_track"]

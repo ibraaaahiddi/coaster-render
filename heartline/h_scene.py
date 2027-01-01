@@ -12,19 +12,21 @@ Spine2 (chest) and Head bones in car-local coordinates and H.set_chest_head() re
 the whole model (heartline, roll frame, ghost, radii) on those measured points.
 
 Shot list (CUTS in h_common.py):
-  S1  hook       low 3/4 from the sunlit south side: the train rolls upside down over the
-                 straight gold heartline (chest dot glued to the line)
-  S2  cut        2D blueprint side elevation (composer) - raw is a placeholder aerial hold
+  S1  hook       low 3/4 from the sunlit south side, tracking the train: it rolls upside
+                 down over the straight gold heartline at 1.65 s (chest dot glued to the
+                 line); park skyline (ferris, giga, drop tower, gate) sits above the roll
+  S2  cut        2D end-view blueprint (composer) - raw is a placeholder aerial hold
   S3  rule       side-on tracking locked to the heartline: rails + car corkscrew around the
                  straight gold line while the chest dot stays dead centre
-  S4  turn       GHOST (10.7-13.15 s): red ghost train rolls about the centre of LEVEL red
-                 rails; camera sits on the roll axis ahead, so the head circle is a circle.
-                 REAL (13.15-15.10 s): 3/4 front tracking: the corkscrew twists around the
-                 heartline and the chest stays put
+  S4  turn       GHOST, whole shot (10.7-15.1 s): red ghost train rolls about the centre of
+                 LEVEL red rails; camera sits on the roll axis ahead, so the head orbit
+                 projects as a true circle around image centre.  The ghost lands upright
+                 at T_GHOST_END = 14.046 s and glides on upright to the cut
   S5  release    slow-motion rider close-up, side-on locked to the heart: the car turns and
                  the seat's push rotates (force dial in composer), body barely moves
-  S6  payoff     high 3/4 aerial: the whole corkscrew spiralling around the straight gold line
-  S7  reframe    crane pull-back on the calm exit glide (upright, chest still on the line)
+  S6  payoff     high 3/4 from the north-east, wide: the whole corkscrew spiralling around
+                 the straight gold line, park skyline behind the far end
+  S7  reframe    3/4 front tracking from the north-east on the calm exit glide
   S8  end card   same camera, holds; composer dims it for the end card
 """
 import math
@@ -43,9 +45,12 @@ import h_measure
 import c_common as C
 S = C.S
 
-GOLD_C = (1.0, 0.74, 0.16)
-DOT_C = (1.0, 0.84, 0.30)
-RED_C = (1.0, 0.10, 0.03)
+# AgX-safe emission colours/strengths (the earlier 2.6-5.0 gold clipped to white)
+GOLD_C = (1.0, 0.62, 0.09)
+DOT_C = (1.0, 0.70, 0.13)
+RED_C = (0.95, 0.09, 0.04)
+GHOST_C = (1.0, 0.14, 0.06)
+GHOST_CHEST_C = (1.0, 0.36, 0.10)
 WHEAD_C = (1.0, 0.93, 0.82)
 
 
@@ -252,10 +257,11 @@ def _shot_camera(shot, frame, f0, f1, t, s, ghost):
     hx = H.heart(s)[0]
     hc = (hx, H.ZX, H.ZZ)
     if shot == "S1":
-        # low 3/4 from the sunlit south side; the train flips upside down right in front
-        pos = _lerp3((21.5, -13.0, 6.3), (18.0, -10.8, 6.9), us)
-        tgt = _lerp3((16.0, 0.4, 10.1), (20.0, 0.4, 10.6), us)
-        CS.set_camera_world(pos, tgt, 24.0, 5.6, focus=hc)
+        # low 3/4 from the sunlit south side, travelling with the train; lens 25, the
+        # heart lands at ~(555, 999) and the park skyline sits on the horizon above the roll
+        pos = _lerp3((hx + 6.6, 6.9, 9.2), (hx + 5.6, 6.1, 9.6), us)
+        tgt = (hx + 0.15, H.ZX, H.ZZ + 0.25)
+        CS.set_camera_world(pos, tgt, 25.0, 5.6, focus=hc)
     elif shot == "S2":
         # placeholder aerial hold (the composer lays the blueprint board over it)
         pos = _lerp3((50.0, -20.0, 24.0), (47.0, -20.0, 22.5), us)
@@ -267,34 +273,32 @@ def _shot_camera(shot, frame, f0, f1, t, s, ghost):
         tgt = (hx + 0.4, H.ZX, H.ZZ - 0.05)
         CS.set_camera_world(pos, tgt, 35.0, 5.6, focus=hc)
     elif shot == "S4":
-        if ghost:
-            # sits on the roll axis ahead of the ghost: the head orbit projects as a true circle
-            D = 10.0
-            ax_x = s + H.HEAD[1]
-            pos = (ax_x + D, 0.0, H.RAIL_Z)
-            tgt = (ax_x, 0.0, H.RAIL_Z)
-            CS.set_camera_world(pos, tgt, 35.0, 8.0, focus=tgt)
-        else:
-            # real car: 3/4 front tracking along the heartline
-            pos = (hx + 6.8, H.ZX - 5.6, H.ZZ + 1.35)
-            tgt = (hx + 0.1, H.ZX, H.ZZ - 0.05)
-            CS.set_camera_world(pos, tgt, 30.0, 5.6, focus=hc)
+        # GHOST for the whole shot: the camera sits on the roll axis ahead of the ghost, so
+        # the head orbit projects as a true circle about image centre (540, 960):
+        # head ring radius = 1866.67 * R_GHOST_HEAD / 10 = ~295 px, chest ~239 px
+        D = 10.0
+        ax_x = s + H.HEAD[1]
+        pos = (ax_x + D, 0.0, H.RAIL_Z)
+        tgt = (ax_x, 0.0, H.RAIL_Z)
+        CS.set_camera_world(pos, tgt, 35.0, 8.0, focus=tgt)
     elif shot == "S5":
-        # slow-motion rider close-up, side-on locked to the heart
-        pos = (hx - 0.35, H.ZX - 4.8, H.ZZ + 0.22)
-        tgt = (hx + 0.05, H.ZX, H.ZZ + 0.02)
-        CS.set_camera_world(pos, tgt, 40.0, 4.0, focus=hc)
+        # slow-motion rider close-up, side-on locked to the heart; the hero car fills the frame
+        pos = (hx, H.ZX - 6.6, H.ZZ + 0.6)
+        tgt = (hx, H.ZX, H.ZZ + 0.25)
+        CS.set_camera_world(pos, tgt, 34.0, 4.5, focus=hc)
     elif shot == "S6":
-        # high 3/4 aerial from the south-west: the whole corkscrew around the straight gold line
-        pos = _lerp3((10.0, -24.0, 17.0), (14.0, -22.0, 16.0), us)
-        tgt = (24.0, 0.4, 10.3)
-        CS.set_camera_world(pos, tgt, 19.0, 8.0, focus=hc)
+        # high 3/4 from the north-east, wide (lens 21): the whole corkscrew around the gold
+        # line, running s0 (809, 905) -> s46 (58, 1074), park skyline behind the far end
+        pos = _lerp3((60.0, 22.0, 16.0), (58.6, 21.4, 15.7), us)
+        tgt = (27.0, 0.0, 10.2)
+        CS.set_camera_world(pos, tgt, 21.0, 8.0, focus=hc)
     else:
-        # S7 / S8: crane pull-back on the calm exit glide, then hold
+        # S7 / S8: 3/4 front tracking from the north-east looking south-west; crane drifts
+        # back through S7 and holds in S8
         k = us if shot == "S7" else 1.0
-        pos = _lerp3((hx - 1.2, H.ZX - 6.0, H.ZZ + 0.85), (hx - 4.6, H.ZX - 10.2, H.ZZ + 2.4), k)
-        tgt = _lerp3((hx + 0.2, H.ZX, H.ZZ), (hx - 0.6, H.ZX, H.ZZ - 0.45), k)
-        CS.set_camera_world(pos, tgt, lerp(40.0, 34.0, k), 5.6, focus=hc)
+        pos = _lerp3((hx + 7.5, 8.0, 13.2), (hx + 9.5, 11.0, 13.8), k)
+        tgt = (hx + 0.2, H.ZX, H.ZZ + 0.1)
+        CS.set_camera_world(pos, tgt, 34.0, 5.6, focus=hc)
     return pos, tgt
 
 
@@ -333,14 +337,18 @@ def apply_frame(frame):
     if ghost_phase:
         gp = 0.82 + 0.18 * math.sin(t * 20.0)
         _set_em_color("hl_red", RED_C)
-        _set_em("hl_red", 1.15 * gp)
+        _set_em("hl_red", 0.5)                      # ghost track: dim red
+        _set_em_color("hl_ghost", GHOST_C)
+        _set_em("hl_ghost", 1.1 * gp)               # ghost train body
+        _set_em_color("hl_ghost_chest", GHOST_CHEST_C)
+        _set_em("hl_ghost_chest", 1.6 * gp)         # ghost chest dot (warm orange)
         _set_em_color("hl_ghost_head", WHEAD_C)
-        _set_em("hl_ghost_head", 3.4 * gp)
+        _set_em("hl_ghost_head", 2.6 * gp)          # ghost head dot (warm white)
     else:
         _set_em_color("hl_gold", GOLD_C)
-        _set_em("hl_gold", 2.6 * pulse)
+        _set_em("hl_gold", 0.95 * pulse)            # gold heartline
         _set_em_color("hl_dot", DOT_C)
-        _set_em("hl_dot", 5.0 * pulse)
+        _set_em("hl_dot", 2.2 * pulse)              # gold heart dot
 
     ar, lean, nod = _rider_pose(shot, t, s)
     _pose_remy(ar, lean, nod)
