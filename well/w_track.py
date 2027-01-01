@@ -411,7 +411,7 @@ def _build_ground():
     _tent(b, 2.0, 22.0, 4.8, 2.4, 3.2, "park_pink", "park_white")
     _tent(b, -24.0, -3.0, 4.4, 2.2, 3.0, "park_gold", "park_white")
     _stall(b, -11.5, -6.0, 3.6, 2.2, 2.5, "park_coral", "park_white")
-    _stall(b, 11.8, -5.6, 3.6, 2.2, 2.5, "park_gold", "fair_plum")
+    _stall(b, 11.8, -5.6, 3.6, 2.2, 2.5, "park_gold", "park_pink")
     _stall(b, 13.5, 8.2, 3.2, 2.0, 2.4, "park_mint", "park_white")
     _stall(b, -13.0, 8.8, 3.2, 2.0, 2.4, "park_sky", "park_white")
     for (cx, cy, h, r, mk) in ((-20, -8, 8.0, 3.0, "park_leaf"), (22, -9, 8.6, 3.2, "park_leaf2"),
