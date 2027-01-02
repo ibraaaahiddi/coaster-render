@@ -1,0 +1,140 @@
+{
+  "id": "why-mela-wheel-spins-no-motor",
+  "kicker": "Mela Ferris wheel - explained",
+  "badge": "31-second 3D explainer",
+  "endCard": "No engine.\nHe is one.",
+  "duration": 30.8,
+  "fps": 30,
+  "standard": "reference",
+  "theme": "fair",
+  "topic": "How a human-powered Indian mela Ferris wheel spins riders with no engine: the operator walking the spokes is the motor",
+  "footnote": "Illustrative graphics - one generic mela wheel, rounded figures.",
+  "palette": {
+    "bgTop": "#0c1a33",
+    "bgMid": "#1b2f56",
+    "bgLow": "#3a3560",
+    "horizon": "#ffb347",
+    "accent": "#ffc63a",
+    "orb": "#ffe9c4",
+    "wave": "#ff8a1c"
+  },
+  "audio": {
+    "voice": "Liam",
+    "provider": "fish",
+    "voiceId": "2238393a217d405198c3a8e4023d1e5c",
+    "mix": "remake",
+    "mood": "mechanical",
+    "minRate": 3,
+    "musicGain": 0.55
+  },
+  "story": {
+    "idea": "At Indian fairs and village melas, giant Ferris wheels turn with no engine and no electricity. One operator climbs onto the wheel and walks the spokes. He holds the central spoke with both hands and rides it from the hub out toward the rim, then pulls himself back in, pumping in rhythm like a child on a swing. His weight sitting off centre gives a torque, and by moving himself outward and inward in time with the turn he adds a little energy on every half turn. And the faster the wheel goes, the more he feels pressed outward (v squared over r), which is why he grips so hard while a whole loaded wheel whirls. The wheel is human-powered: the operator is the motor.",
+    "spine": "No engine. No motor. Yet this fair wheel spins riders -> just a frame, an axle and hanging chairs -> one man walks the spokes; his weight off centre turns the wheel -> you'd think he just pushes it, but he pumps in rhythm like a swing -> the faster it spins the harder he is pressed outward, so one man whirls a whole loaded wheel -> that is human torque, no engine: he is one -> next time a wheel spins with no motor, look closer: someone is walking it round.",
+    "turn": "beat B3 (10.7-15.1 s): the red wrong guess 'just one push' gives zero net work per turn; the gold reveal shows the operator pumping out and in along the spoke, like a swing.",
+    "number": "wheel rim radius about 4.6 m (diameter about 9 m), hub about 6.5 m up; one operator of about 65 kg riding the central spoke between radius 1.75 m and 2.85 m (sweep 0.55 m); average driving torque about 175 N m; net work per turn about 1.1 kJ; wheel turning about 1.15 rad/s early and about 2.3 rad/s at the end (about 11 to 22 rpm, rim speed about 5.3 to 10.6 m/s); rim apparent weight rising to about 3.5 g and the operator's outward press to about 1.5 g; rounded illustrative figures for one generic mela wheel, not a specific ride.",
+    "question": "How does this fair wheel spin with no engine?",
+    "instinct": "The operator just pushes the wheel once, or keeps giving it one steady push.",
+    "ending": "No engine. He is one - the operator pumps his weight along the spokes, and that is the motor.",
+    "ledger": "Human-powered Ferris wheels (often called manual or hand-powered wheels) are common at Indian fairs and village melas; they are turned by people walking or climbing the wheel or pulling ropes, with no engine (reported in Indian press coverage of mela and hand-powered Ferris wheels; engineering commentary on human-powered amusement rides). A person of mass m standing at horizontal distance r from the hub, on a wheel whose axle is horizontal, exerts torque tau = m g r cos(psi) where psi is the angle of his radius above the horizontal, so the torque changes sign when he rides past top and bottom. If his radius is fixed, the work done per full turn is zero (the wheel swings back); if he moves outward by delta r near the top and inward near the bottom (pumping, as on a swing), the net work per turn is pi m g delta r (conservation of angular momentum / rotational energy, standard mechanics: work = integral of torque d psi). Rotating-frame analysis gives the outward push he feels as m omega^2 r, and the rim's effective weight as g (1 + omega^2 R / g) (circular motion, apparent weight; standard rotational dynamics). Film statements are qualitative and rounded; no specific fair, ride or maker is named. Numbers: R = 4.6 m, hub 6.5 m, m = 65 kg, r = 2.30 +- 0.55 m, g = 9.81 m/s^2, omega 1.15-2.30 rad/s; illustrative figures for one generic wheel."
+  },
+  "beats": [
+    {
+      "start": 0,
+      "end": 4,
+      "motif": "hook",
+      "headline": "No engine. Still spinning.",
+      "say": "No engine. No motor. Yet this fair wheel spins riders. How?",
+      "picture": "Frames 0-59: the real royalty-free clip - the fairground wheel turning at night, riders in hanging cages, one man clinging to a moving cage (no audio). Hard cut at 2.0 s to 3D: wide golden-hour 3/4 view of the mela wheel, operator at 3 o'clock on the central spoke. Banner: MELA FERRIS WHEEL - EXPLAINED; gradient scrim, chips, footnote.",
+      "captions": [
+        "No [engine].",
+        "No [motor].",
+        "Yet this fair wheel",
+        "spins riders. [How]?"
+      ]
+    },
+    {
+      "start": 4,
+      "end": 6.9,
+      "motif": "blueprint",
+      "headline": "Just a frame, an axle, chairs",
+      "say": "Just a frame, an axle, and hanging chairs.",
+      "picture": "Opaque blueprint board (composer): side elevation of the wheel - rim circle, 10 spokes, hub, A-frame legs, hanging chairs, the operator as a gold dot on the central spoke - with label leaders FRAME, AXLE, HANGING CHAIRS and a live torque readout as he rotates.",
+      "captions": [
+        "Just a [frame],",
+        "an [axle],",
+        "and hanging [chairs]."
+      ]
+    },
+    {
+      "start": 6.9,
+      "end": 10.7,
+      "motif": "rule",
+      "headline": "One man, off centre, turns it",
+      "say": "One man walks the spokes. His weight, off centre, turns the wheel.",
+      "picture": "3D side-on tracking shot of the whole wheel: the operator rides the red central spoke, sliding out and in; a gold torque arrow at the hub grows and flips as he passes top and bottom. Gold chip: TORQUE = m g r sin psi.",
+      "captions": [
+        "One [man] walks",
+        "the spokes —",
+        "his weight, [off centre],",
+        "turns the [wheel]."
+      ]
+    },
+    {
+      "start": 10.7,
+      "end": 15.1,
+      "motif": "turn",
+      "headline": "Not one push: pumping",
+      "say": "You'd think he just pushes it. No — he pumps in rhythm, like a swing.",
+      "picture": "THE TURN. Closer side-on: the operator slides outward on the spoke near the top and pulls back in near the bottom, out and in once per turn. Panel: ONE PUSH - net work 0 J per turn (red) vs PUMPING - about 1.1 kJ per turn (gold). Red chip: NOT ONE PUSH; gold chip: PUMPING, LIKE A SWING.",
+      "captions": [
+        "You'd think he",
+        "just [pushes] it.",
+        "No — he [pumps]",
+        "in rhythm,",
+        "like a [swing]."
+      ]
+    },
+    {
+      "start": 15.1,
+      "end": 21.6,
+      "motif": "release",
+      "headline": "Pressed outward, faster and faster",
+      "say": "And the faster it spins, the harder he's pressed outward, so one man whirls a whole loaded wheel.",
+      "picture": "Medium close: the loaded chairs swing and sway as the wheel speeds up; the operator grips the spoke hard. Outward-push gauge: operator 0 to 1.5 g, rim 0 to 3.5 g, driven live by the wheel speed. Gold chip: OUTWARD PUSH = v squared / r.",
+      "captions": [
+        "The [faster] it spins,",
+        "the harder he's",
+        "pressed [outward] —",
+        "so one man whirls",
+        "a whole [loaded wheel]."
+      ]
+    },
+    {
+      "start": 21.6,
+      "end": 24.6,
+      "motif": "payoff",
+      "headline": "That's human torque",
+      "say": "That's human torque. No engine: he is one.",
+      "picture": "Low 3/4 hero shot: the whole wheel bright at golden hour, operator pumping the spoke; a torque meter swings positive and negative with a net-positive arrow. Gold chip: HUMAN TORQUE.",
+      "captions": [
+        "That's [human torque].",
+        "No engine —",
+        "he [is] one."
+      ]
+    },
+    {
+      "start": 24.6,
+      "end": 30.8,
+      "motif": "endcard",
+      "headline": "Someone is walking it round",
+      "say": "So next time a wheel spins with no motor, look closer: someone is walking it round.",
+      "picture": "Crane pull-back over the whole fairground - tents, stalls, bulbs, fair-goers watching the wheel turn; end card lands at 29.88 s: 'No engine. / He is one.' with a wheel glyph, the 3D EXPLAINERS - No. 07 tag and comment prompt.",
+      "captions": [
+        "So next time a wheel",
+        "spins with no [motor],",
+        "look closer:",
+        "someone is [walking it] round."
+      ]
+    }
+  ]
+}

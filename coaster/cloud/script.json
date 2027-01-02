@@ -1,0 +1,342 @@
+{
+  "id": "why-roller-coasters-cant-fall-off",
+  "kicker": "Everyday engineering, explained",
+  "badge": "36-second 3D explainer",
+  "endCard": "It can't\n[lift off].",
+  "duration": 36,
+  "standard": "ladder",
+  "story": {
+    "idea": "A roller coaster car is locked onto its rail by three sets of wheels that grip the rail from above, both sides and below. The road wheels ride on top of the rail and carry the car, the guide wheels hug the sides to steer it through turns, and the upstop wheels sit under the rail to catch it whenever the car tries to lift. The lap bar only holds the rider; the wheels hold the car. John Miller's 1919 underfriction (upstop) wheel made steep drops and airtime hills safe, because the car can rise only until the upstop wheels touch the underside of the rail.",
+    "spine": "Your coaster car tries to lift off the track. It can't -> So what keeps it down? You'd think the lap bar holds it, like a seat belt. It only holds you -> Now look underneath. Three sets of wheels clamp the rail like a fist around a rope -> Like a shopping cart, road wheels ride on top -> Like bowling alley bumpers, guide wheels hug the sides -> TURN: But road wheels can't pull down. Watch it lift like a plane. Why doesn't it fly off? -> Because underneath, a safety net waits. Upstop wheels, John Miller's 1919 patent. Your car can't lift off.",
+    "turn": "beat 5 (16.2-22.4 s): 'But road wheels can't pull down. Watch it lift like a plane. Why doesn't it fly off?'",
+    "number": "1919: John A. Miller's upstop ('underfriction') wheel, US patent 1,319,888 'Pleasure railway structure' (issued 28 Oct 1919); Wikipedia's roller coaster article calls the 1919 underfriction coaster the start of the Golden Age. Narration also counts 'three' sets of wheels: road wheels on top, guide (side-friction) wheels on the sides, upstop wheels underneath. 'One' is not an anchor.",
+    "question": "What keeps a roller coaster car from lifting off the track?",
+    "instinct": "Most people think the lap bar and harness are what keep the car itself on the track, much like a seat belt holds a passenger in a seat. The lap bar only holds the rider; the car is clamped to the rail by wheels above, beside and below it.",
+    "ending": "Your car can't lift off.",
+    "loop": "hook 'tries to lift off the track. It can't.' -> question 'keeps it down?' -> payoff 'Your car can't lift off.' -> end card 'It can't [lift off].' The opening crest shot returns behind the end card.",
+    "ledger": "Wikipedia, 'Roller coaster' (read 27 Dec 2026): 'The cars are locked to the track by wheels--road wheels on top of the track, side friction wheels on the sides of the track, and up-stop wheels under the track.' Its wheels section says the purpose of the wheels 'is to keep the train on the track and to prevent it from flying off', that most roller coaster wheels are made of polyurethane, and that 'By 1919, the first underfriction roller coaster had been developed by John Miller.' Wikipedia, 'John A. Miller' (read 27 Dec 2026): American coaster engineer (1872-1941); patented the upstop / underfriction wheel in 1919, credited with enabling steeper drops, sharper curves and higher speeds. Google Patents US1319888A, John A. Miller, 'Pleasure railway structure', filed 20 Nov 1918, issued 28 Oct 1919: underfriction wheel design for pleasure-railway cars. Film pictures: 'like a seat belt' = the lap bar holding only the rider's body; 'like a fist around a rope' = wheels wrapping the rail from above, both sides and below; 'like a shopping cart' = a wheel riding on top of the rail; 'like bowling alley bumpers' = side guide wheels riding the flanks of the rail in a banked turn; 'like a plane' = the car lifting under negative G on a crest, until the upstop wheels catch; 'a safety net' = the upstop wheels waiting under the rail. Film simplification: a real car has multiple bogies and wheel assemblies (road, side-friction/guide, upstop, and sometimes inside guide wheels); we show one hero bogie with three clearly colored sets, and exaggerate upstop clearance to a few centimetres so the catch is legible on camera. Not every coaster uses all three sets (some use only road and upstop wheels, or inside guide wheels), but the three-set description is the standard modern arrangement."
+  },
+  "palette": {
+    "bgTop": "#0c2a66",
+    "bgMid": "#2f6fb4",
+    "bgLow": "#f08a3c",
+    "horizon": "#ffe2a8",
+    "accent": "#ffd21a",
+    "orb": "#fff3cf",
+    "wave": "#1b8a96"
+  },
+  "audio": {
+    "voice": "en-US-GuyNeural",
+    "mix": "remake",
+    "mood": "mechanical",
+    "minRate": 3,
+    "musicGain": 0.55
+  },
+  "topic": "Why roller coaster cars can't fall off the track",
+  "theme": "coaster",
+  "beats": [
+    {
+      "start": 0,
+      "end": 4,
+      "motif": "hook",
+      "headline": "It tries to lift off. It [can't].",
+      "say": "Your coaster car tries to lift off the track. It can't.",
+      "picture": "Golden-hour wide shot: a cobalt roller coaster car with yellow upstop wheels crests a vermilion track above a turquoise lagoon. For a beat the car and its open seats rise off the rail, wheels hovering clear, then the yellow wheels under the track catch and slam it back down.",
+      "captions": [
+        "Your coaster car",
+        "tries to lift off",
+        "the track.",
+        "[It] can't."
+      ],
+      "capAt": [
+        [
+          0.0,
+          0.78
+        ],
+        [
+          0.78,
+          1.69
+        ],
+        [
+          1.69,
+          2.44
+        ],
+        [
+          2.44,
+          3.19
+        ]
+      ]
+    },
+    {
+      "start": 4,
+      "end": 11.2,
+      "motif": "lapbar",
+      "headline": "The lap bar only holds [you]",
+      "say": "So what keeps it down? You'd think the lap bar holds it, like a seat belt. It only holds you.",
+      "picture": "Inside the empty front seat of the car: a padded graphite lap bar with cream stitching clicks down over the seat, then the camera tilts through the seat and floor to show the rail and wheel assembly beneath, untouched by the bar. A clean side cutaway shows the lap bar gripping only the seat while the wheels clamp the rail.",
+      "analogy": "a seat belt",
+      "captions": [
+        "So what keeps",
+        "it [down]?",
+        "You'd think the",
+        "lap bar holds it,",
+        "like a [seat belt].",
+        "It only holds",
+        "[you]."
+      ],
+      "capAt": [
+        [
+          4.12,
+          4.74
+        ],
+        [
+          4.74,
+          5.43
+        ],
+        [
+          5.43,
+          6.05
+        ],
+        [
+          6.05,
+          6.98
+        ],
+        [
+          6.98,
+          8.08
+        ],
+        [
+          8.08,
+          8.7
+        ],
+        [
+          8.7,
+          9.18
+        ]
+      ]
+    },
+    {
+      "start": 11.2,
+      "end": 16.8,
+      "motif": "clamp",
+      "headline": "A fist around the [rail]",
+      "say": "Now look underneath. Three sets of wheels clamp the rail like a fist around a rope.",
+      "picture": "Camera dives under the car chassis and rises to a hero low angle on one bogie: cream road wheels sit on top of the vermilion rail, cobalt guide wheels hug both sides, and signal-yellow upstop wheels wrap beneath it, a bright mechanical fist closed around the rail. Then a top-down clamp close-up of the three wheel colors gripping the same rail.",
+      "analogy": "a fist around a rope",
+      "captions": [
+        "Now [look]",
+        "underneath.",
+        "Three sets of",
+        "wheels clamp",
+        "the rail like",
+        "a fist around",
+        "a [rope]."
+      ],
+      "capAt": [
+        [
+          11.32,
+          11.76
+        ],
+        [
+          11.76,
+          12.27
+        ],
+        [
+          12.27,
+          12.93
+        ],
+        [
+          12.93,
+          13.37
+        ],
+        [
+          13.37,
+          14.03
+        ],
+        [
+          14.03,
+          14.69
+        ],
+        [
+          14.69,
+          15.42
+        ]
+      ]
+    },
+    {
+      "start": 16.8,
+      "end": 20,
+      "motif": "road",
+      "headline": "Road wheels ride [on top]",
+      "say": "Like a shopping cart, road wheels ride on top.",
+      "picture": "Tracking macro alongside the top of the rail in golden light: a pair of cream road wheels spins on the vermilion rail, carrying the full weight of the cobalt car body above, exactly like a shopping cart wheel rolling on the floor.",
+      "analogy": "a shopping cart",
+      "terms": [
+        "road wheels"
+      ],
+      "captions": [
+        "Like a [shopping cart],",
+        "road wheels",
+        "ride [on top]."
+      ],
+      "capAt": [
+        [
+          16.92,
+          17.93
+        ],
+        [
+          17.93,
+          18.37
+        ],
+        [
+          18.37,
+          19.33
+        ]
+      ]
+    },
+    {
+      "start": 20,
+      "end": 23.2,
+      "motif": "guide",
+      "headline": "Guide wheels hug the [sides]",
+      "say": "Like bowling alley bumpers, guide wheels hug the sides.",
+      "picture": "Onboard low side angle as the car banks hard into a sweeping turn over the lagoon: the cobalt guide wheels spin against the vertical sides of the vermilion rail, keeping the bogie centered like bumpers on a bowling lane while the horizon tilts.",
+      "analogy": "bowling alley bumpers",
+      "terms": [
+        "guide wheels"
+      ],
+      "captions": [
+        "Like bowling",
+        "alley [bumpers],",
+        "guide wheels",
+        "hug the sides."
+      ],
+      "capAt": [
+        [
+          20.12,
+          20.63
+        ],
+        [
+          20.63,
+          21.27
+        ],
+        [
+          21.27,
+          21.77
+        ],
+        [
+          21.77,
+          22.87
+        ]
+      ]
+    },
+    {
+      "start": 23.2,
+      "end": 29.4,
+      "motif": "turn",
+      "headline": "Watch it lift like a [plane]",
+      "say": "But road wheels can't pull down. Watch it lift like a plane. Why doesn't it fly off?",
+      "picture": "Time-dilated macro across the top of a crest: the car rises until the cream road wheels visibly lift clear of the vermilion rail and spin free in the air, the whole train airborne like a plane taking off. Only the signal-yellow upstop wheels below stay close to the rail. Final beat holds on the airborne gap with the rail falling away.",
+      "analogy": "a plane",
+      "captions": [
+        "But road wheels",
+        "[can't] pull down.",
+        "[Watch] it lift",
+        "like a [plane].",
+        "Why doesn't it",
+        "fly [off]?"
+      ],
+      "capAt": [
+        [
+          23.32,
+          23.97
+        ],
+        [
+          23.97,
+          24.91
+        ],
+        [
+          24.91,
+          25.56
+        ],
+        [
+          25.56,
+          26.5
+        ],
+        [
+          26.5,
+          27.15
+        ],
+        [
+          27.15,
+          27.87
+        ]
+      ]
+    },
+    {
+      "start": 29.4,
+      "end": 36,
+      "motif": "payoff",
+      "headline": "Upstop wheels: John Miller's 1919 [patent]",
+      "say": "Because underneath, a safety net waits. Upstop wheels, John Miller's 1919 patent. Your car can't lift off.",
+      "picture": "Hero under-rail macro at golden hour: as the car tries to rise, the signal-yellow upstop wheels slam against the underside of the vermilion rail and spin up, stopping the lift dead; the lagging gap snaps shut. Labels appear beside the yellow wheels: 'UPSTOP WHEELS' and below 'JOHN MILLER / 1919 PATENT'. Then the car rockets safely over the crest and down the drop; the camera pulls back to the opening wide crest over the bright lagoon as the end card lands.",
+      "terms": [
+        "upstop wheels"
+      ],
+      "captions": [
+        "Because underneath,",
+        "a [safety net]",
+        "waits.",
+        "[Upstop wheels],",
+        "John Miller's",
+        "1919 patent.",
+        "Your car [can't]",
+        "lift [off]."
+      ],
+      "capAt": [
+        [
+          29.52,
+          30.23
+        ],
+        [
+          30.23,
+          31.08
+        ],
+        [
+          31.08,
+          31.73
+        ],
+        [
+          31.73,
+          32.44
+        ],
+        [
+          32.44,
+          33.01
+        ],
+        [
+          33.01,
+          33.95
+        ],
+        [
+          33.95,
+          34.8
+        ],
+        [
+          34.8,
+          35.73
+        ]
+      ]
+    }
+  ],
+  "review": {
+    "score": 100,
+    "warnings": [],
+    "zack": {
+      "pass": true,
+      "passed": 34,
+      "total": 34,
+      "failed": []
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "id": "why-coasters-first-hill-is-tallest",
+  "kicker": "Coaster lift hills - explained",
+  "badge": "31-second 3D explainer",
+  "endCard": "One hill.\nOne charge.",
+  "duration": 30.8,
+  "fps": 30,
+  "standard": "reference",
+  "theme": "hill",
+  "topic": "Why a roller coaster's first hill is always the tallest (the lift hill is a battery)",
+  "footnote": "Illustrative graphics - one classic chain-lift coaster, rounded figures.",
+  "palette": {
+    "bgTop": "#06121f",
+    "bgMid": "#0b2238",
+    "bgLow": "#143a58",
+    "horizon": "#ffb347",
+    "accent": "#ffc63a",
+    "orb": "#f7e8ca",
+    "wave": "#2c7be5"
+  },
+  "audio": {
+    "voice": "Liam",
+    "provider": "fish",
+    "voiceId": "2238393a217d405198c3a8e4023d1e5c",
+    "mix": "remake",
+    "mood": "wonder",
+    "minRate": 3,
+    "musicGain": 0.55
+  },
+  "story": {
+    "idea": "A roller coaster's first hill is always the tallest because it is the battery. The chain lift drags the train to the top and loads it with gravitational energy: height. After the crest the train only coasts, and friction and air spend that energy metre by metre. Build the next hill just as tall and the train runs out of energy before the top, stalls and rolls back; so every hill after the first is built a little lower than the one before. One charge at the top of the first hill, spent slowly over the whole ride.",
+    "spine": "Every coaster starts with its tallest hill - not for thrills -> the chain lift drags the train up, loading it with energy: height -> now it only coasts; friction and air spend that energy -> make the next hill just as tall and it stalls before the top -> so every hill is built a little lower than the one before -> the first hill is a battery: one charge, spent slowly, over the whole ride -> next time a chain drags you up that first hill, you'll know: it's charging the battery.",
+    "turn": "beat B3 (11.14-15.88 s): the red ghost raises hill 2 to the same 30 m as hill 1; the train crawls up, stalls short of the ghost crest and rolls back.",
+    "number": "hill 1 crest 30 m at ~3.5 m/s, hill 2 crest 21 m, hill 3 crest 14 m; effective drag ~0.6 m/s^2; first drop bottom ~22 m/s (~80 km/h); a 30 m second hill stops the train about 4 m short of its crest; values rounded and illustrative, not a specific ride.",
+    "question": "Why is a coaster's first hill always the tallest?",
+    "instinct": "The first hill is the biggest drop, so it is the biggest thrill.",
+    "ending": "One hill. One charge - the first hill is the battery.",
+    "ledger": "A classic chain-lift coaster has no motor on the train: the lift does work against gravity and raises the train to the top of the first hill, where its gravitational potential energy is largest and its speed is small. After the crest the train coasts; mechanical energy stays constant except for rolling friction, bearings and air drag, which grow with distance travelled, so every later summit must be lower than the first. If a later hill were as high as the first, the train would need at least the same energy at its crest; with losses it slows, stalls before the top and rolls back. Real coasters also use anti-rollback ratchets and block sections (not narrated). Heights 30/21/14 m, speeds and the stall point are illustrative rounded figures for one generic chain-lift layout; no ride or park is named."
+  },
+  "beats": [
+    {
+      "start": 0,
+      "end": 3.38,
+      "motif": "hook",
+      "headline": "Up the first hill",
+      "say": "Every coaster starts with its tallest hill. Not for thrills.",
+      "picture": "Golden-hour 3/4 establishing shot from the sunlit station side: the cobalt two-car train (Remy + Boss, arms up) climbs the chain lift of the big 30 m hill, which fills the upper frame against the warm sky, with two lower hills and the park skyline behind. The camera drifts in as the train climbs.",
+      "captions": [
+        "Every coaster starts",
+        "with its tallest [hill].",
+        "Not for [thrills]."
+      ]
+    },
+    {
+      "start": 3.38,
+      "end": 7.43,
+      "motif": "lift",
+      "headline": "The lift loads it with height",
+      "say": "The chain lift drags the train up, loading it with energy: height.",
+      "picture": "Cut to a dark blueprint side profile of the whole layout (same x-ray family as the brake films): the track profile glows, three summits 30 m, 21 m and 14 m rise in three gold-white bars; a train dot climbs the lift hill and an ENERGY / ONE CHARGE battery bar fills to 100 percent as it reaches the first crest.",
+      "captions": [
+        "The [chain lift]",
+        "drags the train up,",
+        "loading it with",
+        "energy: [height]."
+      ]
+    },
+    {
+      "start": 7.43,
+      "end": 11.14,
+      "motif": "coast",
+      "headline": "Now it only coasts",
+      "say": "Now it only coasts. Friction and air spend that energy.",
+      "picture": "Back to POV in the front seat at the crest: the chain lets go, the 30 m drop falls away, wind streaks and camera shake build as the train dives, a SPEED gauge in km/h sweeps up to about 80 km/h at the bottom of the drop; the track ahead runs out into the valley and up toward the next hill.",
+      "captions": [
+        "Now it only [coasts].",
+        "Friction and air",
+        "spend that [energy]."
+      ]
+    },
+    {
+      "start": 11.14,
+      "end": 15.88,
+      "motif": "stall",
+      "headline": "Just as tall: it stalls",
+      "say": "Make the next hill just as tall, and it stalls before the top.",
+      "picture": "THE TURN. Side 3/4 view of hill 1 and hill 2: a red glowing ghost raises hill 2 to the same 30 m as hill 1; the train drops out of hill 1 and crawls up the ghost hill, slowing, the speed gauge falling to zero with a red STALLED flash; the train stops short of the ghost crest and rolls back. Chip: SAME HEIGHT - STALLS.",
+      "captions": [
+        "Make the next hill",
+        "just as [tall],",
+        "and it [stalls]",
+        "before the top."
+      ]
+    },
+    {
+      "start": 15.88,
+      "end": 20.27,
+      "motif": "lower",
+      "headline": "So each hill sits a little lower",
+      "say": "So every hill is built a little lower than the one before.",
+      "picture": "Same camera: the red ghost sinks back down onto the real 21 m hill 2 and fades; the train drops into valley 1 and climbs the real hill 2, slower than before but still moving, and tops out over its crest with speed left on the gauge. Chip: A LITTLE LOWER - CLEARS IT.",
+      "captions": [
+        "So every hill",
+        "is built a little [lower]",
+        "than the one before."
+      ]
+    },
+    {
+      "start": 20.27,
+      "end": 25.34,
+      "motif": "payoff",
+      "headline": "The first hill is a battery",
+      "say": "The first hill is a battery. One charge, spent slowly, over the whole ride.",
+      "picture": "3/4 aerial along the layout: as the train leaves hill 2 and climbs hill 3, a gold staircase traces out above the summits, stepping down from hill 1 to hill 2 to hill 3 to the brake run: one charge, spent slowly. Chip: ONE CHARGE.",
+      "captions": [
+        "The first hill",
+        "is a [battery].",
+        "One [charge],",
+        "spent slowly,",
+        "over the whole ride."
+      ]
+    },
+    {
+      "start": 25.34,
+      "end": 30.8,
+      "motif": "endcard",
+      "headline": "It's charging the battery",
+      "say": "Next time a chain drags you up that first hill, you'll know: it's charging the battery.",
+      "picture": "Wide crane pull-back from the sunlit side of the whole layout: lift hill, three stepped hills, brake run; the gold staircase glows above the summits and the train rolls into the brake run and stops. End card lands at 29.31 s over a dimmed navy version of the same shot: 'One hill. / One charge.' with the 3D EXPLAINERS - No. 05 tag.",
+      "captions": [
+        "Next time a chain",
+        "drags you up",
+        "that first hill,",
+        "you'll know:",
+        "it's charging",
+        "the [battery]."
+      ]
+    }
+  ]
+}
