@@ -1,0 +1,10 @@
+Real footage: "Starting a human-powered Ferris wheel.ogv"
+Author: Clement Bucco-Lechat (Wikimedia Commons user Pleclown)
+Licence: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+Source: https://commons.wikimedia.org/wiki/File:Starting_a_human-powered_Ferris_wheel.ogv
+Scene: Plainpalais, Geneva, Swiss National Day fair - a wooden human-powered wheel with
+riders aboard, started and kept turning by its operator pushing/walking the frame.
+
+hook.mp4 is a 2.0 s (60 frames @ 30 fps, 1080x1920) excerpt: source 0.55-2.55 s, a
+1200x1080 crop centred on the operator, Lanczos-scaled to 1080x972 and placed over a
+blurred fill of the same frame.  Changes were made (crop, scale, re-time to 30 fps).

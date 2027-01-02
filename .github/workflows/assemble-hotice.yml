@@ -1,0 +1,163 @@
+name: assemble-hotice
+
+# Cloud post-production for the hot-water-hits-ice wordless loop (icecube/* code).
+# Downloads the raw Cycles frame artifacts of the render-hotice run(s), renumbers them into a
+# 30 fps sequence, muxes the music/Foley soundtrack (icecube/cloud/soundtrack.mp3) and encodes
+# the H.264/AAC master; uploads film-<label> (mp4 + poster) and qa-<label> artifacts.
+#   gh workflow run assemble-hotice.yml -R ibraaaahiddi/coaster-render \
+#       -f render_run_id=<id> -f label=loopice -f crf=16 -f preset=slow -f poster_frame=45
+on:
+  workflow_dispatch:
+    inputs:
+      render_run_id:
+        description: "Run id(s) of finished render-hotice run(s), comma separated"
+        required: true
+      label:
+        description: "Artifact label used by the render run(s) (frames-<label>-*)"
+        required: false
+        default: "loopice"
+      crf:
+        description: "x264 CRF"
+        required: false
+        default: "16"
+      preset:
+        description: "x264 preset"
+        required: false
+        default: "slow"
+      quality:
+        description: "JPEG quality of composed frames"
+        required: false
+        default: "96"
+      poster_frame:
+        description: "Frame used for the poster JPEG"
+        required: false
+        default: "45"
+      grade:
+        description: "Optional ffmpeg -vf grade for the video stream (empty = none)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download rendered frame artifacts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_IDS: ${{ inputs.render_run_id }}
+          LABEL: ${{ inputs.label }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess, time, urllib.request, zipfile
+          tok = os.environ["GH_TOKEN"]; repo = os.environ["GITHUB_REPOSITORY"]; label = os.environ["LABEL"]
+          ids = [x.strip() for x in os.environ["RUN_IDS"].replace(" ", ",").split(",") if x.strip()]
+          prefix = "frames-%s-" % label
+          def api(path):
+              last = None
+              for i in range(6):
+                  try:
+                      req = urllib.request.Request("https://api.github.com" + path, headers={
+                          "Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json",
+                          "X-GitHub-Api-Version": "2022-11-28"})
+                      with urllib.request.urlopen(req, timeout=60) as r: return json.load(r)
+                  except Exception as e:
+                      last = e; print("api retry %d: %s" % (i, e), flush=True); time.sleep(4)
+              raise SystemExit("api failed: %s (%s)" % (path, last))
+          os.makedirs("raw", exist_ok=True); total = 0
+          for rid in ids:
+              arts = []; page = 1
+              while True:
+                  j = api("/repos/%s/actions/runs/%s/artifacts?per_page=100&page=%d" % (repo, rid, page))
+                  arts += j.get("artifacts", [])
+                  if len(j.get("artifacts", [])) < 100: break
+                  page += 1
+              sel = [a for a in arts if a["name"].startswith(prefix) and not a.get("expired")]
+              print("run %s: %d artifacts, %d matching %s*" % (rid, len(arts), len(sel), prefix), flush=True)
+              if not sel: continue
+              for a in sorted(sel, key=lambda x: x["name"]):
+                  zp = "/tmp/art_%s.zip" % a["id"]; ok = False
+                  for attempt in range(4):
+                      rc = subprocess.run(["curl", "-fsSL", "--retry", "4", "--retry-delay", "3", "--max-time", "900",
+                                           "-H", "Authorization: Bearer " + tok, "-o", zp,
+                                           "https://api.github.com/repos/%s/actions/artifacts/%d/zip" % (repo, a["id"])]).returncode
+                      if rc == 0:
+                          try:
+                              with zipfile.ZipFile(zp) as z:
+                                  if z.testzip() is None: ok = True; break
+                          except Exception as e:
+                              print("zip retry %s: %s" % (a["name"], e), flush=True)
+                      time.sleep(4)
+                  if not ok: raise SystemExit("download failed: %s" % a["name"])
+                  with zipfile.ZipFile(zp) as z:
+                      for m in z.namelist():
+                          if m.endswith("/"): continue
+                          base = os.path.basename(m)
+                          if base.endswith(".png"):
+                              with open(os.path.join("raw", base), "wb") as fh: fh.write(z.read(m))
+                              total += 1
+          print("TOTAL raw frames: %d" % total, flush=True)
+          PY
+          ls raw | head -5; ls raw | wc -l
+      - name: Compose + encode
+        env:
+          CRF: ${{ inputs.crf }}
+          PRESET: ${{ inputs.preset }}
+          QUALITY: ${{ inputs.quality }}
+          POSTER_FRAME: ${{ inputs.poster_frame }}
+          GRADE: ${{ inputs.grade }}
+          LABEL: ${{ inputs.label }}
+        run: |
+          set -euo pipefail
+          mkdir -p out frames
+          python3 - <<'PY'
+          import glob, os, re, shutil
+          files = sorted(glob.glob("raw/f*.png"))
+          print("raw frames:", len(files))
+          for p in files:
+              m = re.match(r"f(\d+)_", os.path.basename(p))
+              if not m: continue
+              shutil.copy(p, "frames/frame_%05d.png" % int(m.group(1)))
+          PY
+          ls frames | wc -l
+          if [ -f icecube/cloud/soundtrack.mp3 ]; then AUDIO="icecube/cloud/soundtrack.mp3"; else AUDIO=""; fi
+          VF="scale=1080:1920:flags=lanczos"
+          [ -n "$GRADE" ] && VF="$VF,$GRADE"
+          NAME="${{ inputs.label }}"
+          if [ -n "$AUDIO" ]; then
+            ffmpeg -y -framerate 30 -i "frames/frame_%05d.png" -i "$AUDIO" -vf "$VF" \
+              -c:v libx264 -preset "$PRESET" -crf "$CRF" -pix_fmt yuv420p -movflags +faststart \
+              -c:a aac -b:a 192k -shortest "out/${NAME}.mp4"
+          else
+            ffmpeg -y -framerate 30 -i "frames/frame_%05d.png" -vf "$VF" \
+              -c:v libx264 -preset "$PRESET" -crf "$CRF" -pix_fmt yuv420p -movflags +faststart "out/${NAME}.mp4"
+          fi
+          ffmpeg -y -i "frames/frame_$(printf %05d $POSTER_FRAME).png" -vf "scale=1080:1920:flags=lanczos" -q:v 3 "out/poster.jpg"
+          ffprobe -v error -show_format -show_streams -of json "out/${NAME}.mp4" > "out/ffprobe.json" || true
+          ffmpeg -y -i "out/${NAME}.mp4" -vf "fps=1,scale=270:480,tile=4x3" -frames:v 1 "out/contact-sheet.jpg" || true
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-${{ inputs.label }}
+          path: out
+          retention-days: 30
+      - name: QA stills
+        run: |
+          set -euo pipefail
+          mkdir -p qa
+          for f in 0 60 150 220 290 350; do
+            p="frames/frame_$(printf %05d $f).png"; [ -f "$p" ] && cp "$p" "qa/f$(printf %04d $f).png"
+          done
+          ls qa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-${{ inputs.label }}
+          path: qa
+          retention-days: 30
